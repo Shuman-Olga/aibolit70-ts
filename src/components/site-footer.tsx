@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, Clock3, MapPin, Phone } from "lucide-react";
 import { ROUTES } from "@/routing/paths";
@@ -49,15 +50,15 @@ export function SiteFooter() {
         </svg>
         <div className="container footer-main">
           <Link className="footer-brand" href="/" aria-label="Айболит — главная">
-            <svg className="footer-brand__chick" viewBox="0 0 84 76" role="img" aria-label="Цыплёнок в скорлупе">
-              <path d="M23 48c-5-6-7-14-5-22 2-10 11-17 23-17s21 7 23 17c2 8 0 16-5 22" fill="#f6d84b" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round"/>
-              <path d="M38 25l-8-8 1 12z" fill="#e98a9b"/>
-              <circle cx="32" cy="34" r="2.2" fill="#315f49"/><circle cx="51" cy="34" r="2.2" fill="#315f49"/>
-              <path d="M38 40q4 4 8 0" fill="none" stroke="#315f49" strokeWidth="2" strokeLinecap="round"/>
-              <path d="M14 42l-5 10 14-2 8 8 10-8 10 8 8-8 14 2-5-10" fill="#b8dec6" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round"/>
-              <path d="M14 42l9 5 9-5 9 5 9-5 9 5 9-5" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M17 18l-5-6M66 17l5-7M42 5V0" stroke="#b8dec6" strokeWidth="3" strokeLinecap="round"/>
-            </svg>
+            <Image
+              className="footer-brand__chick"
+              src="/images/about/about-chick-hatching-egg.png"
+              alt=""
+              width={84}
+              height={76}
+              priority={false}
+            />
+
             <span><strong>Айболит</strong><small>Детская медицинская служба</small></span>
           </Link>
           <nav className="footer-nav" aria-label="Навигация в подвале сайта">
