@@ -16,16 +16,10 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <p className="lead">{page.intro}</p>
         </div>
         {pageKey === "About" ? (
-          <div className="content-hero__chick-wrap">
-            <Image
-              className="content-hero__chick"
-              src="/images/about/about-chick-hatching-egg.png"
-              alt="Цыплёнок, вылупляющийся из скорлупы"
-              width={420}
-              height={420}
-              sizes="(max-width: 760px) 112px, 280px"
-              priority
-            />
+          <div className="content-hero__abstract" aria-hidden="true">
+            <span className="content-hero__abstract-orbit" />
+            <span className="content-hero__abstract-dot" />
+            <span className="content-hero__abstract-leaf" />
           </div>
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
