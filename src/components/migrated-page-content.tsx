@@ -19,7 +19,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <div className="content-hero__chick-wrap">
             <Image
               className="content-hero__chick"
-              src="/images/about/bout-chick-hatching-egg.png"
+              src="/images/about/about-chick-hatching-egg.png"
               alt="Цыплёнок, вылупляющийся из скорлупы"
               width={420}
               height={420}
