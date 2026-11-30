@@ -24,6 +24,27 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
 
+      {pageKey === "About" && (
+        <section className="about-team" aria-labelledby="about-team-title">
+          <div className="about-team__photo-wrap">
+            <Image
+              className="about-team__photo"
+              src="/images/about/aibolit-doctors-team.webp"
+              alt="Команда врачей детской медицинской службы «Айболит» в Томске"
+              width={1200}
+              height={800}
+              sizes="(max-width: 760px) 100vw, 48vw"
+              priority={false}
+            />
+          </div>
+          <div className="about-team__copy">
+            <p className="about-team__eyebrow">Детская медицинская служба «Айболит»</p>
+            <h2 id="about-team-title">Помогаем родителям заботиться о здоровье детей</h2>
+            <p>За работой службы стоят медицинские специалисты и сотрудники, которые помогают организовать обращение, разобраться в услугах и выбрать подходящий формат получения медицинской помощи.</p>
+          </div>
+        </section>
+      )}
+
       {page.profile && (
         <section className="content-profile">
           {page.profile.image ? (
