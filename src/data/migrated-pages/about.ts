@@ -37,7 +37,7 @@ About: {
         links: [
           { label: "Лицензии", href: "/o-nas/licenzii/" },
           { label: "Документы", href: "/o-nas/documents/" },
-          { label: "Правовая информация", href: "/o-nas/pravovy-information/" }
+          { label: "Правовая информация", href: "/o-nas/pravovaya-informaciya/" }
         ]
       },
       {
