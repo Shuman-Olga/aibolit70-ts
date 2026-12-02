@@ -32,6 +32,10 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
               <strong>{review.author}</strong>
               <time dateTime={review.date.split(".").reverse().join("-")}>{review.date}</time>
             </div>
+            <div className="patient-review__source-row">
+              <span className="patient-review__stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+              <span className="patient-review__source">Отзыв на ПроДокторов</span>
+            </div>
             <p>{review.text}</p>
             <span className="patient-review__doctor">Отзыв о: {review.doctor}</span>
           </article>
