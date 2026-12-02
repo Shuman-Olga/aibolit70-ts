@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PageContentKey } from "@/types/content";
 import { MIGRATED_PAGES } from "@/data/migrated-pages";
+import { PatientReviewsList } from "@/components/patient-reviews-list";
 
 export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const page = MIGRATED_PAGES[pageKey];
@@ -109,20 +110,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
-      {page.reviews && (
-        <section className="patient-reviews" aria-label="Отзывы пациентов">
-          {page.reviews.map((review, index) => (
-            <article className="patient-review" key={`${review.date}-${review.author}-${index}`}>
-              <div className="patient-review__meta">
-                <strong>{review.author}</strong>
-                <time dateTime={review.date.split(".").reverse().join("-")}>{review.date}</time>
-              </div>
-              <p>{review.text}</p>
-              <span className="patient-review__doctor">Отзыв о: {review.doctor}</span>
-            </article>
-          ))}
-        </section>
-      )}
+      {page.reviews && <PatientReviewsList reviews={page.reviews} />}
 
       {page.sections?.map((section, index) => (
         <section className="content-section" key={section.heading ?? index}>
