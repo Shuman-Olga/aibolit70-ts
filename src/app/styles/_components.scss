@@ -1577,3 +1577,46 @@
   font-size: 11px;
   font-weight: 600;
 }
+
+
+/* Small testimonial illustration */
+.patient-review {
+  position: relative;
+  isolation: isolate;
+}
+.patient-review__quote-art {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  z-index: -1;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 18px;
+  background: #eff8f2;
+  color: #b7ddc7;
+  transform: rotate(5deg);
+}
+.patient-review__quote-art svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+  fill: currentColor;
+}
+.patient-review__quote-art svg path + path {
+  fill: #fff;
+}
+@media (max-width: 700px) {
+  .patient-review__quote-art {
+    top: 14px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+  }
+  .patient-review__quote-art svg {
+    width: 32px;
+    height: 32px;
+  }
+}
