@@ -1433,3 +1433,51 @@
     padding: 0 5px 5px;
   }
 }
+
+
+/* Patient testimonials */
+.patient-reviews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 34px 0 52px;
+}
+.patient-review {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #e0eee6;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(35, 91, 67, 0.045);
+}
+.patient-review__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #155f54;
+  font-size: 13px;
+}
+.patient-review__meta time {
+  flex: 0 0 auto;
+  color: #87958e;
+  font-size: 12px;
+}
+.patient-review > p {
+  margin: 18px 0;
+  color: #46635a;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.patient-review__doctor {
+  margin-top: auto;
+  color: #27866d;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .patient-reviews { grid-template-columns: 1fr; gap: 12px; }
+  .patient-review { padding: 20px; }
+  .patient-review__meta { align-items: flex-start; flex-direction: column; gap: 5px; }
+}
