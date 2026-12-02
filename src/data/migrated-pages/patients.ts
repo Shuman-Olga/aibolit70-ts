@@ -1,6 +1,7 @@
 import type { PageContentKey } from "@/types/content";
 import type { MigratedPage } from "@/types/migrated-page";
 import { ROUTES } from "@/routing/paths";
+import { PATIENT_REVIEWS } from "@/data/patient-reviews";
 
 export const patientPages: Partial<Record<PageContentKey, MigratedPage>> = {
   ForPatients: {
@@ -68,10 +69,10 @@ export const patientPages: Partial<Record<PageContentKey, MigratedPage>> = {
     action: { title: "Уточнить порядок оформления", description: "Свяжитесь с администратором, чтобы получить форму заявления и узнать, какие сведения нужны.", label: "Позвонить: 60-92-43", href: "tel:+73822609243" }
   },
   Otzyvy: {
-    intro: "Отзывы пациентов о детской медицинской службе «Айболит» и врачах помогают родителям узнать об опыте обращения в службу.",
+    intro: "Отзывы родителей о работе детской медицинской службы «Айболит» и наших врачей.",
+    reviews: PATIENT_REVIEWS,
     sections: [
-      { heading: "Отзывы о врачах", paragraphs: ["На исходной странице размещены отзывы о работе Остроуховой Натальи Петровны, Петуховой Ольги Викторовны, Шевченко Анастасии Николаевны и других специалистов. При переносе следует сохранить исходные тексты отзывов, даты публикации и ссылки на источники без редакторских изменений."] },
-      { heading: "Оставить отзыв", paragraphs: ["Если вы уже обращались в «Айболит», поделитесь впечатлениями о работе службы и специалиста на площадке, где вы оставляете отзывы."] }
+      { heading: "Оставить отзыв", paragraphs: ["Если вы уже обращались в «Айболит», поделитесь впечатлениями о работе службы и специалиста."] }
     ]
   }
 };
