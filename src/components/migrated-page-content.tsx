@@ -109,6 +109,21 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
+      {page.reviews && (
+        <section className="patient-reviews" aria-label="Отзывы пациентов">
+          {page.reviews.map((review, index) => (
+            <article className="patient-review" key={`${review.date}-${review.author}-${index}`}>
+              <div className="patient-review__meta">
+                <strong>{review.author}</strong>
+                <time dateTime={review.date.split(".").reverse().join("-")}>{review.date}</time>
+              </div>
+              <p>{review.text}</p>
+              <span className="patient-review__doctor">Отзыв о: {review.doctor}</span>
+            </article>
+          ))}
+        </section>
+      )}
+
       {page.sections?.map((section, index) => (
         <section className="content-section" key={section.heading ?? index}>
           {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
