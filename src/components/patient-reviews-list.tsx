@@ -28,12 +28,6 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
       <section className="patient-reviews" aria-label="Отзывы пациентов" aria-live="polite">
         {visibleReviews.map((review, index) => (
           <article className="patient-review" key={`${review.date}-${review.author}-${review.doctor}-${startIndex + index}`}>
-            <div className="patient-review__quote-art" aria-hidden="true">
-              <svg viewBox="0 0 64 64" focusable="false">
-                <path d="M17 13h30a7 7 0 0 1 7 7v17a7 7 0 0 1-7 7H34L22 54v-10h-5a7 7 0 0 1-7-7V20a7 7 0 0 1 7-7Z" />
-                <path d="M22 27h4v10h-4zM38 27h4v10h-4z" />
-              </svg>
-            </div>
             <div className="patient-review__meta">
               <strong>{review.author}</strong>
               <time dateTime={review.date.split(".").reverse().join("-")}>{review.date}</time>
@@ -43,7 +37,15 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
               <span className="patient-review__source">Отзыв на ПроДокторов</span>
             </div>
             <p>{review.text}</p>
-            <span className="patient-review__doctor">Отзыв о: {review.doctor}</span>
+            <div className="patient-review__footer">
+              <span className="patient-review__doctor">Отзыв о: {review.doctor}</span>
+              <span className="patient-review__heart" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false">
+                  <path d="M24 39S6 28 6 16.8C6 8.5 16.2 5 24 14c7.8-9 18-5.5 18 2.8C42 28 24 39 24 39Z" />
+                  <path d="M11 24h8l4-7 5 14 4-7h5" />
+                </svg>
+              </span>
+            </div>
           </article>
         ))}
       </section>
