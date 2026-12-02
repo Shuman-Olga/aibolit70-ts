@@ -3,7 +3,7 @@ import { PATIENT_REVIEWS } from "@/data/patient-reviews";
 import styles from "@/app/home.module.scss";
 
 export function HomeReviews() {
-  const featuredReviews = PATIENT_REVIEWS.slice(0, 2);
+  const featuredReviews = PATIENT_REVIEWS.slice(-2).reverse();
 
   return (
     <section className={styles.reviewsSection} aria-labelledby="reviews-title">
