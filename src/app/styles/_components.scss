@@ -1579,44 +1579,52 @@
 }
 
 
-/* Small testimonial illustration */
-.patient-review {
-  position: relative;
-  isolation: isolate;
+/* Small decorative heart detail, kept in normal card flow */
+.patient-review__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #edf3ef;
 }
-.patient-review__quote-art {
-  position: absolute;
-  top: 17px;
-  right: 18px;
-  z-index: -1;
+.patient-review__doctor {
+  margin-top: 0;
+}
+.patient-review__heart {
   display: grid;
-  width: 58px;
-  height: 58px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
   place-items: center;
-  border-radius: 18px;
+  border-radius: 14px;
   background: #eff8f2;
-  color: #b7ddc7;
-  transform: rotate(5deg);
+  color: #8fc9a7;
 }
-.patient-review__quote-art svg {
+.patient-review__heart svg {
   display: block;
-  width: 38px;
-  height: 38px;
-  fill: currentColor;
+  width: 29px;
+  height: 29px;
+  overflow: visible;
 }
-.patient-review__quote-art svg path + path {
-  fill: #fff;
+.patient-review__heart svg path:first-child {
+  fill: #b8dfc5;
+  stroke: none;
+}
+.patient-review__heart svg path:last-child {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 @media (max-width: 700px) {
-  .patient-review__quote-art {
-    top: 14px;
-    right: 14px;
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
+  .patient-review__footer {
+    padding-top: 13px;
   }
-  .patient-review__quote-art svg {
-    width: 32px;
-    height: 32px;
+  .patient-review__heart {
+    width: 38px;
+    height: 38px;
   }
 }
