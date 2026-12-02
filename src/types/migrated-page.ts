@@ -42,6 +42,7 @@ export type MigratedPageAction = {
 };
 
 export type MigratedPage = {
+  reviews?: import("@/data/patient-reviews").PatientReview[];
   intro: string;
   cards?: MigratedPageCard[];
   profile?: MigratedPageProfile;
