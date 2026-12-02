@@ -1628,3 +1628,47 @@
     height: 38px;
   }
 }
+
+
+/* Chick illustration in patient review cards */
+.patient-review__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 12px;
+  align-items: center;
+}
+.patient-review__copy {
+  min-width: 0;
+}
+.patient-review__illustration {
+  display: grid;
+  width: 104px;
+  aspect-ratio: 1;
+  place-items: center;
+  align-self: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #fff 0 34%, #eaf7ef 75%);
+}
+.patient-review__illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@media (max-width: 700px) {
+  .patient-review__body {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 6px;
+  }
+  .patient-review__illustration {
+    width: 76px;
+  }
+}
+@media (max-width: 380px) {
+  .patient-review__body {
+    grid-template-columns: minmax(0, 1fr) 62px;
+  }
+  .patient-review__illustration {
+    width: 62px;
+  }
+}
