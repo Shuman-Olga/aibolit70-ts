@@ -1579,33 +1579,31 @@
 }
 
 
-/* Small decorative dialogue bubble, kept in normal card flow */
-.patient-review__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid #edf3ef;
+/* Dialogue bubble beside the patient name in the review header */
+.patient-review__meta {
+  flex-wrap: wrap;
 }
-.patient-review__doctor {
-  margin-top: 0;
+.patient-review__author {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
 }
 .patient-review__bubble {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 14px;
-  background: #eff8f2;
+  border: 1px solid #dcefe4;
+  border-radius: 11px;
+  background: #f1faf5;
   color: #65ad91;
 }
 .patient-review__bubble svg {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
 }
 .patient-review__bubble svg path {
   fill: #c5e8d4;
@@ -1617,13 +1615,36 @@
 .patient-review__bubble svg circle {
   fill: #43866b;
 }
+.patient-review__footer {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #edf3ef;
+}
+.patient-review__doctor {
+  margin-top: 0;
+}
 @media (max-width: 700px) {
-  .patient-review__footer {
-    padding-top: 13px;
+  .patient-review__meta {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .patient-review__author {
+    gap: 7px;
   }
   .patient-review__bubble {
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
+  }
+  .patient-review__bubble svg {
+    width: 21px;
+    height: 21px;
+  }
+  .patient-review__footer {
+    padding-top: 13px;
   }
 }
 
