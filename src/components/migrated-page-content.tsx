@@ -52,6 +52,35 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 
+  {pageKey === "DoctorSadovnikova" && page.profile && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Physician",
+              name: page.profile.name,
+              url: "https://aibolit70.ru/doctors/sadovnikova-elena-gennadevna/",
+              image: page.profile.image,
+              jobTitle: page.profile.role,
+              worksFor: {
+                "@type": "MedicalBusiness",
+                name: "Детская медицинская служба «Айболит»",
+                url: "https://aibolit70.ru/",
+                telephone: "+7-3822-60-92-43",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "ул. Герцена, 68, стр. 2",
+                  addressLocality: "Томск",
+                  addressCountry: "RU"
+                }
+              },
+              knowsAbout: page.profile.specialties
+            })
+          }}
+        />
+      )}
+
       {page.profile && (
         <section className="content-profile">
           {page.profile.image ? (
@@ -61,7 +90,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               alt={page.profile.name}
               width={112}
               height={140}
-              sizes="(max-width: 760px) 76px, 112px"
+              sizes="(max-width: 760px) 110px, 180px"
             />
           ) : <div className="content-profile__avatar" aria-hidden="true">{page.profile.initials}</div>}
           <div className="content-profile__info">
