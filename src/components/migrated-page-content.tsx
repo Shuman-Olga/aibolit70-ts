@@ -88,8 +88,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               className="content-profile__photo"
               src={page.profile.image}
               alt={page.profile.name}
-              width={112}
-              height={140}
+              width={180}
+              height={220}
               sizes="(max-width: 760px) 110px, 180px"
             />
           ) : <div className="content-profile__avatar" aria-hidden="true">{page.profile.initials}</div>}
