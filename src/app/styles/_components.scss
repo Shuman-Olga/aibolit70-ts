@@ -1630,7 +1630,7 @@
 }
 
 
-/* Chick illustration in patient review cards */
+/* Transparent chick doctor illustration in patient review cards */
 .patient-review__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 104px;
@@ -1641,19 +1641,11 @@
   min-width: 0;
 }
 .patient-review__illustration {
-  display: grid;
-  width: 104px;
-  aspect-ratio: 1;
-  place-items: center;
-  align-self: center;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, #fff 0 34%, #eaf7ef 75%);
-}
-.patient-review__illustration svg {
   display: block;
-  width: 100%;
+  align-self: center;
+  width: 104px;
   height: auto;
-  overflow: visible;
+  object-fit: contain;
 }
 @media (max-width: 700px) {
   .patient-review__body {
