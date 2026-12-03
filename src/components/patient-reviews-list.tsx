@@ -29,7 +29,17 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
         {visibleReviews.map((review, index) => (
           <article className="patient-review" key={`${review.date}-${review.author}-${review.doctor}-${startIndex + index}`}>
             <div className="patient-review__meta">
-              <strong>{review.author}</strong>
+              <span className="patient-review__author">
+                <strong>{review.author}</strong>
+                <span className="patient-review__bubble" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" focusable="false">
+                    <path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h21A5.5 5.5 0 0 1 40 10.5v17a5.5 5.5 0 0 1-5.5 5.5H22l-9.5 8v-8.1A5.5 5.5 0 0 1 8 27.5v-17Z" />
+                    <circle cx="17" cy="19" r="2" />
+                    <circle cx="24" cy="19" r="2" />
+                    <circle cx="31" cy="19" r="2" />
+                  </svg>
+                </span>
+              </span>
               <time dateTime={review.date.split(".").reverse().join("-")}>{review.date}</time>
             </div>
             <div className="patient-review__body">
@@ -44,14 +54,6 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
             </div>
             <div className="patient-review__footer">
               <span className="patient-review__doctor">Отзыв о: {review.doctor}</span>
-              <span className="patient-review__bubble" aria-hidden="true">
-                <svg viewBox="0 0 48 48" focusable="false">
-                  <path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h21A5.5 5.5 0 0 1 40 10.5v17a5.5 5.5 0 0 1-5.5 5.5H22l-9.5 8v-8.1A5.5 5.5 0 0 1 8 27.5v-17Z" />
-                  <circle cx="17" cy="19" r="2" />
-                  <circle cx="24" cy="19" r="2" />
-                  <circle cx="31" cy="19" r="2" />
-                </svg>
-              </span>
             </div>
           </article>
         ))}
