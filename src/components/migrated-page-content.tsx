@@ -112,7 +112,53 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
 
       {page.reviews && <PatientReviewsList reviews={page.reviews} />}
 
-      {page.sections?.map((section, index) => (
+      {pageKey === "Prices" && page.sections && (
+        <div className="price-page">
+          {page.sections.map((section, index) => (
+            <section className={`price-section ${index === 2 ? "price-section--programs" : ""} ${index === 3 ? "price-section--areas" : ""}`} key={section.heading ?? index}>
+              {section.heading && (
+                <div className="price-section__heading">
+                  <span className="price-section__number">{String(index + 1).padStart(2, "0")}</span>
+                  <h2>{section.heading}</h2>
+                </div>
+              )}
+              {section.bullets && index === 2 ? (
+                <div className="price-programs">
+                  {section.bullets.map((item) => {
+                    const separator = item.lastIndexOf(" — ");
+                    const title = separator >= 0 ? item.slice(0, separator) : item;
+                    const amount = separator >= 0 ? item.slice(separator + 3) : "";
+                    return (
+                      <article className="price-program" key={item}>
+                        <h3>{title}</h3>
+                        {amount && <p className="price-program__amount">{amount}</p>}
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : section.bullets ? (
+                <div className="price-list">
+                  {section.bullets.map((item) => {
+                    const separator = item.lastIndexOf(" — ");
+                    const title = separator >= 0 ? item.slice(0, separator) : item;
+                    const amount = separator >= 0 ? item.slice(separator + 3) : "";
+                    return (
+                      <div className="price-list__row" key={item}>
+                        <span>{title}</span>
+                        {amount && <strong>{amount}</strong>}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : null}
+              {section.paragraphs?.map((paragraph) => <p className="price-section__paragraph" key={paragraph}>{paragraph}</p>)}
+              {section.note && <p className="price-section__note">{section.note}</p>}
+            </section>
+          ))}
+        </div>
+      )}
+
+      {pageKey !== "Prices" && page.sections?.map((section, index) => (
         <section className="content-section" key={section.heading ?? index}>
           {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
           {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
