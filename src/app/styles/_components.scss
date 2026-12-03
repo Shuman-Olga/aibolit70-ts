@@ -1013,14 +1013,15 @@
 }
 .content-profile {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 30px;
   align-items: center;
-  margin: 28px 0 38px;
-  padding: 26px;
+  margin: 30px 0 44px;
+  padding: 30px;
   border: 1px solid #dcebe1;
-  border-radius: 22px;
-  background: linear-gradient(120deg, #f1f8f3, #fff);
+  border-radius: 26px;
+  background: linear-gradient(120deg, #eff8f2 0%, #fff 76%);
+  box-shadow: 0 14px 36px rgba(37, 83, 59, 0.06);
 }
 .content-profile__avatar {
   display: grid;
@@ -1037,15 +1038,17 @@
   letter-spacing: -0.04em;
 }
 .content-profile__role {
-  margin-bottom: 5px;
-  color: #2d6c53;
-  font-size: 17px;
+  margin-bottom: 8px;
+  color: #267d61;
+  font-size: 18px;
   font-weight: 800;
+  line-height: 1.4;
 }
 .content-profile__experience {
-  margin-bottom: 14px;
-  color: #66776f;
-  font-size: 14px;
+  margin-bottom: 18px;
+  color: #53675c;
+  font-size: 15px;
+  font-weight: 700;
 }
 .content-profile__tags {
   display: flex;
@@ -1067,6 +1070,18 @@
 .migrated-content--profile .content-section,
 .migrated-content--program .content-section {
   max-width: 900px;
+}
+.migrated-content--profile .content-section {
+  padding: 26px 30px;
+  border: 1px solid #e1eee5;
+  border-radius: 20px;
+  background: #fff;
+}
+.migrated-content--profile .content-section + .content-section {
+  margin-top: 16px;
+}
+.migrated-content--profile .content-section h2 {
+  color: #245f49;
 }
 .migrated-content--program .content-highlights {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1123,9 +1138,10 @@
     padding: 23px;
   }
   .content-profile {
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 110px minmax(0, 1fr);
     gap: 16px;
     padding: 18px;
+    border-radius: 20px;
   }
   .content-profile__avatar {
     width: 76px;
@@ -1155,12 +1171,12 @@
 }
 .content-profile__photo {
   display: block;
-  width: 112px;
-  height: 140px;
-  border: 6px solid #fff;
-  border-radius: 18px;
+  width: 180px;
+  height: 220px;
+  border: 7px solid #fff;
+  border-radius: 22px;
   background: #edf5ef;
-  box-shadow: 0 8px 24px rgba(32, 67, 52, 0.1);
+  box-shadow: 0 10px 28px rgba(32, 67, 52, 0.12);
   object-fit: cover;
   object-position: center 22%;
 }
@@ -1169,10 +1185,14 @@
     height: 210px;
   }
   .content-profile__photo {
-    width: 76px;
-    height: 96px;
+    width: 110px;
+    height: 136px;
     border-width: 4px;
-    border-radius: 14px;
+    border-radius: 15px;
+  }
+  .migrated-content--profile .content-section {
+    padding: 20px;
+    border-radius: 16px;
   }
 }
 
