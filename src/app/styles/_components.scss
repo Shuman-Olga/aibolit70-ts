@@ -1788,3 +1788,47 @@
   .price-program { min-height: 0; gap: 10px; padding: 15px; }
   .price-program__amount { font-size: 18px; }
 }
+
+
+/* Check-up prices */
+.price-section--checkups {
+  border-color: #dceee3;
+  background: linear-gradient(135deg, #f3faf5 0%, #fff 80%);
+}
+.price-checkups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.price-checkup {
+  display: flex;
+  min-width: 0;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e0eee5;
+  border-radius: 16px;
+  background: #fff;
+}
+.price-checkup__label {
+  color: #43866b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.price-checkup h3 {
+  margin: 0;
+  color: #365b48;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.price-section--checkups .price-section__note {
+  margin-top: 16px;
+}
+@media (max-width: 850px) {
+  .price-checkups { grid-template-columns: 1fr; }
+  .price-checkup { min-height: 0; gap: 10px; }
+}
