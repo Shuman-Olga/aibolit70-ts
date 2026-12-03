@@ -115,14 +115,14 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       {pageKey === "Prices" && page.sections && (
         <div className="price-page">
           {page.sections.map((section, index) => (
-            <section className={`price-section ${index === 2 ? "price-section--programs" : ""} ${index === 3 ? "price-section--areas" : ""}`} key={section.heading ?? index}>
+            <section className={`price-section ${section.heading === "Программы наблюдения" ? "price-section--programs" : ""} ${section.heading === "Чекапы" ? "price-section--checkups" : ""} ${section.heading === "Стоимость выезда за пределы Томска" ? "price-section--areas" : ""}`} key={section.heading ?? index}>
               {section.heading && (
                 <div className="price-section__heading">
                   <span className="price-section__number">{String(index + 1).padStart(2, "0")}</span>
                   <h2>{section.heading}</h2>
                 </div>
               )}
-              {section.bullets && index === 2 ? (
+              {section.bullets && section.heading === "Программы наблюдения" ? (
                 <div className="price-programs">
                   {section.bullets.map((item) => {
                     const separator = item.lastIndexOf(" — ");
@@ -130,6 +130,21 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                     const amount = separator >= 0 ? item.slice(separator + 3) : "";
                     return (
                       <article className="price-program" key={item}>
+                        <h3>{title}</h3>
+                        {amount && <p className="price-program__amount">{amount}</p>}
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : section.bullets && section.heading === "Чекапы" ? (
+                <div className="price-checkups">
+                  {section.bullets.map((item) => {
+                    const separator = item.lastIndexOf(" — ");
+                    const title = separator >= 0 ? item.slice(0, separator) : item;
+                    const amount = separator >= 0 ? item.slice(separator + 3) : "";
+                    return (
+                      <article className="price-checkup" key={item}>
+                        <span className="price-checkup__label">МЕДИЦИНСКИЙ ОСМОТР</span>
                         <h3>{title}</h3>
                         {amount && <p className="price-program__amount">{amount}</p>}
                       </article>
