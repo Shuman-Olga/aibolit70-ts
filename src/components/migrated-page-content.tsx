@@ -11,7 +11,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Prices" ? "migrated-content--prices" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -98,7 +98,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </div>
       )}
 
-      {page.action && (
+      {page.action && pageKey !== "Prices" && (
         <aside className="content-action">
           <div>
             <h2>{page.action.title}</h2>
@@ -156,6 +156,18 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             </section>
           ))}
         </div>
+      )}
+
+      {pageKey === "Prices" && page.action && (
+        <aside className="content-action">
+          <div>
+            <h2>{page.action.title}</h2>
+            <p>{page.action.description}</p>
+          </div>
+          <a className="button button--primary content-action__button" href={page.action.href}>
+            {page.action.label}<span aria-hidden="true">→</span>
+          </a>
+        </aside>
       )}
 
       {pageKey !== "Prices" && page.sections?.map((section, index) => (
