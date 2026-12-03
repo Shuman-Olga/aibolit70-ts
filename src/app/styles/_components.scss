@@ -1656,3 +1656,135 @@
 .patient-review__copy {
   min-width: 0;
 }
+
+
+/* Pricing page: clear service/price hierarchy */
+.migrated-content--prices .content-hero {
+  margin-bottom: 26px;
+}
+.price-page {
+  display: grid;
+  gap: 22px;
+  margin: 0 0 42px;
+}
+.price-section {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #e1eee6;
+  border-radius: 22px;
+  background: #fff;
+}
+.price-section__heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+.price-section__number {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf8f1;
+  color: #43866b;
+  font-size: 11px;
+  font-weight: 800;
+}
+.price-section__heading h2 {
+  margin: 0;
+  color: #244b39;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.price-list {
+  display: grid;
+}
+.price-list__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 2px;
+  border-bottom: 1px solid #edf3ef;
+  color: #4b6256;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.price-list__row:first-child { padding-top: 8px; }
+.price-list__row:last-child { padding-bottom: 4px; border-bottom: 0; }
+.price-list__row strong {
+  color: #236b55;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+.price-section--programs {
+  border-color: #dceee3;
+  background: linear-gradient(135deg, #f5fbf7 0%, #fff 75%);
+}
+.price-programs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.price-program {
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #e0eee5;
+  border-radius: 16px;
+  background: rgba(255,255,255,.9);
+}
+.price-program h3 {
+  margin: 0;
+  color: #365b48;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.price-program__amount {
+  margin: 0;
+  color: #23765c;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -.02em;
+}
+.price-section--areas {
+  background: #fbfdfb;
+}
+.price-section__paragraph {
+  margin: 10px 0 0;
+  color: #53695d;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.price-section__note {
+  margin: 18px 0 0;
+  padding: 13px 16px;
+  border-left: 3px solid #8bc6a5;
+  border-radius: 0 10px 10px 0;
+  background: #f0f8f3;
+  color: #587064;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.migrated-content--prices .content-action {
+  margin-top: 30px;
+}
+@media (max-width: 700px) {
+  .price-page { gap: 14px; margin-bottom: 30px; }
+  .price-section { padding: 19px 16px; border-radius: 18px; }
+  .price-section__heading { gap: 10px; margin-bottom: 10px; }
+  .price-section__number { width: 32px; height: 32px; border-radius: 10px; }
+  .price-list__row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; font-size: 13px; }
+  .price-list__row strong { font-size: 14px; }
+  .price-programs { grid-template-columns: 1fr; gap: 9px; }
+  .price-program { min-height: 0; gap: 10px; padding: 15px; }
+  .price-program__amount { font-size: 18px; }
+}
