@@ -1579,7 +1579,7 @@
 }
 
 
-/* Small decorative heart detail, kept in normal card flow */
+/* Small decorative dialogue bubble, kept in normal card flow */
 .patient-review__footer {
   display: flex;
   align-items: center;
@@ -1592,75 +1592,46 @@
 .patient-review__doctor {
   margin-top: 0;
 }
-.patient-review__heart {
+.patient-review__bubble {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
   border-radius: 14px;
   background: #eff8f2;
-  color: #8fc9a7;
+  color: #65ad91;
 }
-.patient-review__heart svg {
+.patient-review__bubble svg {
   display: block;
-  width: 29px;
-  height: 29px;
-  overflow: visible;
+  width: 30px;
+  height: 30px;
 }
-.patient-review__heart svg path:first-child {
-  fill: #b8dfc5;
-  stroke: none;
-}
-.patient-review__heart svg path:last-child {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.6;
+.patient-review__bubble svg path {
+  fill: #c5e8d4;
+  stroke: #65ad91;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.patient-review__bubble svg circle {
+  fill: #43866b;
 }
 @media (max-width: 700px) {
   .patient-review__footer {
     padding-top: 13px;
   }
-  .patient-review__heart {
-    width: 38px;
-    height: 38px;
+  .patient-review__bubble {
+    width: 40px;
+    height: 40px;
   }
 }
 
 
-/* Transparent chick doctor illustration in patient review cards */
+/* Review copy stays full width; decorative dialogue bubble sits in the footer */
 .patient-review__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
-  gap: 12px;
-  align-items: center;
+  display: block;
 }
 .patient-review__copy {
   min-width: 0;
-}
-.patient-review__illustration {
-  display: block;
-  align-self: center;
-  width: 104px;
-  height: auto;
-  object-fit: contain;
-}
-@media (max-width: 700px) {
-  .patient-review__body {
-    grid-template-columns: minmax(0, 1fr) 76px;
-    gap: 6px;
-  }
-  .patient-review__illustration {
-    width: 76px;
-  }
-}
-@media (max-width: 380px) {
-  .patient-review__body {
-    grid-template-columns: minmax(0, 1fr) 62px;
-  }
-  .patient-review__illustration {
-    width: 62px;
-  }
 }
