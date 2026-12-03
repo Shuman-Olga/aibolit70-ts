@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import type { PatientReview } from "@/data/patient-reviews";
 
 const REVIEWS_PER_PAGE = 8;
@@ -41,21 +40,16 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
                 </div>
                 <p>{review.text}</p>
               </div>
-              <Image
-                src="/images/chick-doctor-review.png"
-                alt=""
-                width={104}
-                height={156}
-                className="patient-review__illustration"
-                aria-hidden="true"
-              />
+
             </div>
             <div className="patient-review__footer">
               <span className="patient-review__doctor">Отзыв о: {review.doctor}</span>
-              <span className="patient-review__heart" aria-hidden="true">
+              <span className="patient-review__bubble" aria-hidden="true">
                 <svg viewBox="0 0 48 48" focusable="false">
-                  <path d="M24 39S6 28 6 16.8C6 8.5 16.2 5 24 14c7.8-9 18-5.5 18 2.8C42 28 24 39 24 39Z" />
-                  <path d="M11 24h8l4-7 5 14 4-7h5" />
+                  <path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h21A5.5 5.5 0 0 1 40 10.5v17a5.5 5.5 0 0 1-5.5 5.5H22l-9.5 8v-8.1A5.5 5.5 0 0 1 8 27.5v-17Z" />
+                  <circle cx="17" cy="19" r="2" />
+                  <circle cx="24" cy="19" r="2" />
+                  <circle cx="31" cy="19" r="2" />
                 </svg>
               </span>
             </div>
