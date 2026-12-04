@@ -35,6 +35,34 @@ export const otherPages: Partial<Record<PageContentKey, MigratedPage>> = {
     ]
   },
 
+  Documents: {
+    intro: "В этом разделе собраны документы детской медицинской службы «Айболит», которые могут понадобиться пациентам и их законным представителям.",
+    sections: [
+      {
+        heading: "Персональные данные",
+        paragraphs: ["Документы, связанные с обработкой и защитой персональных данных."],
+        links: [
+          { label: "Согласие на обработку персональных данных (PDF)", href: "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh-dannyh-klientov-fizicheskih-lic.pdf" },
+          { label: "Политика обработки персональных данных (PDF)", href: "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf" }
+        ]
+      },
+      {
+        heading: "Оказание медицинских услуг",
+        paragraphs: ["Форма договора об оказании медицинских услуг для ознакомления."],
+        links: [
+          { label: "Договор об оказании медицинских услуг (PDF)", href: "https://aibolit70.ru/docs/DogovorMedUslugi.pdf" }
+        ]
+      },
+      {
+        heading: "Сведения о медицинских работниках",
+        paragraphs: ["Информация об образовании, квалификации и должностях медицинских работников, участвующих в предоставлении платных медицинских услуг."],
+        links: [
+          { label: "Сведения о медицинских работниках (PDF)", href: "https://aibolit70.ru/docs/svedenijaomedrabotnikah.pdf" }
+        ]
+      }
+    ]
+  },
+
   ChekUp: {
     intro: "Педиатрический check-up — комплексный медицинский осмотр, который помогает оценить состояние здоровья ребёнка и получить рекомендации по дальнейшему наблюдению.",
     sections: [
