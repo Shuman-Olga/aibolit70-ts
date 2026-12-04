@@ -29,7 +29,7 @@ export const otherPages: Partial<Record<PageContentKey, MigratedPage>> = {
           "Актуальные сведения о разрешённых видах медицинской деятельности можно посмотреть в выписке из реестра лицензий."
         ],
         links: [
-          { label: "Посмотреть выписку из реестра лицензий (PDF)", href: "https://aibolit70.ru/docs/LO41-01043-70_00375387.pdf" }
+          { label: "Посмотреть выписку из реестра лицензий (PDF)", href: "/documents/about/license-extract-L041-01043-70-00375387.pdf" }
         ]
       }
     ]
