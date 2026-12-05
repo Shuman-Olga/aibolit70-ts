@@ -95,7 +95,10 @@ export const otherPages: Partial<Record<PageContentKey, MigratedPage>> = {
     intro: "Поиск по страницам сайта детской медицинской службы «Айболит». Воспользуйтесь поисковой строкой в шапке сайта, чтобы найти нужную услугу, врача или информационный материал.",
     sections: [{ heading: "Популярные разделы", links: [{ label: "Услуги и цены", href: ROUTES.services }, { label: "Педиатры", href: ROUTES.doctors }, { label: "Программы наблюдения", href: ROUTES.observationPrograms }, { label: "Информация для пациентов", href: ROUTES.patients }, { label: "Контакты", href: ROUTES.contacts }] }]
   },
-PravovyInformation: {
+  MapSite: {
+    intro: "Карта сайта поможет быстро найти нужный раздел: информацию о службе «Айболит», врачах, программах наблюдения, услугах и материалах для пациентов."
+  },
+  PravovyInformation: {
     intro: "В этом разделе размещены сведения о детской медицинской службе «Айболит», документы, регулирующие оказание медицинской помощи, и информация о правах пациентов.",
     sections: [
       {
