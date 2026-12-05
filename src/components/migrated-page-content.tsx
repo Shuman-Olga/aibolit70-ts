@@ -31,6 +31,28 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
 
+      {pageKey === "OurPartners" && (
+        <section className="about-team partner-feature" aria-labelledby="partner-tomoko-title">
+          <div className="about-team__photo-wrap">
+            <Image
+              className="about-team__photo"
+              src="/images/about/partners/tomoko.webp"
+              alt="Центр микрохирургии глаза «ТомОко» в Томске"
+              width={1200}
+              height={800}
+              sizes="(max-width: 760px) 100vw, 48vw"
+              priority={false}
+            />
+          </div>
+          <div className="about-team__copy">
+            <p className="about-team__eyebrow">Партнёр «Айболита»</p>
+            <h2 id="partner-tomoko-title">Центр микрохирургии глаза «ТомОко»</h2>
+            <p>Партнёрский центр, где пациенты могут получить специализированную офтальмологическую помощь. Перед обращением уточняйте доступные услуги и условия записи непосредственно в центре.</p>
+            <p><a href="https://tomoko.ru/" target="_blank" rel="noreferrer">Перейти на сайт «ТомОко» ↗</a></p>
+          </div>
+        </section>
+      )}
+
       {pageKey === "About" && (
         <section className="about-team" aria-labelledby="about-team-title">
           <div className="about-team__photo-wrap">
