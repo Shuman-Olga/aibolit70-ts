@@ -3,6 +3,17 @@ import Link from "next/link";
 import type { PageContentKey } from "@/types/content";
 import { MIGRATED_PAGES } from "@/data/migrated-pages";
 import { PatientReviewsList } from "@/components/patient-reviews-list";
+import { routes } from "@/routing/route-registry";
+
+const siteMapGroups: { title: string; keys: PageContentKey[] }[] = [
+  { title: "О нас", keys: ["About", "ControllingOrgan", "Licenses", "Documents", "OurPartners", "PravovyInformation", "Vacancies"] },
+  { title: "Педиатры", keys: ["Doctors", "DoctorSadovnikova", "DoctorPetuhova", "DoctorShevchenko", "DoctorOstrouhova"] },
+  { title: "Программы наблюдения", keys: ["Programs", "ProgramOne", "ProgramTwo", "ProgramThree"] },
+  { title: "Услуги", keys: ["ChekUp", "Uslugi", "DoctorNaDom", "Pediatr", "MedicalCertificates", "SanatornoKurortnayaKarta", "SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"] },
+  { title: "Пациентам", keys: ["ForPatients", "Prices", "SposobyOplaty", "LekarstvennoeObespechenie", "PravilaPodgotovki", "SvedeniyaSpecialistah", "NalogovyjVychet", "Otzyvy"] },
+  { title: "Блог", keys: ["Blog", "Post1", "Post2", "Post3", "Post4", "Post5", "Post6", "Post7", "Post8", "Post9", "Post10", "Post11", "Post12"] },
+  { title: "Контакты", keys: ["Contacts"] }
+];
 
 export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const page = MIGRATED_PAGES[pageKey];
@@ -30,6 +41,25 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           </div>
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
+
+      {pageKey === "MapSite" && (
+        <div className="site-map">
+          {siteMapGroups.map((group) => {
+            const items = routes.filter((route) => group.keys.includes(route.contentKey));
+            if (!items.length) return null;
+            return (
+              <section className="content-section site-map__section" key={group.title}>
+                <div className="content-section__heading"><span aria-hidden="true" /> <h2>{group.title}</h2></div>
+                <ul className="site-map__list">
+                  {items.map((route) => (
+                    <li key={route.path}><Link href={route.path}>{route.label}</Link></li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      )}
 
       {pageKey === "OurPartners" && (
         <section className="about-team partner-feature" aria-labelledby="partner-tomoko-title">
