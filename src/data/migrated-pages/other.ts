@@ -108,7 +108,7 @@ PravovyInformation: {
           "Главный врач: Петухова Ольга Викторовна."
         ],
         links: [
-          { label: "Выписка из Единого государственного реестра юридических лиц (ЕГРЮЛ, PDF)", href: "https://aibolit70.ru/docs/vypiska_iz_EGRYuL.pdf" }
+          { label: "Выписка из Единого государственного реестра юридических лиц (ЕГРЮЛ, PDF)", href: "/images/about/legal/egrul-extract.pdf" }
         ],
         note: "Выписка ЕГРЮЛ на исходном сайте сформирована 23 апреля 2024 года. Перед публикацией проверьте, не появилась ли более актуальная версия."
       },
@@ -116,46 +116,46 @@ PravovyInformation: {
         heading: "Программа государственных гарантий",
         paragraphs: ["Документы о бесплатном оказании медицинской помощи на федеральном и региональном уровнях."],
         links: [
-          { label: "Программа государственных гарантий бесплатного оказания медицинской помощи (PDF)", href: "https://aibolit70.ru/docs/programma_gosudarstvennyh_garantij_besplatnogo_okazaniya_medicinskoj_pomoshchi.pdf" },
-          { label: "Территориальная программа государственных гарантий Томской области на 2026 год и плановый период 2027–2028 годов (PDF)", href: "https://aibolit70.ru/docs/programma_gosudarstvennyh_garantij_Postanovlenie_Administratsii_Tomskoy_oblasti.pdf" }
+          { label: "Программа государственных гарантий бесплатного оказания медицинской помощи (PDF)", href: "/images/about/legal/state-guarantees-program.pdf" },
+          { label: "Территориальная программа государственных гарантий Томской области на 2026 год и плановый период 2027–2028 годов (PDF)", href: "/images/about/legal/territorial-guarantees-program-tomsk-2026.pdf" }
         ]
       },
       {
         heading: "Лекарственное обеспечение",
         paragraphs: ["Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения."],
         links: [
-          { label: "Перечень ЖНВЛП на 2026 год (PDF)", href: "https://aibolit70.ru/docs/perechen_zhiznenno_neobhodimyh_i_vazhnejshih_lekarstvennyh_preparatov_dlya_medicinskogo_primeneniya.pdf" }
+          { label: "Перечень ЖНВЛП на 2026 год (PDF)", href: "/images/about/legal/essential-medicines-list-2026.pdf" }
         ]
       },
       {
         heading: "Права и обязанности пациентов",
         paragraphs: ["Информация о правах и обязанностях граждан в сфере охраны здоровья."],
         links: [
-          { label: "Права и обязанности граждан в сфере охраны здоровья (PDF)", href: "https://aibolit70.ru/docs/prava-i-obyazannosti-grazhdan-v-sfere-ohrany-zdorovya.pdf" }
+          { label: "Права и обязанности граждан в сфере охраны здоровья (PDF)", href: "/images/about/legal/patient-rights-and-responsibilities.pdf" }
         ]
       },
       {
         heading: "Информация для пациентов",
         paragraphs: ["Документы о подготовке к исследованиям, медицинских вмешательствах, льготах и сроках ожидания платных медицинских услуг."],
         links: [
-          { label: "Правила подготовки к диагностическим исследованиям (PDF)", href: "https://aibolit70.ru/docs/pravila_podgotovki_k_diagnosticheskim_issledovaniyam.pdf" },
-          { label: "Информация о методах оказания медицинской помощи, рисках и видах медицинского вмешательства (PDF)", href: "https://aibolit70.ru/docs/inf-o-metodah-okaz-medpom-svyazannyh-s-nimi-riskah-vidah-med-vmeshat-posledstviyah-i-dr.pdf" },
-          { label: "Перечень категорий потребителей, имеющих право на льготы, и виды льгот (PDF)", href: "https://aibolit70.ru/docs/7-perechen-kategorij-potrebitelej-imeyushchih-pravo-na-poluchenie-lgot.pdf" },
-          { label: "Сроки ожидания предоставления платных медицинских услуг (PDF)", href: "https://aibolit70.ru/docs/sroki_ozhidaniya_predostavleniya_platnyh_medicinskih_uslug.pdf" }
+          { label: "Правила подготовки к диагностическим исследованиям (PDF)", href: "/images/about/legal/diagnostic-preparation-rules.pdf" },
+          { label: "Информация о методах оказания медицинской помощи, рисках и видах медицинского вмешательства (PDF)", href: "/images/about/legal/medical-interventions-and-risks.pdf" },
+          { label: "Перечень категорий потребителей, имеющих право на льготы, и виды льгот (PDF)", href: "/images/about/legal/patient-benefits-list.pdf" },
+          { label: "Сроки ожидания предоставления платных медицинских услуг (PDF)", href: "/images/about/legal/paid-services-waiting-times.pdf" }
         ]
       },
       {
         heading: "Стандарты и клинические рекомендации",
         paragraphs: ["Нормативные документы и клинические рекомендации, используемые при организации медицинской помощи."],
         links: [
-          { label: "Стандарты и порядки оказания медицинской помощи, клинические рекомендации (PDF)", href: "https://aibolit70.ru/docs/perechen_standartov_medicinskoj_pomoshchi_bolnym_pri_razlichnyh_zabolevaniyah.pdf" }
+          { label: "Стандарты и порядки оказания медицинской помощи, клинические рекомендации (PDF)", href: "/images/about/legal/medical-standards-and-guidelines.pdf" }
         ]
       },
       {
         heading: "Правила предоставления платных медицинских услуг",
         paragraphs: ["Документ определяет порядок и условия предоставления медицинскими организациями платных медицинских услуг."],
         links: [
-          { label: "Правила предоставления медицинскими организациями платных медицинских услуг (PDF)", href: "https://aibolit70.ru/docs/Postanovlenie-659-ot-30-05-2026.pdf" }
+          { label: "Правила предоставления медицинскими организациями платных медицинских услуг (PDF)", href: "/images/about/legal/paid-medical-services-rules.pdf" }
         ],
         note: "Перед запуском страницы необходимо проверить актуальность редакции нормативного документа и соответствие документа, размещённого на сайте, действующим требованиям."
       }
