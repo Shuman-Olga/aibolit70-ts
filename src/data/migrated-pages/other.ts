@@ -42,22 +42,22 @@ export const otherPages: Partial<Record<PageContentKey, MigratedPage>> = {
         heading: "Персональные данные",
         paragraphs: ["Документы, связанные с обработкой и защитой персональных данных."],
         links: [
-          { label: "Согласие на обработку персональных данных (PDF)", href: "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh-dannyh-klientov-fizicheskih-lic.pdf" },
-          { label: "Политика обработки персональных данных (PDF)", href: "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf" }
+          { label: "Согласие на обработку персональных данных (PDF)", href: "/documents/about/personal-data-consent.pdf" },
+          { label: "Политика обработки персональных данных (PDF)", href: "/documents/about/personal-data-policy.pdf" }
         ]
       },
       {
         heading: "Оказание медицинских услуг",
         paragraphs: ["Форма договора об оказании медицинских услуг для ознакомления."],
         links: [
-          { label: "Договор об оказании медицинских услуг (PDF)", href: "https://aibolit70.ru/docs/DogovorMedUslugi.pdf" }
+          { label: "Договор об оказании медицинских услуг (PDF)", href: "/documents/about/medical-services-agreement.pdf" }
         ]
       },
       {
         heading: "Сведения о медицинских работниках",
         paragraphs: ["Информация об образовании, квалификации и должностях медицинских работников, участвующих в предоставлении платных медицинских услуг."],
         links: [
-          { label: "Сведения о медицинских работниках (PDF)", href: "https://aibolit70.ru/docs/svedenijaomedrabotnikah.pdf" }
+          { label: "Сведения о медицинских работниках (PDF)", href: "/documents/about/svedenija_o_med_rabotnikah.pdf" }
         ]
       }
     ]
