@@ -8,11 +8,10 @@ export type NavigationItem = {
 };
 
 /** Shared menu tree for desktop and mobile navigation. */
-export const MAIN_NAVIGATION = [
+export const MAIN_NAVIGATION: readonly NavigationItem[] = [
   {
     href: ROUTES.about,
     children: [
-      { href: ROUTES.about },
       { href: ROUTES.controllingOrganizations },
       { href: ROUTES.licenses },
       { href: ROUTES.documents },
@@ -25,7 +24,6 @@ export const MAIN_NAVIGATION = [
   {
     href: ROUTES.observationPrograms,
     children: [
-      { href: ROUTES.observationPrograms },
       { href: ROUTES.programBaby },
       { href: ROUTES.programHealthyChild },
       { href: ROUTES.programPediatricianNearby },
@@ -34,7 +32,6 @@ export const MAIN_NAVIGATION = [
   {
     href: ROUTES.doctors,
     children: [
-      { href: ROUTES.doctors },
       { href: ROUTES.doctorSadovnikova },
       { href: ROUTES.doctorPetuhova },
       { href: ROUTES.doctorShevchenko },
@@ -44,7 +41,6 @@ export const MAIN_NAVIGATION = [
   {
     href: ROUTES.patients,
     children: [
-      { href: ROUTES.patients },
       { href: ROUTES.prices },
       { href: ROUTES.paymentMethods },
       { href: ROUTES.medicationSupply },
@@ -55,4 +51,4 @@ export const MAIN_NAVIGATION = [
     ],
   },
   { href: ROUTES.contacts },
-] as const satisfies readonly NavigationItem[];
+];
