@@ -67,6 +67,43 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       )}
 
 
+      {pageKey === "ProgramOne" && (
+        <section className="baby-program-options" aria-labelledby="baby-program-options-title">
+          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="baby-program-options-title">Два варианта программы «Малыш Хоум»</h2></div>
+          <p className="baby-program-options__intro">Оба варианта включают ежемесячное наблюдение педиатра на дому. Отличие — в объёме плановых осмотров и обследований.</p>
+          <div className="baby-program-options__grid">
+            <article className="baby-program-card baby-program-card--extended" aria-labelledby="baby-extended-title">
+              <p className="baby-program-card__eyebrow">Расширенный вариант</p>
+              <h3 id="baby-extended-title">С осмотрами специалистов и обследованиями</h3>
+              <p className="baby-program-card__price">11 000 ₽ <span>/ месяц</span></p>
+              <p className="baby-program-card__note">По опубликованному приложению к договору</p>
+              <ul>
+                <li>Всё, что входит в базовый вариант</li>
+                <li>Осмотры невролога, хирурга-ортопеда, офтальмолога и ЛОР-врача на дому</li>
+                <li>Плановые анализы на дому</li>
+                <li>УЗИ-исследования в клинике</li>
+              </ul>
+              <a className="baby-program-card__document" href="/documents/programs/malysh-home-standard-appendix-1.pdf" target="_blank" rel="noreferrer">Приложение № 1 к договору <span aria-hidden="true">↓</span></a>
+            </article>
+            <article className="baby-program-card" aria-labelledby="baby-basic-title">
+              <p className="baby-program-card__eyebrow">Базовый вариант</p>
+              <h3 id="baby-basic-title">Наблюдение педиатра и профилактика</h3>
+              <p className="baby-program-card__price">8 700 ₽ <span>/ месяц</span></p>
+              <p className="baby-program-card__note">По опубликованному приложению к договору</p>
+              <ul>
+                <li>Ежемесячные плановые осмотры педиатра на дому</li>
+                <li>Консультации и осмотры в период заболевания</li>
+                <li>Вакцинация по индивидуальному календарю</li>
+                <li>Телефонная связь с ведущим педиатром</li>
+                <li>Медицинская документация и профилактические рекомендации</li>
+              </ul>
+              <a className="baby-program-card__document" href="/documents/programs/malysh-home-standard-appendix-2.pdf" target="_blank" rel="noreferrer">Приложение № 2 к договору <span aria-hidden="true">↓</span></a>
+            </article>
+          </div>
+          <p className="baby-program-options__disclaimer">Цены приведены по опубликованным приложениям и могут быть неактуальны. Стоимость обслуживания в отдалённых районах рассчитывается отдельно. Перед оформлением договора уточните действующую цену, состав услуг и условия у администратора.</p>
+        </section>
+      )}
+
       {pageKey === "ProgramTwo" && (
         <section className="program-feature" aria-label="Программа Здоровый ребёнок Хоум Стандарт">
           <div className="program-feature__image-wrap">
@@ -327,17 +364,6 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           {section.note && <p className="content-note">{section.note}</p>}
         </section>
       ))}
-
-      {pageKey === "ProgramOne" && (
-        <section className="program-documents" aria-labelledby="program-documents-title">
-          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="program-documents-title">Документы программы</h2></div>
-          <p>В приложениях к договору приведены условия и состав обслуживания. Перед оформлением уточните у администратора, какой вариант действует для выбранного пакета.</p>
-          <div className="program-documents__list">
-            <a href="/documents/programs/malysh-home-standard-appendix-1.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение № 1 к договору</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
-            <a href="/documents/programs/malysh-home-standard-appendix-2.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение № 2 к договору</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
-          </div>
-        </section>
-      )}
 
       {pageKey === "ProgramTwo" && (
         <section className="program-documents" aria-labelledby="program-two-documents-title">
