@@ -67,6 +67,64 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       )}
 
 
+      {pageKey === "ProgramTwo" && (
+        <section className="healthy-program-overview" aria-labelledby="healthy-program-overview-title">
+          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="healthy-program-overview-title">Что входит в программу</h2></div>
+          <p className="healthy-program-overview__intro">Регулярное наблюдение педиатра дополняют профилактические осмотры специалистов и обследования в течение года.</p>
+          <div className="healthy-program-overview__grid">
+            <article className="baby-program-card">
+              <p className="baby-program-card__eyebrow">Ежемесячно</p>
+              <h3>Педиатр на дому</h3>
+              <ul>
+                <li><strong>Плановый осмотр</strong> ребёнка один раз в месяц</li>
+                <li><strong>Помощь при заболевании</strong> — консультации и осмотры по условиям программы</li>
+                <li><strong>Контроль роста и веса</strong> с оценкой динамики развития</li>
+                <li><strong>Связь с врачом</strong> по телефону с 08:00 до 20:00</li>
+              </ul>
+            </article>
+            <article className="baby-program-card">
+              <p className="baby-program-card__eyebrow">Ежегодно</p>
+              <h3>Осмотры специалистов</h3>
+              <ul>
+                <li>Невролог</li>
+                <li>Хирург-ортопед</li>
+                <li>Офтальмолог</li>
+                <li>Оториноларинголог (ЛОР)</li>
+              </ul>
+              <p className="healthy-program-overview__note">По одному плановому осмотру каждого специалиста в год.</p>
+            </article>
+            <article className="baby-program-card">
+              <p className="baby-program-card__eyebrow">Обследования</p>
+              <h3>Анализы и вакцинация</h3>
+              <ul>
+                <li>Плановый забор анализов один раз в год</li>
+                <li>Вакцинация по индивидуальному календарю ребёнка</li>
+                <li>Состав обследований и прививок согласовывается с врачом</li>
+              </ul>
+            </article>
+            <article className="baby-program-card">
+              <p className="baby-program-card__eyebrow">Каждый этап</p>
+              <h3>Профилактика и документы</h3>
+              <ul>
+                <li>Рекомендации по профилактике распространённых детских заболеваний</li>
+                <li>Ведение медицинской документации</li>
+                <li>Справки для бассейна и по месту требования</li>
+                <li>Медицинская литература для родителей</li>
+              </ul>
+            </article>
+          </div>
+          <div className="healthy-program-pricing">
+            <div>
+              <p className="baby-program-card__eyebrow">Стоимость программы</p>
+              <p className="healthy-program-pricing__amount">8 100 ₽ <span>/ месяц за одного ребёнка</span></p>
+              <p className="healthy-program-pricing__details">Для двух детей — 12 200 ₽/мес. Для отдалённых районов — 9 200–10 400 ₽/мес. за одного ребёнка.</p>
+            </div>
+            <a className="baby-program-card__document" href={ROUTES.prices}>Все цены и условия <span aria-hidden="true">→</span></a>
+          </div>
+          <p className="baby-program-options__disclaimer">Стоимость указана по ранее опубликованной информации и требует подтверждения. Перед оформлением уточните актуальную цену, территорию обслуживания и полный состав услуг у администратора.</p>
+        </section>
+      )}
+
       {pageKey === "ProgramOne" && (
         <section className="baby-program-options" aria-labelledby="baby-program-options-title">
           <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="baby-program-options-title">Два варианта программы «Малыш Хоум»</h2></div>
