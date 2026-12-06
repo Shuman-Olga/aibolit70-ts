@@ -2019,3 +2019,49 @@
   }
 }
 
+/* Full-width rounded program photos without cutting off heads */
+.migrated-content--programs-overview .content-hero__programs-image {
+  width: min(33%, 350px);
+  height: auto;
+  aspect-ratio: 900 / 620;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: transparent;
+}
+.migrated-content--programs-overview .content-hero__programs-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border-radius: inherit;
+  object-fit: contain;
+}
+.migrated-content--programs-overview .content-card__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0 0 19px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  .migrated-content--programs-overview .content-hero__programs-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 900 / 620;
+    margin-top: 2px;
+    border-radius: 18px;
+  }
+  .migrated-content--programs-overview .content-card__photo {
+    height: auto;
+    margin-bottom: 16px;
+  }
+}
+
