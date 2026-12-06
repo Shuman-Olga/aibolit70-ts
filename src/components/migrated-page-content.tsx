@@ -69,47 +69,53 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
 
       {pageKey === "ProgramTwo" && (
         <section className="healthy-program-overview" aria-labelledby="healthy-program-overview-title">
-          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="healthy-program-overview-title">Что входит в программу</h2></div>
-          <p className="healthy-program-overview__intro">Регулярное наблюдение педиатра дополняют профилактические осмотры специалистов и обследования в течение года.</p>
+          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="healthy-program-overview-title">Состав программы</h2></div>
+          <p className="healthy-program-overview__intro">Программа «Здоровый ребёнок Хоум Стандарт» рассчитана на детей от 2 до 5 лет. В неё входят регулярное наблюдение ведущего педиатра, плановые осмотры специалистов и обследования.</p>
           <div className="healthy-program-overview__grid">
             <article className="baby-program-card">
               <p className="baby-program-card__eyebrow">Ежемесячно</p>
-              <h3>Педиатр на дому</h3>
+              <h3>Ведущий врач-педиатр</h3>
               <ul>
-                <li><strong>Плановый осмотр</strong> ребёнка один раз в месяц</li>
-                <li><strong>Помощь при заболевании</strong> — консультации и осмотры по условиям программы</li>
-                <li><strong>Контроль роста и веса</strong> с оценкой динамики развития</li>
-                <li><strong>Связь с врачом</strong> по телефону с 08:00 до 20:00</li>
+                <li>Плановое наблюдение ребёнка на дому — один раз в месяц</li>
+                <li>Вызов педиатра на дом при заболевании — по показаниям</li>
+                <li>Мобильная связь с ведущим педиатром в рабочее время, с 08:00 до 20:00</li>
               </ul>
             </article>
             <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">Ежегодно</p>
-              <h3>Осмотры специалистов</h3>
+              <p className="baby-program-card__eyebrow">1 раз в год</p>
+              <h3>Осмотры врачей-специалистов на дому</h3>
               <ul>
                 <li>Невролог</li>
                 <li>Хирург-ортопед</li>
                 <li>Офтальмолог</li>
                 <li>Оториноларинголог (ЛОР)</li>
               </ul>
-              <p className="healthy-program-overview__note">По одному плановому осмотру каждого специалиста в год.</p>
             </article>
             <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">Обследования</p>
-              <h3>Анализы и вакцинация</h3>
+              <p className="baby-program-card__eyebrow">1 раз в год</p>
+              <h3>Плановые анализы на дому</h3>
               <ul>
-                <li>Плановый забор анализов один раз в год</li>
-                <li>Вакцинация по индивидуальному календарю ребёнка</li>
-                <li>Состав обследований и прививок согласовывается с врачом</li>
+                <li>Общий клинический анализ крови (развёрнутый)</li>
+                <li>Общий анализ мочи</li>
+                <li>Анализ кала на яйца глист</li>
               </ul>
             </article>
             <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">Каждый этап</p>
-              <h3>Профилактика и документы</h3>
+              <p className="baby-program-card__eyebrow">По назначению</p>
+              <h3>Дополнительные обследования и вакцинация</h3>
               <ul>
-                <li>Рекомендации по профилактике распространённых детских заболеваний</li>
-                <li>Ведение медицинской документации</li>
-                <li>Справки для бассейна и по месту требования</li>
-                <li>Медицинская литература для родителей</li>
+                <li>УЗИ в клинике — одно исследование в год по назначению врача</li>
+                <li>Вакцинация по индивидуальному календарю</li>
+                <li>Проба Манту</li>
+                <li>Стоимость вакцины входит в программу</li>
+              </ul>
+            </article>
+            <article className="baby-program-card">
+              <p className="baby-program-card__eyebrow">По необходимости</p>
+              <h3>Медицинская документация</h3>
+              <ul>
+                <li>Справка для посещения бассейна</li>
+                <li>Медицинская справка по месту требования</li>
               </ul>
             </article>
           </div>
@@ -117,11 +123,12 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <div>
               <p className="baby-program-card__eyebrow">Стоимость программы</p>
               <p className="healthy-program-pricing__amount">8 100 ₽ <span>/ месяц за одного ребёнка</span></p>
-              <p className="healthy-program-pricing__details">Для двух детей — 12 200 ₽/мес. Для отдалённых районов — 9 200–10 400 ₽/мес. за одного ребёнка.</p>
+              <p className="healthy-program-pricing__details">Для двух детей — 12 200 ₽ в месяц.</p>
+              <p className="healthy-program-pricing__details">Минимальный срок договора — 3 месяца. Первый платёж за три месяца вносится сразу.</p>
             </div>
             <a className="baby-program-card__document" href={routes.find((route) => route.contentKey === "Prices")?.path ?? "/"}>Все цены и условия <span aria-hidden="true">→</span></a>
           </div>
-          <p className="baby-program-options__disclaimer">Стоимость указана по ранее опубликованной информации и требует подтверждения. Перед оформлением уточните актуальную цену, территорию обслуживания и полный состав услуг у администратора.</p>
+          <p className="baby-program-options__disclaimer">Стоимость и информация на сайте носят справочный характер и не являются публичной офертой. Для отдельных районов города и Томского района стоимость может повышаться в зависимости от расстояния. Уточните актуальную цену у администратора.</p>
         </section>
       )}
 
