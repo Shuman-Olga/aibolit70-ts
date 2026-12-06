@@ -29,6 +29,9 @@ export function HomeReviews() {
                 <div className={styles.reviewCardTop}>
                   <span>{review.date}</span>
                 </div>
+                <div className={styles.reviewStars} role="img" aria-label="Оценка 5 из 5">
+                  ★★★★★
+                </div>
                 <p>«{review.text}»</p>
                 <strong>{review.author}</strong>
                 <span className={styles.reviewDoctor}>Отзыв о {review.doctor}</span>
