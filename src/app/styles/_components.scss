@@ -2065,3 +2065,22 @@
   }
 }
 
+
+
+/* Baby Home Standard program page */
+.program-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); align-items:center; gap:clamp(22px,4vw,48px); margin:0 0 30px; padding:clamp(18px,3vw,30px); border:1px solid #dcebe1; border-radius:24px; background:linear-gradient(120deg,#f3faf5,#fff); }
+.program-feature__image-wrap { overflow:hidden; border-radius:18px; background:#eaf4ee; }
+.program-feature__image { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
+.program-feature__copy > span { color:#43866b; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.program-feature__copy h2 { margin:10px 0; color:#29483a; font-size:clamp(23px,2.8vw,32px); line-height:1.2; }
+.program-feature__copy p { margin:0; color:#596e62; font-size:16px; line-height:1.75; }
+.program-documents { max-width:900px; margin:38px 0 0; padding:26px 30px; border:1px solid #dcebe1; border-radius:22px; background:#f7fbf8; }
+.program-documents > p { color:#596e62; font-size:15px; line-height:1.7; }
+.program-documents__list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.program-documents__list a { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:76px; padding:16px 18px; border:1px solid #dcebe1; border-radius:15px; background:#fff; color:#2d6c53; text-decoration:none; transition:border-color 160ms ease,transform 160ms ease; }
+.program-documents__list a:hover { transform:translateY(-2px); border-color:#9fc9ad; }
+.program-documents__list span { display:grid; gap:5px; }
+.program-documents__list strong { font-size:15px; }
+.program-documents__list small { color:#77877e; font-size:12px; }
+.program-documents__list b { display:grid; width:34px; height:34px; flex:0 0 34px; place-items:center; border-radius:10px; background:#eaf4ee; font-size:19px; }
+@media (max-width:760px) { .program-feature { grid-template-columns:1fr; gap:18px; padding:16px; border-radius:19px; } .program-feature__image { aspect-ratio:16/10; } .program-documents { padding:20px 17px; } .program-documents__list { grid-template-columns:1fr; } }
