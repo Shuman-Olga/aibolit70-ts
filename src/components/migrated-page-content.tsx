@@ -337,6 +337,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <a href="/documents/programs/malysh-home-standard-appendix-2.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение № 2 к договору</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
           </div>
         </section>
+      )}
 
       {pageKey === "ProgramTwo" && (
         <section className="program-documents" aria-labelledby="program-two-documents-title">
@@ -346,8 +347,6 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <a href="https://aibolit70.ru/docs/prilozhenie-k-dogovoru-3.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение к договору № 1</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
           </div>
         </section>
-      )}
-
       )}
     </div>
   );
