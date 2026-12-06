@@ -53,6 +53,19 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
 
+      {pageKey === "ProgramOne" && (
+        <section className="program-feature" aria-label="Программа Малыш Хоум Стандарт">
+          <div className="program-feature__image-wrap">
+            <Image className="program-feature__image" src="/images/programs/program-malysh-home-standard.webp" alt="Программа наблюдения за здоровьем малыша от рождения до двух лет" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
+          </div>
+          <div className="program-feature__copy">
+            <span>Первые два года жизни</span>
+            <h2>Плановое наблюдение малыша</h2>
+            <p>Программа помогает заранее организовать визиты педиатра, профилактические осмотры и обследования. Точный перечень услуг и график обслуживания закрепляются в приложении к договору.</p>
+          </div>
+        </section>
+      )}
+
       {pageKey === "MapSite" && (
         <div className="site-map">
           {siteMapGroups.map((group) => {
@@ -300,6 +313,17 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           {section.note && <p className="content-note">{section.note}</p>}
         </section>
       ))}
+
+      {pageKey === "ProgramOne" && (
+        <section className="program-documents" aria-labelledby="program-documents-title">
+          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="program-documents-title">Документы программы</h2></div>
+          <p>В приложениях к договору приведены условия и состав обслуживания. Перед оформлением уточните у администратора, какой вариант действует для выбранного пакета.</p>
+          <div className="program-documents__list">
+            <a href="/documents/programs/malysh-home-standard-appendix-1.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение № 1 к договору</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
+            <a href="/documents/programs/malysh-home-standard-appendix-2.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение № 2 к договору</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
