@@ -70,7 +70,6 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       {pageKey === "ProgramTwo" && (
         <section className="healthy-program-overview" aria-labelledby="healthy-program-overview-title">
           <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="healthy-program-overview-title">Состав программы</h2></div>
-          <p className="healthy-program-overview__intro">Программа «Здоровый ребёнок Хоум Стандарт» рассчитана на детей от 2 до 5 лет. В неё входят регулярное наблюдение ведущего педиатра, плановые осмотры специалистов и обследования.</p>
           <div className="healthy-program-overview__grid">
             <article className="baby-program-card">
               <p className="baby-program-card__eyebrow">Ежемесячно</p>
@@ -173,20 +172,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 
-      {pageKey === "ProgramTwo" && (
-        <section className="program-feature" aria-label="Программа Здоровый ребёнок Хоум Стандарт">
-          <div className="program-feature__image-wrap">
-            <Image className="program-feature__image" src="/images/programs/program-healthy-child.webp" alt="Программа наблюдения за здоровьем ребёнка от двух до пяти лет" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
-          </div>
-          <div className="program-feature__copy">
-            <span>Здоровье дошкольника</span>
-            <h2>Плановое наблюдение ребёнка от 2 до 5 лет</h2>
-            <p>Педиатрическое сопровождение, профилактические осмотры и помощь в организации вакцинации — по программе и условиям договора.</p>
-          </div>
-        </section>
-      )}
-
-      {pageKey === "MapSite" && (
+      {pageKey === "MapSite"      {pageKey === "MapSite" && (
         <div className="site-map">
           {siteMapGroups.map((group) => {
             const items = routes.filter((route) => group.keys.includes(route.contentKey));
@@ -311,7 +297,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </div>
       )}
 
-      {page.highlights && (
+      {page.highlights && pageKey !== "ProgramTwo" && (
         <div className="content-highlights">
           {page.highlights.map((item) => (
             <article className="content-highlight" key={item.mark}>
@@ -323,7 +309,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </div>
       )}
 
-      {page.action && pageKey !== "Prices" && (
+      {page.action && pageKey !== "Prices" && pageKey !== "ProgramTwo" && (
         <aside className="content-action">
           <div>
             <h2>{page.action.title}</h2>
@@ -410,7 +396,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
-      {pageKey !== "Prices" && page.sections?.map((section, index) => (
+      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && page.sections?.map((section, index) => (
         <section className="content-section" key={section.heading ?? index}>
           {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
           {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
