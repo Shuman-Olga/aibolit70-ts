@@ -119,7 +119,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               <p className="healthy-program-pricing__amount">8 100 ₽ <span>/ месяц за одного ребёнка</span></p>
               <p className="healthy-program-pricing__details">Для двух детей — 12 200 ₽/мес. Для отдалённых районов — 9 200–10 400 ₽/мес. за одного ребёнка.</p>
             </div>
-            <a className="baby-program-card__document" href={ROUTES.prices}>Все цены и условия <span aria-hidden="true">→</span></a>
+            <a className="baby-program-card__document" href={routes.find((route) => route.contentKey === "Prices")?.path ?? "/"}>Все цены и условия <span aria-hidden="true">→</span></a>
           </div>
           <p className="baby-program-options__disclaimer">Стоимость указана по ранее опубликованной информации и требует подтверждения. Перед оформлением уточните актуальную цену, территорию обслуживания и полный состав услуг у администратора.</p>
         </section>
