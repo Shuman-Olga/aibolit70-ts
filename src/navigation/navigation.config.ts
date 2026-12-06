@@ -18,6 +18,7 @@ export const MAIN_NAVIGATION: readonly NavigationItem[] = [
       { href: ROUTES.partners },
       { href: ROUTES.legalInformation },
       { href: ROUTES.vacancies },
+      { href: ROUTES.siteMap },
     ],
   },
   { href: ROUTES.services },
