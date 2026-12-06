@@ -24,3 +24,15 @@
   .baby-program-options__grid { grid-template-columns: 1fr; }
   .baby-program-card { border-radius: 18px; }
 }
+
+/* Refined Baby Home cards: service benefits first, pricing at the bottom */
+.baby-program-card ul { list-style: none; padding: 0; gap: .85rem; margin: .25rem 0 1.5rem; }
+.baby-program-card li { position: relative; padding: 0 0 0 1.55rem; line-height: 1.55; }
+.baby-program-card li::before { content: "✓"; position: absolute; left: 0; top: .05rem; display: grid; place-items: center; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: #e6f5ed; color: #237b60; font-size: .72rem; font-weight: 800; }
+.baby-program-card li strong { color: #244b3e; }
+.baby-program-card__pricing { margin-top: auto; padding: 1.15rem 0 1rem; border-top: 1px solid #dcece4; }
+.baby-program-card__pricing .baby-program-card__price { font-size: clamp(1.9rem, 3vw, 2.35rem); }
+.baby-program-card__pricing .baby-program-card__note { margin: .35rem 0 0; line-height: 1.5; }
+.baby-program-card__document { margin-top: .25rem; }
+.content-highlight__mark { max-width: 100%; white-space: nowrap; font-size: .95rem; line-height: 1.15; padding: .5rem .65rem; }
+.content-highlight h2 { margin-top: .85rem; }
