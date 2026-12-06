@@ -66,6 +66,20 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 
+
+      {pageKey === "ProgramTwo" && (
+        <section className="program-feature" aria-label="Программа Здоровый ребёнок Хоум Стандарт">
+          <div className="program-feature__image-wrap">
+            <Image className="program-feature__image" src="/images/programs/program-healthy-child.webp" alt="Программа наблюдения за здоровьем ребёнка от двух до пяти лет" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
+          </div>
+          <div className="program-feature__copy">
+            <span>Здоровье дошкольника</span>
+            <h2>Плановое наблюдение ребёнка от 2 до 5 лет</h2>
+            <p>Педиатрическое сопровождение, профилактические осмотры и помощь в организации вакцинации — по программе и условиям договора.</p>
+          </div>
+        </section>
+      )}
+
       {pageKey === "MapSite" && (
         <div className="site-map">
           {siteMapGroups.map((group) => {
@@ -323,6 +337,17 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <a href="/documents/programs/malysh-home-standard-appendix-2.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение № 2 к договору</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
           </div>
         </section>
+
+      {pageKey === "ProgramTwo" && (
+        <section className="program-documents" aria-labelledby="program-two-documents-title">
+          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="program-two-documents-title">Документы программы</h2></div>
+          <p>В приложении к договору указан состав услуг и базовые условия программы. Перед оформлением уточните актуальную редакцию документа и стоимость у администратора.</p>
+          <div className="program-documents__list">
+            <a href="https://aibolit70.ru/docs/prilozhenie-k-dogovoru-3.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение к договору № 1</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
+          </div>
+        </section>
+      )}
+
       )}
     </div>
   );
