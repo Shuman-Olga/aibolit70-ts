@@ -75,28 +75,32 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <article className="baby-program-card baby-program-card--extended" aria-labelledby="baby-extended-title">
               <p className="baby-program-card__eyebrow">Расширенный вариант</p>
               <h3 id="baby-extended-title">С осмотрами специалистов и обследованиями</h3>
-              <p className="baby-program-card__price">11 000 ₽ <span>/ месяц за одного ребёнка</span></p>
-              <p className="baby-program-card__note">Для двух детей — 16 500 ₽/мес. По старой публикации; отдалённые районы — 12 100–13 300 ₽/мес. за одного ребёнка.</p>
               <ul>
-                <li>Все услуги базового варианта</li>
-                <li>Невролог: 6 осмотров; хирург-ортопед: 4; офтальмолог: 4; ЛОР: 1</li>
-                <li>Общий анализ крови и мочи — по 3 раза; кал на яйца глист — 1 раз; другие исследования — по приложению</li>
-                <li>УЗИ в клинике: тазобедренных суставов, органов брюшной полости, сердца, почек и головного мозга</li>
+                <li><strong>Педиатр на дому</strong> — ежемесячные плановые осмотры и помощь при заболевании</li>
+                <li><strong>Профилактика со специалистами</strong> — невролог 6 раз, хирург-ортопед 4 раза, офтальмолог 4 раза, ЛОР 1 раз</li>
+                <li><strong>Лабораторные исследования</strong> — общий анализ крови и мочи по 3 раза, кал на яйца глист 1 раз</li>
+                <li><strong>УЗИ в клинике</strong> — тазобедренных суставов, брюшной полости, сердца, почек и головного мозга</li>
               </ul>
+              <div className="baby-program-card__pricing">
+                <p className="baby-program-card__price">11 000 ₽ <span>/ месяц за одного ребёнка</span></p>
+                <p className="baby-program-card__note">Для двух детей — 16 500 ₽/мес. Для отдалённых районов — 12 100–13 300 ₽/мес. за одного ребёнка.</p>
+              </div>
               <a className="baby-program-card__document" href="/documents/programs/malysh-home-standard-appendix-1.pdf" target="_blank" rel="noreferrer">Приложение № 1 к договору <span aria-hidden="true">↓</span></a>
             </article>
             <article className="baby-program-card" aria-labelledby="baby-basic-title">
               <p className="baby-program-card__eyebrow">Базовый вариант</p>
               <h3 id="baby-basic-title">Наблюдение педиатра и профилактика</h3>
-              <p className="baby-program-card__price">8 700 ₽ <span>/ месяц за одного ребёнка</span></p>
-              <p className="baby-program-card__note">Для двух детей — 13 100 ₽/мес. По старой публикации; отдалённые районы — 9 800–11 000 ₽/мес. за одного ребёнка.</p>
               <ul>
-                <li>Ежемесячные плановые осмотры педиатра на дому</li>
-                <li>Консультации и осмотры в период заболевания</li>
-                <li>Вакцинация по индивидуальному календарю; перечень вакцин и условия оплаты — в приложении</li>
-                <li>Телефонная связь с ведущим педиатром с 08:00 до 20:00</li>
-                <li>Медицинская документация и профилактические рекомендации</li>
+                <li><strong>Педиатр на дому</strong> — плановый осмотр один раз в месяц</li>
+                <li><strong>Помощь при заболевании</strong> — консультации и осмотры врача</li>
+                <li><strong>Вакцинация</strong> — по индивидуальному календарю и условиям приложения</li>
+                <li><strong>Связь с врачом</strong> — телефонные консультации с 08:00 до 20:00</li>
+                <li><strong>Забота о развитии</strong> — контроль роста и веса, медицинские документы и рекомендации родителям</li>
               </ul>
+              <div className="baby-program-card__pricing">
+                <p className="baby-program-card__price">8 700 ₽ <span>/ месяц за одного ребёнка</span></p>
+                <p className="baby-program-card__note">Для двух детей — 13 100 ₽/мес. Для отдалённых районов — 9 800–11 000 ₽/мес. за одного ребёнка.</p>
+              </div>
               <a className="baby-program-card__document" href="/documents/programs/malysh-home-standard-appendix-2.pdf" target="_blank" rel="noreferrer">Приложение № 2 к договору <span aria-hidden="true">↓</span></a>
             </article>
           </div>
