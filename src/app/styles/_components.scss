@@ -2088,3 +2088,21 @@
 .program-documents__list small { color:#77877e; font-size:12px; }
 .program-documents__list b { display:grid; width:34px; height:34px; flex:0 0 34px; place-items:center; border-radius:10px; background:#eaf4ee; font-size:19px; }
 @media (max-width:760px) { .program-feature { grid-template-columns:1fr; gap:18px; padding:16px; border-radius:19px; } .program-feature__image { aspect-ratio:16/10; } .program-documents { padding:20px 17px; } .program-documents__list { grid-template-columns:1fr; } }
+
+/* Healthy Child Home program layout, visually paired with Baby Home */
+.healthy-program-overview { margin: 2.5rem 0; }
+.healthy-program-overview__intro { max-width: 780px; margin: 0 0 1.25rem; color: #53665f; }
+.healthy-program-overview__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; align-items: stretch; }
+.healthy-program-overview__grid .baby-program-card { min-height: 100%; }
+.healthy-program-overview__grid .baby-program-card ul { margin-bottom: .4rem; }
+.healthy-program-overview__note { margin: .5rem 0 0; color: #64746e; font-size: .9rem; }
+.healthy-program-pricing { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1.2rem; padding: 1.35rem 1.5rem; border: 1px solid #b7ddce; border-radius: 18px; background: #f0faf5; }
+.healthy-program-pricing__amount { margin: .25rem 0; color: #176f56; font-size: clamp(1.9rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.2; }
+.healthy-program-pricing__amount span { color: #53665f; font-size: .95rem; font-weight: 500; }
+.healthy-program-pricing__details { margin: .35rem 0 0; color: #64746e; font-size: .9rem; line-height: 1.5; }
+.healthy-program-pricing .baby-program-card__document { flex: 0 0 auto; min-width: 190px; margin: 0; background: #fff; }
+@media (max-width: 760px) {
+  .healthy-program-overview__grid { grid-template-columns: 1fr; }
+  .healthy-program-pricing { align-items: stretch; flex-direction: column; }
+  .healthy-program-pricing .baby-program-card__document { width: 100%; }
+}
