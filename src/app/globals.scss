@@ -1,3 +1,26 @@
 @use "./styles/tokens";
 @use "./styles/base";
 @use "./styles/components";
+
+
+/* Two clearly differentiated options for the 0–2 observation program */
+.baby-program-options { margin: 2.5rem 0; }
+.baby-program-options__intro { max-width: 760px; margin: 0 0 1.25rem; color: var(--color-text-muted, #53665f); }
+.baby-program-options__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.baby-program-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #cfe7dc; border-radius: 22px; background: #fff; box-shadow: 0 12px 34px rgb(34 91 69 / 7%); }
+.baby-program-card--extended { background: linear-gradient(160deg, #f0faf5 0%, #fff 72%); border-color: #9ed8c2; }
+.baby-program-card__eyebrow { margin: 0 0 .65rem; color: #267c63; font-size: .82rem; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; }
+.baby-program-card h3 { margin: 0 0 1rem; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.25; }
+.baby-program-card__price { margin: 0; color: #176f56; font-size: clamp(1.8rem, 3vw, 2.35rem); font-weight: 800; line-height: 1.2; }
+.baby-program-card__price span { color: #53665f; font-size: .95rem; font-weight: 500; }
+.baby-program-card__note { margin: .35rem 0 1.1rem; color: #64746e; font-size: .84rem; }
+.baby-program-card ul { display: grid; gap: .65rem; margin: 0 0 1.5rem; padding-left: 1.2rem; }
+.baby-program-card li { padding-left: .15rem; line-height: 1.5; }
+.baby-program-card__document { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding: .9rem 1rem; border: 1px solid #b7ddce; border-radius: 12px; color: #176f56; font-weight: 700; text-decoration: none; }
+.baby-program-card__document:hover { background: #e8f7ef; }
+.baby-program-card__document:focus-visible { outline: 3px solid #167baf; outline-offset: 3px; }
+.baby-program-options__disclaimer { margin: 1rem 0 0; padding: 1rem 1.1rem; border-left: 3px solid #75bfa3; border-radius: 0 10px 10px 0; background: #f3faf6; color: #52635c; font-size: .9rem; line-height: 1.55; }
+@media (max-width: 760px) {
+  .baby-program-options__grid { grid-template-columns: 1fr; }
+  .baby-program-card { border-radius: 18px; }
+}
