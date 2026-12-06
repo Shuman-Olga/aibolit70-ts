@@ -172,7 +172,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 
-      {pageKey === "MapSite"      {pageKey === "MapSite" && (
+      {pageKey === "MapSite" && (
         <div className="site-map">
           {siteMapGroups.map((group) => {
             const items = routes.filter((route) => group.keys.includes(route.contentKey));
