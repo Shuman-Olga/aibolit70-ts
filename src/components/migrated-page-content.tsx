@@ -53,7 +53,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         ) : pageKey === "ProgramTwo" ? (
           <div className="content-hero__programs-image healthy-program-hero-image">
             <Image
-              src="/images/programs/program-healthy-child.webp"
+              src="/images/programs/program-healthy-child-standard.webp"
               alt="Программа наблюдения за здоровьем ребёнка от двух до пяти лет"
               width={1200}
               height={800}
