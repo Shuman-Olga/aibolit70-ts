@@ -436,7 +436,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="program-two-documents-title">Документы программы</h2></div>
           <p>В приложении к договору указан состав услуг и базовые условия программы. Перед оформлением уточните актуальную редакцию документа и стоимость у администратора.</p>
           <div className="program-documents__list">
-            <a href="https://aibolit70.ru/docs/prilozhenie-k-dogovoru-3.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение к договору № 1</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
+            <a href="/documents/programs/healthy-child-home-standard-appendix.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение к договору № 1</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
           </div>
         </section>
       )}
