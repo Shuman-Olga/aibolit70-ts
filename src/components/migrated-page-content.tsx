@@ -171,6 +171,68 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 
+      {pageKey === "ProgramThree" && (
+        <>
+          <section className="program-feature" aria-label="Программа Педиатр рядом">
+            <div className="program-feature__image-wrap">
+              <Image
+                className="program-feature__image"
+                src="/images/programs/program-pediatrician-nearby.webp"
+                alt="Педиатр осматривает ребёнка — программа наблюдения с пяти лет"
+                width={1200}
+                height={800}
+                sizes="(max-width: 760px) 100vw, 42vw"
+                priority
+              />
+            </div>
+            <div className="program-feature__copy">
+              <span>Для детей от 5 лет</span>
+              <h2>Постоянный педиатр и плановая профилактика</h2>
+              <p>Программа помогает поддерживать регулярный контакт с врачом, проходить ежегодные осмотры специалистов и не откладывать профилактические обследования. План наблюдения и состав услуг закрепляются в приложении к договору.</p>
+            </div>
+          </section>
+
+          <section className="baby-program-options" aria-labelledby="nearby-program-options-title">
+            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="nearby-program-options-title">Что входит в программу</h2></div>
+            <p className="baby-program-options__intro">В программу включены регулярное наблюдение педиатра, ежегодные осмотры профильных врачей и профилактические мероприятия.</p>
+            <div className="baby-program-options__grid">
+              <article className="baby-program-card baby-program-card--extended">
+                <p className="baby-program-card__eyebrow">Регулярное наблюдение</p>
+                <h3>Педиатр и профильные специалисты</h3>
+                <ul>
+                  <li><strong>Педиатр на дому</strong> — плановый осмотр один раз в месяц</li>
+                  <li><strong>Помощь при заболевании</strong> — консультации и осмотры в период болезни</li>
+                  <li><strong>Связь с врачом</strong> — телефонная консультация с 08:00 до 20:00</li>
+                  <li><strong>Контроль развития</strong> — измерение роста и веса ребёнка на дому</li>
+                  <li><strong>Осмотры специалистов раз в год</strong> — невролог, хирург-ортопед, офтальмолог и ЛОР</li>
+                </ul>
+              </article>
+              <article className="baby-program-card">
+                <p className="baby-program-card__eyebrow">Обследования и профилактика</p>
+                <h3>Анализы, вакцинация и медицинские документы</h3>
+                <ul>
+                  <li><strong>Анализы на дому раз в год</strong> — развёрнутый общий анализ крови, общий анализ мочи и анализ кала на яйца глист</li>
+                  <li><strong>Вакцинация</strong> — профилактические прививки по индивидуальному календарю</li>
+                  <li><strong>Медицинские документы</strong> — справка для бассейна и справка по месту требования</li>
+                  <li><strong>Профилактическая поддержка</strong> — рекомендации по предупреждению простудных заболеваний, рахита, анемии и других состояний</li>
+                  <li><strong>Дополнительно</strong> — медицинская литература; консультации сверх программы оплачиваются отдельно</li>
+                </ul>
+              </article>
+            </div>
+            <div className="healthy-program-pricing">
+              <div>
+                <p className="baby-program-card__eyebrow">Стоимость программы</p>
+                <p className="healthy-program-pricing__amount">6 900 ₽ <span>/ месяц за одного ребёнка</span></p>
+                <p className="healthy-program-pricing__details">Для двух детей — 10 400 ₽ в месяц.</p>
+                <p className="healthy-program-pricing__details">Минимальный срок договора — 3 месяца. Первый платёж за три месяца вносится сразу.</p>
+              </div>
+              <a className="baby-program-card__document" href="https://aibolit70.ru/docs/prilozhenie-k-dogovoru-4.pdf" target="_blank" rel="noreferrer">Приложение № 1 к договору <span aria-hidden="true">↓</span></a>
+            </div>
+            <p className="baby-program-options__disclaimer">Для отдалённых районов в приложении к договору указана стоимость 8 100–9 200 ₽ в месяц за одного ребёнка. Дополнительные консультации оплачиваются отдельно. Информация и цены носят справочный характер и не являются публичной офертой — уточняйте актуальные условия у администратора.</p>
+          </section>
+        </>
+      )}
+
       {pageKey === "MapSite" && (
         <div className="site-map">
           {siteMapGroups.map((group) => {
