@@ -370,7 +370,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </div>
       )}
 
-      {page.action && pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "ProgramThree" && (
+      {page.action && pageKey !== "Prices" && (
         <aside className="content-action">
           <div>
             <h2>{page.action.title}</h2>
