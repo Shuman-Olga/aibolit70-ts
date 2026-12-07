@@ -52,7 +52,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           </div>
         ) : pageKey === "ProgramTwo" ? (
           <span className="content-hero__decor" aria-hidden="true">✳</span>
- aria-hidden="true">✳</span>}
+        ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
 
       {pageKey === "ProgramOne" && (
