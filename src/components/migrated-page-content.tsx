@@ -295,7 +295,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 
-  {pageKey === "DoctorSadovnikova" && page.profile && (
+  {page.profile && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -303,8 +303,9 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               "@context": "https://schema.org",
               "@type": "Physician",
               name: page.profile.name,
-              url: "https://aibolit70.ru/doctors/sadovnikova-elena-gennadevna/",
-              image: page.profile.image,
+              description: page.intro,
+              url: `https://aibolit70.ru${routes.find((route) => route.contentKey === pageKey)?.path ?? "/"}`,
+              image: `https://aibolit70.ru${page.profile.image ?? ""}`,
               jobTitle: page.profile.role,
               worksFor: {
                 "@type": "MedicalBusiness",
