@@ -51,17 +51,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             />
           </div>
         ) : pageKey === "ProgramTwo" ? (
-          <div className="content-hero__programs-image healthy-program-hero-image">
-            <Image
-              src="/images/programs/program-healthy-child-standard.webp"
-              alt="Программа наблюдения за здоровьем ребёнка от двух до пяти лет"
-              width={1200}
-              height={800}
-              sizes="(max-width: 760px) 100vw, 34vw"
-              priority
-            />
-          </div>
-        ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
+          <span className="content-hero__decor" aria-hidden="true">✳</span>
+ aria-hidden="true">✳</span>}
       </section>
 
       {pageKey === "ProgramOne" && (
@@ -79,67 +70,64 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
 
 
       {pageKey === "ProgramTwo" && (
-        <section className="healthy-program-overview" aria-labelledby="healthy-program-overview-title">
-          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="healthy-program-overview-title">Состав программы</h2></div>
-          <div className="healthy-program-overview__grid">
-            <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">Ежемесячно</p>
-              <h3>Ведущий врач-педиатр</h3>
-              <ul>
-                <li>Плановое наблюдение ребёнка на дому — один раз в месяц</li>
-                <li>Вызов педиатра на дом при заболевании — по показаниям</li>
-                <li>Мобильная связь с ведущим педиатром в рабочее время, с 08:00 до 20:00</li>
-              </ul>
-            </article>
-            <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">1 раз в год</p>
-              <h3>Осмотры врачей-специалистов на дому</h3>
-              <ul>
-                <li>Невролог</li>
-                <li>Хирург-ортопед</li>
-                <li>Офтальмолог</li>
-                <li>Оториноларинголог (ЛОР)</li>
-              </ul>
-            </article>
-            <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">1 раз в год</p>
-              <h3>Плановые анализы на дому</h3>
-              <ul>
-                <li>Общий клинический анализ крови (развёрнутый)</li>
-                <li>Общий анализ мочи</li>
-                <li>Анализ кала на яйца глист</li>
-              </ul>
-            </article>
-            <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">По назначению</p>
-              <h3>Дополнительные обследования и вакцинация</h3>
-              <ul>
-                <li>УЗИ в клинике — одно исследование в год по назначению врача</li>
-                <li>Вакцинация по индивидуальному календарю</li>
-                <li>Проба Манту</li>
-                <li>Стоимость вакцины входит в программу</li>
-              </ul>
-            </article>
-            <article className="baby-program-card">
-              <p className="baby-program-card__eyebrow">По необходимости</p>
-              <h3>Медицинская документация</h3>
-              <ul>
-                <li>Справка для посещения бассейна</li>
-                <li>Медицинская справка по месту требования</li>
-              </ul>
-            </article>
-          </div>
-          <div className="healthy-program-pricing">
-            <div>
-              <p className="baby-program-card__eyebrow">Стоимость программы</p>
-              <p className="healthy-program-pricing__amount">8 100 ₽ <span>/ месяц за одного ребёнка</span></p>
-              <p className="healthy-program-pricing__details">Для двух детей — 12 200 ₽ в месяц.</p>
-              <p className="healthy-program-pricing__details">Минимальный срок договора — 3 месяца. Первый платёж за три месяца вносится сразу.</p>
+        <>
+          <section className="program-feature" aria-label="Программа Здоровый ребёнок Хоум Стандарт">
+            <div className="program-feature__image-wrap">
+              <Image
+                className="program-feature__image"
+                src="/images/programs/program-healthy-child-standard.webp"
+                alt="Программа наблюдения за здоровьем ребёнка от двух до пяти лет"
+                width={1200}
+                height={800}
+                sizes="(max-width: 760px) 100vw, 42vw"
+                priority
+              />
             </div>
-            <a className="baby-program-card__document" href={routes.find((route) => route.contentKey === "Prices")?.path ?? "/"}>Все цены и условия <span aria-hidden="true">→</span></a>
-          </div>
-          <p className="baby-program-options__disclaimer">Стоимость и информация на сайте носят справочный характер и не являются публичной офертой. Для отдельных районов города и Томского района стоимость может повышаться в зависимости от расстояния. Уточните актуальную цену у администратора.</p>
-        </section>
+            <div className="program-feature__copy">
+              <span>Для детей от 2 до 5 лет</span>
+              <h2>Регулярное наблюдение и профилактика</h2>
+              <p>Программа объединяет плановые визиты педиатра, осмотры профильных специалистов и необходимые обследования. Родителям не нужно самостоятельно составлять график профилактических посещений — основные этапы наблюдения предусмотрены программой.</p>
+            </div>
+          </section>
+
+          <section className="baby-program-options" aria-labelledby="healthy-program-options-title">
+            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="healthy-program-options-title">Что входит в программу</h2></div>
+            <p className="baby-program-options__intro">Плановое обслуживание рассчитано на год и включает медицинское сопровождение ребёнка дома и в клинике.</p>
+            <div className="baby-program-options__grid">
+              <article className="baby-program-card baby-program-card--extended">
+                <p className="baby-program-card__eyebrow">Ежемесячное наблюдение</p>
+                <h3>Педиатр и профильные специалисты</h3>
+                <ul>
+                  <li><strong>Ведущий педиатр</strong> — плановый осмотр ребёнка на дому один раз в месяц</li>
+                  <li><strong>Помощь при заболевании</strong> — вызов педиатра на дом по показаниям</li>
+                  <li><strong>Связь с врачом</strong> — мобильная связь с ведущим педиатром с 08:00 до 20:00</li>
+                  <li><strong>Осмотры на дому раз в год</strong> — невролог, хирург-ортопед, офтальмолог и ЛОР</li>
+                </ul>
+              </article>
+              <article className="baby-program-card">
+                <p className="baby-program-card__eyebrow">Обследования и профилактика</p>
+                <h3>Анализы, вакцинация и медицинские справки</h3>
+                <ul>
+                  <li><strong>Анализы на дому раз в год</strong> — развёрнутый общий анализ крови, общий анализ мочи и анализ кала на яйца глист</li>
+                  <li><strong>УЗИ</strong> — одно исследование в год в клинике по назначению врача</li>
+                  <li><strong>Вакцинация</strong> — по индивидуальному календарю; стоимость вакцины включена в программу</li>
+                  <li><strong>Проба Манту</strong></li>
+                  <li><strong>Медицинские документы</strong> — справка для бассейна и справка по месту требования</li>
+                </ul>
+              </article>
+            </div>
+            <div className="healthy-program-pricing">
+              <div>
+                <p className="baby-program-card__eyebrow">Стоимость программы</p>
+                <p className="healthy-program-pricing__amount">8 100 ₽ <span>/ месяц за одного ребёнка</span></p>
+                <p className="healthy-program-pricing__details">Для двух детей — 12 200 ₽ в месяц.</p>
+                <p className="healthy-program-pricing__details">Минимальный срок договора — 3 месяца. Первый платёж за три месяца вносится сразу.</p>
+              </div>
+              <a className="baby-program-card__document" href={routes.find((route) => route.contentKey === "Prices")?.path ?? "/"}>Все цены и условия <span aria-hidden="true">→</span></a>
+            </div>
+            <p className="baby-program-options__disclaimer">Для отдельных районов Томска и Томского района стоимость может повышаться в зависимости от расстояния. Информация и цены носят справочный характер и не являются публичной офертой. Уточните актуальные условия у администратора.</p>
+          </section>
+        </>
       )}
 
       {pageKey === "ProgramOne" && (
