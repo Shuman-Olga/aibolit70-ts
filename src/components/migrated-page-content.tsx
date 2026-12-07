@@ -358,7 +358,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </div>
       )}
 
-      {page.highlights && pageKey !== "ProgramTwo" && (
+      {page.highlights && pageKey !== "ProgramTwo" && pageKey !== "ProgramThree" && (
         <div className="content-highlights">
           {page.highlights.map((item) => (
             <article className="content-highlight" key={item.mark}>
@@ -370,7 +370,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </div>
       )}
 
-      {page.action && pageKey !== "Prices" && pageKey !== "ProgramTwo" && (
+      {page.action && pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "ProgramThree" && (
         <aside className="content-action">
           <div>
             <h2>{page.action.title}</h2>
