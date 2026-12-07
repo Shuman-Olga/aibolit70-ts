@@ -1017,11 +1017,11 @@
 }
 .content-profile {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 34px;
   align-items: center;
   margin: 30px 0 44px;
-  padding: 30px;
+  padding: 32px;
   border: 1px solid #dcebe1;
   border-radius: 26px;
   background: linear-gradient(120deg, #eff8f2 0%, #fff 76%);
@@ -1176,21 +1176,29 @@
 }
 .content-profile__photo {
   display: block;
-  width: 180px;
-  height: 220px;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
   border: 7px solid #fff;
   border-radius: 22px;
   background: #edf5ef;
   box-shadow: 0 10px 28px rgba(32, 67, 52, 0.12);
-  object-fit: cover;
-  object-position: center 22%;
+  object-fit: contain;
+  object-position: center;
 }
 @media (max-width: 760px) {
+  .content-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px;
+  }
   .content-profile__photo {
-    width: 110px;
-    height: 136px;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    justify-self: center;
     border-width: 4px;
-    border-radius: 15px;
+    border-radius: 18px;
   }
   .migrated-content--profile .content-section {
     padding: 20px;
