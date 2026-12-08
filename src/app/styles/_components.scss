@@ -2159,19 +2159,20 @@
 }
 
 
-/* Child check-up page feature */
+/* Child check-up photo fitted inside its rounded frame */
 .checkup-feature {
   grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
 }
 .checkup-feature .program-feature__image-wrap {
   display: flex;
-  width: 100%;
-  max-width: 520px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
   min-height: 0;
   align-items: center;
   justify-content: center;
   justify-self: center;
-  padding: 10px;
+  padding: 9px;
   overflow: hidden;
   border: 1px solid #e2eee6;
   border-radius: 22px;
@@ -2180,26 +2181,26 @@
 }
 .checkup-feature .program-feature__image {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 330px;
+  max-height: 310px;
   aspect-ratio: auto;
   object-fit: contain;
   object-position: center;
-  border-radius: 14px;
+  border-radius: 13px;
 }
 @media (max-width: 760px) {
   .checkup-feature {
     grid-template-columns: 1fr;
   }
   .checkup-feature .program-feature__image-wrap {
-    max-width: min(100%, 440px);
+    max-width: min(100%, 420px);
     padding: 8px;
     border-radius: 19px;
   }
   .checkup-feature .program-feature__image {
-    max-height: 280px;
+    max-height: 260px;
   }
 }
 
@@ -2228,19 +2229,25 @@
 @media (max-width: 640px) { .checkup-options { margin: 27px 0 32px; } .checkup-options__grid { grid-template-columns: 1fr; gap: 13px; } .checkup-card:last-child { grid-column: auto; } .checkup-card { padding: 21px 19px; border-radius: 18px; } .checkup-card__summary { min-height: 0; } }
 
 
-/* Larger portraits on the doctors directory */
+/* Doctor portraits fitted inside individual rounded frames */
 .migrated-content--doctors .content-card {
   align-items: center;
   text-align: center;
 }
 .migrated-content--doctors .content-card__photo {
+  display: block;
+  box-sizing: border-box;
   width: 260px;
   height: 315px;
+  max-width: 100%;
   max-height: 315px;
   margin: 0 auto 20px;
-  border-radius: 18px;
+  padding: 8px;
+  border: 1px solid #e2eee6;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f8fcf9, #edf6f0);
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center;
 }
 .migrated-content--doctors .content-card h2,
 .migrated-content--doctors .content-card p {
@@ -2254,5 +2261,6 @@
     width: 215px;
     height: 260px;
     max-height: 260px;
+    padding: 7px;
   }
 }
