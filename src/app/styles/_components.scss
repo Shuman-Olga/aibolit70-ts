@@ -2157,3 +2157,23 @@
     transform: none;
   }
 }
+
+
+/* Child check-up page feature */
+.checkup-feature {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+}
+.checkup-feature .program-feature__image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.checkup-feature .program-feature__image-wrap {
+  border: 1px solid #e2eee6;
+  box-shadow: 0 12px 30px rgba(48, 91, 66, .07);
+}
+@media (max-width: 760px) {
+  .checkup-feature {
+    grid-template-columns: 1fr;
+  }
+}
