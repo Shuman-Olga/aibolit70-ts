@@ -2263,3 +2263,51 @@
     max-height: 260px;
   }
 }
+
+
+/* Home pediatrician service page */
+.migrated-content--doctor-home .content-hero {
+  min-height: 180px;
+  background: linear-gradient(115deg, #f3faf5 0%, #e6f3ea 58%, #dceee2 100%);
+}
+.migrated-content--doctor-home .content-hero__copy { max-width: 900px; }
+.migrated-content--doctor-home .content-highlights { margin-top: 0; }
+.doctor-home-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  margin: 0 0 36px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #dcebe1;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #f3faf5, #fff);
+}
+.doctor-home-feature__photo { overflow: hidden; border-radius: 18px; background: #eaf4ee; }
+.doctor-home-feature__photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.doctor-home-feature__copy > span { color: #43866b; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.doctor-home-feature__copy h2 { margin: 10px 0; color: #29483a; font-size: clamp(24px, 2.8vw, 33px); line-height: 1.2; }
+.doctor-home-feature__copy p { margin: 0 0 20px; color: #596e62; font-size: 16px; line-height: 1.75; }
+.doctor-home-feature__copy .button { display: inline-flex; align-items: center; gap: 10px; }
+.doctor-home-prices { margin: 36px 0; padding: clamp(20px, 3vw, 30px); border: 1px solid #dcebe1; border-radius: 22px; background: #f7fbf8; }
+.doctor-home-prices__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.doctor-home-prices__grid article { display: flex; min-width: 0; flex-direction: column; gap: 9px; padding: 21px; border: 1px solid #e0eee5; border-radius: 17px; background: #fff; }
+.doctor-home-prices__grid article > span { color: #43866b; font-size: 13px; font-weight: 750; }
+.doctor-home-prices__grid strong { color: #176f56; font-size: clamp(25px, 2.5vw, 32px); line-height: 1.15; }
+.doctor-home-prices__grid small { color: #718078; font-size: 12px; line-height: 1.5; }
+.doctor-home-prices__note { margin: 16px 0 0; color: #64746e; font-size: 13px; line-height: 1.65; }
+.doctor-home-prices__link { margin: 14px 0 0; font-size: 14px; font-weight: 700; }
+.doctor-home-prices__link a { color: #28775c; }
+.doctor-home-faq { display: grid; gap: 10px; margin: 38px 0; }
+.doctor-home-faq .content-section__heading { margin-bottom: 8px; }
+.doctor-home-faq details { padding: 17px 20px; border: 1px solid #e0ebe4; border-radius: 15px; background: #fff; }
+.doctor-home-faq summary { color: #29483a; font-size: 15px; font-weight: 750; cursor: pointer; }
+.doctor-home-faq details p { margin: 12px 0 0; color: #596e62; font-size: 14px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .doctor-home-feature { grid-template-columns: 1fr; gap: 18px; padding: 16px; border-radius: 19px; }
+  .doctor-home-feature__photo img { aspect-ratio: 16 / 10; }
+  .doctor-home-prices { margin: 28px 0; padding: 19px 16px; }
+  .doctor-home-prices__grid { grid-template-columns: 1fr; gap: 10px; }
+  .doctor-home-prices__grid article { padding: 17px; }
+  .doctor-home-faq details { padding: 15px 16px; }
+}
