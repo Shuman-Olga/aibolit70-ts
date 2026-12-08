@@ -2358,3 +2358,47 @@
   .pediatrician-benefits article { padding: 18px; }
   .pediatrician-appointment { margin: 28px 0; padding: 20px 17px; }
 }
+
+
+/* Children's medical certificates overview */
+.migrated-content--certificates .content-hero {
+  min-height: 180px;
+  background: linear-gradient(115deg, #f3faf5 0%, #e6f3ea 58%, #dceee2 100%);
+}
+.migrated-content--certificates .content-hero__copy { max-width: 1020px; }
+.certificates-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  margin: 0 0 38px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #dcebe1;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #f3faf5, #fff);
+}
+.certificates-feature__photo { overflow: hidden; border-radius: 18px; background: #eaf4ee; }
+.certificates-feature__photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.certificates-feature__copy > span,
+.certificates-types__heading > span { color: #43866b; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.certificates-feature__copy h2 { margin: 10px 0; color: #29483a; font-size: clamp(25px, 2.8vw, 34px); line-height: 1.2; }
+.certificates-feature__copy p { margin: 0 0 20px; color: #596e62; font-size: 16px; line-height: 1.75; }
+.certificates-feature__copy .button { display: inline-flex; align-items: center; gap: 10px; }
+.certificates-types { margin: 34px 0 40px; }
+.certificates-types__heading { max-width: 760px; margin-bottom: 20px; }
+.certificates-types__heading h2 { margin: 8px 0; color: #29483a; font-size: clamp(24px, 2.6vw, 31px); line-height: 1.2; }
+.certificates-types__heading p { margin: 0; color: #64746e; font-size: 15px; line-height: 1.7; }
+.certificates-types__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.certificate-type-card { display: grid; grid-template-columns: 38px minmax(0, 1fr) 24px; align-items: center; gap: 14px; min-height: 82px; padding: 17px 19px; border: 1px solid #e0ebe4; border-radius: 17px; background: #fff; color: #29483a; text-decoration: none; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.certificate-type-card:hover { border-color: #b8d9c5; transform: translateY(-2px); box-shadow: 0 9px 24px rgba(32, 67, 52, .07); }
+.certificate-type-card__number { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: #eaf4ee; color: #43866b; font-size: 12px; font-weight: 800; }
+.certificate-type-card__title { font-size: 15px; font-weight: 750; line-height: 1.45; }
+.certificate-type-card__arrow { color: #43866b; font-size: 20px; text-align: right; }
+@media (max-width: 760px) {
+  .certificates-feature { grid-template-columns: 1fr; gap: 18px; padding: 16px; border-radius: 19px; }
+  .certificates-feature__photo img { aspect-ratio: 16 / 10; }
+  .certificates-feature__copy .button { justify-content: center; width: 100%; }
+  .certificates-types { margin: 28px 0 32px; }
+  .certificates-types__grid { grid-template-columns: 1fr; gap: 10px; }
+  .certificate-type-card { min-height: 72px; padding: 14px 15px; }
+}
