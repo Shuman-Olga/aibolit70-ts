@@ -22,7 +22,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -54,6 +54,39 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <span className="content-hero__decor" aria-hidden="true">✳</span>
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
+
+      {pageKey === "DoctorNaDom" && (
+        <>
+          <section className="doctor-home-feature" aria-labelledby="doctor-home-feature-title">
+            <div className="doctor-home-feature__photo">
+              <Image src="/images/about/aibolit-doctors-team.webp" alt="Врачи детской медицинской службы «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
+            </div>
+            <div className="doctor-home-feature__copy">
+              <span>Педиатрическая помощь на дому</span>
+              <h2 id="doctor-home-feature-title">Врач рядом, когда ребёнку нужен осмотр</h2>
+              <p>Домашний визит позволяет обсудить состояние ребёнка с педиатром без поездки в клинику. Врач осмотрит ребёнка, уточнит жалобы и даст рекомендации в рамках своей компетенции.</p>
+              <a className="button button--primary" href="tel:+73822609243">Позвонить: 60-92-43 <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section className="doctor-home-prices" aria-labelledby="doctor-home-prices-title">
+            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="doctor-home-prices-title">Сколько стоит вызов педиатра</h2></div>
+            <div className="doctor-home-prices__grid">
+              <article><span>Томск</span><strong>4 000 ₽</strong><small>Выезд педиатра по городу</small></article>
+              <article><span>Пригородные районы</span><strong>5 200 ₽</strong><small>Стоимость зависит от адреса</small></article>
+              <article><span>Отдалённые районы</span><strong>6 300 ₽</strong><small>Стоимость зависит от расстояния</small></article>
+            </div>
+            <p className="doctor-home-prices__note">Цены указаны по опубликованному прайсу. Для некоторых адресов может действовать дополнительная стоимость. Перед записью подтвердите актуальную цену у администратора.</p>
+            <p className="doctor-home-prices__link"><Link href="/pacientam/prices/">Посмотреть полный прайс-лист <span aria-hidden="true">→</span></Link></p>
+          </section>
+          <section className="doctor-home-faq" aria-labelledby="doctor-home-faq-title">
+            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="doctor-home-faq-title">Частые вопросы о вызове педиатра</h2></div>
+            <details><summary>Можно ли выбрать удобное время приезда?</summary><p>Сообщите администратору желаемый интервал. Он проверит расписание и предложит доступное время; визит считается согласованным после подтверждения.</p></details>
+            <details><summary>Выезжает ли педиатр за пределы Томска?</summary><p>Выезд в пригородные и отдалённые районы возможен по согласованию. Сообщите точный адрес, чтобы администратор проверил территорию обслуживания и стоимость.</p></details>
+            <details><summary>Что подготовить к осмотру?</summary><p>Желательно подготовить медицинские документы ребёнка, результаты предыдущих обследований и список принимаемых препаратов. Также заранее запишите вопросы к врачу.</p></details>
+            <details><summary>Можно ли вызвать на дом другого детского специалиста?</summary><p>Возможность выезда профильного врача уточняйте у администратора. Подробнее о врачах службы можно узнать на странице <Link href="/doctors/">«Наши педиатры»</Link>.</p></details>
+          </section>
+        </>
+      )}
 
       {pageKey === "ChekUp" && (
         <section className="program-feature checkup-feature" aria-label="Детский чек-ап">
@@ -400,6 +433,34 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 }
               },
               knowsAbout: page.profile.specialties
+            })
+          }}
+        />
+      )}
+
+      {pageKey === "DoctorNaDom" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Service",
+              name: "Вызов педиатра на дом в Томске",
+              serviceType: "Консультация и осмотр врача-педиатра на дому",
+              description: page.intro,
+              url: "https://aibolit70.ru/uslugi-i-ceny/vyzov-pediatra-na-dom/",
+              provider: {
+                "@type": "MedicalBusiness",
+                name: "Детская медицинская служба «Айболит»",
+                telephone: "+7-3822-60-92-43",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "ул. Герцена, 68, стр. 2",
+                  addressLocality: "Томск",
+                  addressCountry: "RU"
+                }
+              },
+              areaServed: { "@type": "City", name: "Томск" }
             })
           }}
         />
