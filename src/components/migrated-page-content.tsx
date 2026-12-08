@@ -55,6 +55,27 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
 
+      {pageKey === "ChekUp" && (
+        <section className="program-feature checkup-feature" aria-label="Детский чек-ап">
+          <div className="program-feature__image-wrap">
+            <Image
+              className="program-feature__image"
+              src="/images/services/check-up-doctor.webp"
+              alt="Педиатр проводит осмотр ребёнка во время комплексного чек-апа"
+              width={1200}
+              height={800}
+              sizes="(max-width: 760px) 100vw, 42vw"
+              priority
+            />
+          </div>
+          <div className="program-feature__copy">
+            <span>Комплексное обследование</span>
+            <h2>Важные этапы здоровья — под контролем педиатра</h2>
+            <p>Чек-ап помогает пройти необходимые профилактические осмотры и обследования в соответствии с возрастом ребёнка. Врач оценит состояние здоровья, изучит результаты анализов и даст рекомендации родителям.</p>
+          </div>
+        </section>
+      )}
+
       {pageKey === "ProgramOne" && (
         <section className="program-feature" aria-label="Программа Малыш Хоум Стандарт">
           <div className="program-feature__image-wrap">
