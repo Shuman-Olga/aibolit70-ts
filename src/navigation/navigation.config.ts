@@ -22,6 +22,7 @@ export const MAIN_NAVIGATION: readonly NavigationItem[] = [
     ],
   },
   { href: ROUTES.services },
+  { href: ROUTES.checkUp },
   {
     href: ROUTES.observationPrograms,
     children: [
