@@ -22,7 +22,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -54,6 +54,37 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <span className="content-hero__decor" aria-hidden="true">✳</span>
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
+
+      {pageKey === "Pediatr" && (
+        <>
+          <section className="pediatrician-feature" aria-labelledby="pediatrician-feature-title">
+            <div className="pediatrician-feature__photo">
+              <Image src="/images/about/aibolit-doctors-team.webp" alt="Команда врачей детской медицинской службы «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
+            </div>
+            <div className="pediatrician-feature__copy">
+              <span>Консультация детского врача</span>
+              <h2 id="pediatrician-feature-title">Приём педиатра в клинике</h2>
+              <p>Педиатр помогает разобраться с жалобами, оценить состояние и развитие ребёнка, а также определить дальнейшую тактику наблюдения. Приём проводится по предварительной записи.</p>
+              <div className="pediatrician-price">
+                <div><small>Стоимость приёма</small><strong>2 500 ₽</strong></div>
+                <a className="button button--primary" href="tel:+73822609243">Записаться по телефону <span aria-hidden="true">→</span></a>
+              </div>
+              <p className="pediatrician-feature__caption">Актуальную стоимость и свободное время уточняйте у администратора.</p>
+            </div>
+          </section>
+          <section className="pediatrician-benefits" aria-label="Что можно обсудить с педиатром">
+            <article><span>01</span><h3>Самочувствие</h3><p>Разобраться с симптомами и обсудить изменения в состоянии ребёнка.</p></article>
+            <article><span>02</span><h3>Рост и развитие</h3><p>Обсудить питание, сон, физическое развитие и возрастные вопросы.</p></article>
+            <article><span>03</span><h3>Дальнейшие действия</h3><p>Получить рекомендации и при необходимости направления на обследования.</p></article>
+          </section>
+          <section className="pediatrician-appointment" aria-labelledby="pediatrician-appointment-title">
+            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="pediatrician-appointment-title">Как записаться на приём</h2></div>
+            <p>Позвоните в детскую медицинскую службу «Айболит» по номеру <a href="tel:+73822609243">+7 (3822) 60-92-43</a>. Администратор уточнит возраст ребёнка, повод обращения и предложит доступное время посещения.</p>
+            <p>Адрес клиники: Томск, ул. Герцена, 68, строение 2 (вход через «ТомОко», 3 этаж).</p>
+            <p><Link href="/doctors/">Познакомиться с педиатрами службы <span aria-hidden="true">→</span></Link></p>
+          </section>
+        </>
+      )}
 
       {pageKey === "DoctorNaDom" && (
         <>
