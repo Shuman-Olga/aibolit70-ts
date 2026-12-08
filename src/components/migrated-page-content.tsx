@@ -22,7 +22,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -73,6 +73,65 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <h2>Важные этапы здоровья — под контролем педиатра</h2>
             <p>Чек-ап помогает пройти необходимые профилактические осмотры и обследования в соответствии с возрастом ребёнка. Врач оценит состояние здоровья, изучит результаты анализов и даст рекомендации родителям.</p>
           </div>
+        </section>
+      )}
+
+
+      {pageKey === "ChekUp" && (
+        <section className="checkup-options" aria-labelledby="checkup-options-title">
+          <div className="checkup-options__heading">
+            <span>Выберите по возрасту ребёнка</span>
+            <h2 id="checkup-options-title">Программы детского чек-апа</h2>
+            <p>Три варианта комплексного обследования на дому — для важных этапов роста и перед поступлением в образовательное учреждение.</p>
+          </div>
+          <div className="checkup-options__grid">
+            <article className="checkup-card checkup-card--featured">
+              <div className="checkup-card__topline"><span>Первый месяц жизни</span><b>01</b></div>
+              <h3>Чек-ап в 1 месяц</h3>
+              <p className="checkup-card__summary">Расширенное обследование малыша с консультациями специалистов, УЗИ и анализами.</p>
+              <ul>
+                <li>Педиатр</li>
+                <li>Невролог</li>
+                <li>Офтальмолог (окулист)</li>
+                <li>Хирург-ортопед</li>
+                <li>УЗИ органов брюшной полости</li>
+                <li>УЗИ почек и тазобедренных суставов</li>
+                <li>УЗИ головного мозга (нейросонография)</li>
+                <li>Общий анализ крови и мочи, копрограмма</li>
+              </ul>
+              <div className="checkup-card__price"><strong>21 000 ₽</strong><span>стоимость комплекса</span></div>
+            </article>
+            <article className="checkup-card">
+              <div className="checkup-card__topline"><span>Плановые возрастные осмотры</span><b>02</b></div>
+              <h3>Чек-ап в 3 и 6 месяцев, в 1 год</h3>
+              <p className="checkup-card__summary">Контроль здоровья и развития ребёнка на ключевых этапах первого года жизни.</p>
+              <ul>
+                <li>Педиатр</li>
+                <li>Невролог</li>
+                <li>Офтальмолог (окулист)</li>
+                <li>Хирург-ортопед</li>
+                <li>Общий анализ крови и мочи</li>
+                <li>Кал на копрограмму</li>
+              </ul>
+              <div className="checkup-card__price"><strong>14 500 ₽</strong><span>стоимость комплекса</span></div>
+            </article>
+            <article className="checkup-card">
+              <div className="checkup-card__topline"><span>Перед новым этапом</span><b>03</b></div>
+              <h3>Чек-ап перед детским садом или школой</h3>
+              <p className="checkup-card__summary">Комплексное обследование перед поступлением в детский сад или началом школьного обучения.</p>
+              <ul>
+                <li>Педиатр</li>
+                <li>Невролог</li>
+                <li>Офтальмолог (окулист)</li>
+                <li>Хирург-ортопед</li>
+                <li>Общий анализ крови и мочи</li>
+                <li>Кал на копрограмму</li>
+                <li>Оформление медицинской карты</li>
+              </ul>
+              <div className="checkup-card__price"><strong>15 500 ₽</strong><span>стоимость комплекса</span></div>
+            </article>
+          </div>
+          <p className="checkup-options__note">Обследования проводятся на дому. Конкретный состав и возможность проведения процедур согласуются при записи с учётом возраста ребёнка и медицинских показаний. Уточняйте актуальную стоимость у администратора.</p>
         </section>
       )}
 
@@ -381,7 +440,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </div>
       )}
 
-      {page.highlights && pageKey !== "ProgramTwo" && pageKey !== "ProgramThree" && (
+      {page.highlights && pageKey !== "ProgramTwo" && pageKey !== "ProgramThree" && pageKey !== "ChekUp" && (
         <div className="content-highlights">
           {page.highlights.map((item) => (
             <article className="content-highlight" key={item.mark}>
@@ -480,7 +539,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
-      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && page.sections?.map((section, index) => (
+      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => (
         <section className="content-section" key={section.heading ?? index}>
           {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
           {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
