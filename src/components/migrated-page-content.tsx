@@ -22,7 +22,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -54,6 +54,38 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <span className="content-hero__decor" aria-hidden="true">✳</span>
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
+
+      {pageKey === "MedicalCertificates" && (
+        <>
+          <section className="certificates-feature" aria-labelledby="certificates-feature-title">
+            <div className="certificates-feature__photo">
+              <Image src="/images/about/aibolit-doctors-team.webp" alt="Врачи детской медицинской службы «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
+            </div>
+            <div className="certificates-feature__copy">
+              <span>Документы для детей</span>
+              <h2 id="certificates-feature-title">Подготовим к оформлению нужной медицинской справки</h2>
+              <p>Подскажем, с чего начать, какие осмотры могут потребоваться и как организовать запись. Перечень процедур зависит от назначения документа и требований учреждения.</p>
+              <a className="button button--primary" href="tel:+73822609243">Позвонить: 60-92-43 <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section className="certificates-types" aria-labelledby="certificates-types-title">
+            <div className="certificates-types__heading">
+              <span>Выберите нужный документ</span>
+              <h2 id="certificates-types-title">Медицинские справки и карты</h2>
+              <p>Перейдите на страницу нужного документа, чтобы узнать подробнее о назначении и подготовке.</p>
+            </div>
+            <div className="certificates-types__grid">
+              {page.sections?.[0]?.links?.map((item, index) => (
+                <Link className="certificate-type-card" href={item.href} key={item.href}>
+                  <span className="certificate-type-card__number">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="certificate-type-card__title">{item.label}</span>
+                  <span className="certificate-type-card__arrow" aria-hidden="true">↗</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
 
       {pageKey === "Pediatr" && (
         <>
@@ -631,7 +663,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
-      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => (
+      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => (
         <section className="content-section" key={section.heading ?? index}>
           {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
           {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
