@@ -22,7 +22,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" ? "migrated-content--sanatorium" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -54,6 +54,34 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <span className="content-hero__decor" aria-hidden="true">✳</span>
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
+
+      {pageKey === "SanatornoKurortnayaKarta" && (
+        <>
+          <section className="sanatorium-feature" aria-labelledby="sanatorium-feature-title">
+            <div className="sanatorium-feature__copy">
+              <span className="sanatorium-feature__eyebrow">Медицинские документы для поездки</span>
+              <h2 id="sanatorium-feature-title">Подготовьте документы для санатория заранее</h2>
+              <p>Поможем сориентироваться по оформлению детской санаторно-курортной карты. Перед обращением проверьте требования учреждения, в которое направляется ребёнок: от них зависят сроки и список необходимых обследований.</p>
+              <div className="sanatorium-feature__actions">
+                <a className="button button--primary" href="tel:+73822609243">Уточнить и записаться <span aria-hidden="true">→</span></a>
+                <Link href="/uslugi-i-ceny/medicinskie-spravki-rebenku/">Все медицинские справки</Link>
+              </div>
+            </div>
+            <aside className="sanatorium-price" aria-label="Стоимость оформления санаторно-курортной карты">
+              <span>Стоимость по опубликованному прайсу</span>
+              <strong>3 000 ₽</strong>
+              <p>При наличии необходимых результатов анализов</p>
+              <small>Уточните актуальную цену и состав услуги перед записью.</small>
+            </aside>
+          </section>
+
+          <section className="sanatorium-steps" aria-label="Как подготовиться к оформлению карты">
+            <article><span>01</span><h3>Уточните требования</h3><p>Запросите в санатории форму документа, сроки и список анализов.</p></article>
+            <article><span>02</span><h3>Подготовьте документы</h3><p>Соберите путёвку, полис ОМС, сведения о прививках и медицинские выписки.</p></article>
+            <article><span>03</span><h3>Согласуйте запись</h3><p>Позвоните администратору и уточните доступные варианты оформления.</p></article>
+          </section>
+        </>
+      )}
 
       {pageKey === "MedicalCertificates" && (
         <>
@@ -663,7 +691,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
-      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => (
+      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && pageKey !== "SanatornoKurortnayaKarta" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => (
         <section className="content-section" key={section.heading ?? index}>
           {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
           {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
