@@ -2759,3 +2759,35 @@
     padding: 12px;
   }
 }
+
+
+.specialists-table__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid #bfe5d4;
+  border-radius: 999px;
+  background: #eaf7f0;
+  color: #167c69 !important;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.specialists-table__button:hover {
+  border-color: #8ed2b7;
+  background: #d9f1e5;
+  text-decoration: none !important;
+  transform: translateY(-1px);
+}
+.specialists-table__button span {
+  font-size: 16px;
+}
+.specialists-table {
+  min-width: 820px;
+}
