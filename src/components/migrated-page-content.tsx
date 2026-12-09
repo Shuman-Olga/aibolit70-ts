@@ -715,34 +715,34 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 <tr>
                   <th scope="col">ФИО</th>
                   <th scope="col">Должность</th>
+                  <th scope="col">Сертификат по специальности «Педиатрия»</th>
                   <th scope="col">Профиль специалиста</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">Садовникова Елена Геннадьевна</th>
-                  <td>Директор, врач-педиатр, аллерголог</td>
+                  <td>Действовал до 25.12.2024</td>
                   <td><Link href={ROUTES.doctorSadovnikova}>Открыть профиль</Link></td>
                 </tr>
                 <tr>
                   <th scope="row">Петухова Ольга Викторовна</th>
-                  <td>Главный врач, врач-педиатр</td>
+                  <td>Действует до 27.11.2030</td>
                   <td><Link href={ROUTES.doctorPetuhova}>Открыть профиль</Link></td>
                 </tr>
                 <tr>
                   <th scope="row">Шевченко Анастасия Николаевна</th>
-                  <td>Врач-педиатр, неонатолог</td>
+                  <td>Действовал до 09.12.2025</td>
                   <td><Link href={ROUTES.doctorShevchenko}>Открыть профиль</Link></td>
                 </tr>
                 <tr>
                   <th scope="row">Остроухова Наталья Петровна</th>
-                  <td>Врач-педиатр, остеопатические техники</td>
+                  <td>Действует до 25.11.2030</td>
                   <td><Link href={ROUTES.doctorOstrouhova}>Открыть профиль</Link></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="specialists-table-note">Сведения о стаже и сроках действия сертификатов на прежней версии страницы могли устареть. Актуальную информацию об образовании, квалификации и действующих документах можно уточнить у администратора «Айболита».</p>
         </section>
       )}
 
