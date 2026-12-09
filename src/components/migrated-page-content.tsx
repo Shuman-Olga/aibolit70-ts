@@ -22,7 +22,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" ? "migrated-content--sanatorium" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" ? "migrated-content--sanatorium" : "", pageKey === "SpravkavShkolu" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkavDetskiiSad" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkavBassein" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkavZdorove" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkaForma026u" ? "migrated-content--certificate-detail" : "", pageKey === "MedicinskayaSpravka079u" ? "migrated-content--certificate-detail" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -54,6 +54,21 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <span className="content-hero__decor" aria-hidden="true">✳</span>
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
+
+      {pageKey === "SpravkavShkolu" || pageKey === "SpravkavDetskiiSad" || pageKey === "SpravkavBassein" || pageKey === "SpravkavZdorove" || pageKey === "SpravkaForma026u" || pageKey === "MedicinskayaSpravka079u" && (
+        <section className="certificate-detail-panel" aria-label="Запись на оформление медицинской справки">
+          <div className="certificate-detail-panel__copy">
+            <span>Детские медицинские документы · Томск</span>
+            <h2>Подскажем, как подготовить нужную справку</h2>
+            <p>Сообщите, куда требуется документ и к какой дате. Администратор поможет уточнить порядок обращения, а врач определит необходимые осмотры и обследования.</p>
+            <div className="certificate-detail-panel__links">
+              <a className="button button--primary" href="tel:+73822609243">Позвонить: 60-92-43 <span aria-hidden="true">→</span></a>
+              <Link href="/uslugi-i-ceny/medicinskie-spravki-rebenku/">Все медицинские справки</Link>
+            </div>
+          </div>
+          <div className="certificate-detail-panel__mark" aria-hidden="true"><span>А</span><small>АЙБОЛИТ · ТОМСК</small></div>
+        </section>
+      )}
 
       {pageKey === "SanatornoKurortnayaKarta" && (
         <>
