@@ -715,30 +715,34 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 <tr>
                   <th scope="col">ФИО</th>
                   <th scope="col">Должность</th>
-                  <th scope="col">Сертификат по специальности «Педиатрия»</th>
-                  <th scope="col">Профиль специалиста</th>
+                  <th scope="col">Сертификат</th>
+                  <th scope="col">Профиль</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">Садовникова Елена Геннадьевна</th>
-                  <td>Действовал до 25.12.2024</td>
-                  <td><Link href={ROUTES.doctorSadovnikova}>Открыть профиль</Link></td>
+                  <td>Директор, врач-педиатр, аллерголог</td>
+                  <td>«Педиатрия» — до 25.12.2024</td>
+                  <td><Link className="specialists-table__button" href={ROUTES.doctorSadovnikova}>Подробнее <span aria-hidden="true">→</span></Link></td>
                 </tr>
                 <tr>
                   <th scope="row">Петухова Ольга Викторовна</th>
-                  <td>Действует до 27.11.2030</td>
-                  <td><Link href={ROUTES.doctorPetuhova}>Открыть профиль</Link></td>
+                  <td>Главный врач, врач-педиатр</td>
+                  <td>«Педиатрия» — до 27.11.2030</td>
+                  <td><Link className="specialists-table__button" href={ROUTES.doctorPetuhova}>Подробнее <span aria-hidden="true">→</span></Link></td>
                 </tr>
                 <tr>
                   <th scope="row">Шевченко Анастасия Николаевна</th>
-                  <td>Действовал до 09.12.2025</td>
-                  <td><Link href={ROUTES.doctorShevchenko}>Открыть профиль</Link></td>
+                  <td>Врач-педиатр, неонатолог</td>
+                  <td>«Педиатрия» — до 09.12.2025</td>
+                  <td><Link className="specialists-table__button" href={ROUTES.doctorShevchenko}>Подробнее <span aria-hidden="true">→</span></Link></td>
                 </tr>
                 <tr>
                   <th scope="row">Остроухова Наталья Петровна</th>
-                  <td>Действует до 25.11.2030</td>
-                  <td><Link href={ROUTES.doctorOstrouhova}>Открыть профиль</Link></td>
+                  <td>Врач-педиатр, остеопатические техники</td>
+                  <td>«Педиатрия» — до 25.11.2030</td>
+                  <td><Link className="specialists-table__button" href={ROUTES.doctorOstrouhova}>Подробнее <span aria-hidden="true">→</span></Link></td>
                 </tr>
               </tbody>
             </table>
