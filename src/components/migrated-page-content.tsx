@@ -707,14 +707,14 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         <section className="specialists-table-section" aria-labelledby="specialists-table-title">
           <div className="content-section__heading">
             <span aria-hidden="true" />
-            <h2 id="specialists-table-title">Сведения о медицинских специалистах</h2>
+            <h2 id="specialists-table-title">Сведения о специалистах</h2>
           </div>
           <div className="specialists-table-wrap" role="region" aria-label="Таблица сведений о специалистах" tabIndex={0}>
             <table className="specialists-table">
               <thead>
                 <tr>
                   <th scope="col">ФИО</th>
-                  <th scope="col">Должность и специальность</th>
+                  <th scope="col">Должность</th>
                   <th scope="col">Профиль специалиста</th>
                 </tr>
               </thead>
@@ -736,7 +736,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 </tr>
                 <tr>
                   <th scope="row">Остроухова Наталья Петровна</th>
-                  <td>Врач-педиатр</td>
+                  <td>Врач-педиатр, остеопатические техники</td>
                   <td><Link href={ROUTES.doctorOstrouhova}>Открыть профиль</Link></td>
                 </tr>
               </tbody>
