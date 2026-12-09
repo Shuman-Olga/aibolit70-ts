@@ -2680,3 +2680,82 @@
     border-radius: 17px;
   }
 }
+
+
+/* Specialists: accessible summary table */
+.specialists-table-section {
+  margin: 30px 0 34px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #dcefe5;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f5fbf7 0%, #fff 72%);
+}
+.specialists-table-section .content-section__heading {
+  margin-bottom: 18px;
+}
+.specialists-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e1ece5;
+  border-radius: 15px;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+.specialists-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #29463b;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.specialists-table th,
+.specialists-table td {
+  padding: 15px 17px;
+  border-bottom: 1px solid #e8f0eb;
+  text-align: left;
+  vertical-align: middle;
+}
+.specialists-table thead th {
+  background: #edf8f1;
+  color: #315b49;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .035em;
+}
+.specialists-table tbody th {
+  width: 29%;
+  color: #203d31;
+  font-weight: 700;
+}
+.specialists-table tbody tr:last-child th,
+.specialists-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.specialists-table a {
+  color: #168675;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.specialists-table a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.specialists-table-note {
+  margin: 14px 2px 0;
+  color: #66796f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .specialists-table-section {
+    margin: 22px 0 28px;
+    padding: 16px 12px;
+    border-radius: 18px;
+  }
+  .specialists-table th,
+  .specialists-table td {
+    padding: 12px;
+  }
+}
