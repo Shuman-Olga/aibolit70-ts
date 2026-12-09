@@ -15,6 +15,99 @@ const siteMapGroups: { title: string; keys: PageContentKey[] }[] = [
   { title: "Контакты", keys: ["Contacts"] }
 ];
 
+const certificatePageConfig = {
+  SpravkavShkolu: {
+    eyebrow: "Медицинские документы для школы",
+    featureTitle: "Подготовьте школьную справку без лишней спешки",
+    featureText: "Уточним, какой документ нужен ребёнку: справка после болезни, заключение для занятий физкультурой или медицинская карта при поступлении. Перечень осмотров зависит от цели оформления.",
+    buttonLabel: "Уточнить и записаться",
+    priceLabel: "Опубликованная стоимость приёма",
+    price: "2 000 ₽",
+    priceDetail: "Приём педиатра с выдачей справки после болезни. Стоимость карты 026/у и состав обследований уточняйте отдельно.",
+    priceNote: "Цены и необходимость дополнительных осмотров подтвердите у администратора.",
+    steps: [
+      { title: "Уточните назначение", text: "Сообщите, нужна ли справка после болезни, для физкультуры или поступления в школу." },
+      { title: "Подготовьте документы", text: "Возьмите медицинскую карту, выписки и результаты обследований, если они есть." },
+      { title: "Согласуйте осмотр", text: "Администратор уточнит доступность записи и необходимые этапы оформления." }
+    ]
+  },
+  SpravkavDetskiiSad: {
+    eyebrow: "Медицинские документы для детского сада",
+    featureTitle: "Справка для посещения детского сада",
+    featureText: "Поможем уточнить, какой документ требуется при поступлении в детский сад, после болезни или отсутствия по семейным обстоятельствам. Состав осмотра и анализов зависит от ситуации и требований учреждения.",
+    buttonLabel: "Уточнить и записаться",
+    priceLabel: "Опубликованная стоимость",
+    price: "2 000 ₽",
+    priceDetail: "Осмотр педиатра после болезни или отпуска. Анализы на энтеробиоз и яйца гельминтов — по опубликованному прайсу отдельно.",
+    priceNote: "Уточните актуальные цены и необходимость анализов перед записью.",
+    steps: [
+      { title: "Уточните причину", text: "Сообщите, ребёнок поступает в сад, возвращается после болезни или длительного отсутствия." },
+      { title: "Соберите сведения", text: "Подготовьте медицинские документы и результаты анализов, если они уже есть." },
+      { title: "Запишитесь к врачу", text: "Педиатр оценит состояние ребёнка и определит, какие сведения нужно внести в справку." }
+    ]
+  },
+  SpravkavBassein: {
+    eyebrow: "Документы для занятий плаванием",
+    featureTitle: "Подготовьте ребёнка к посещению бассейна",
+    featureText: "Требования к справкам для бассейна могут различаться. До записи уточните в спортивном комплексе, какая форма документа нужна и требуются ли заключения дополнительных специалистов.",
+    buttonLabel: "Уточнить требования",
+    priceLabel: "Стоимость оформления",
+    price: "По запросу",
+    priceDetail: "Цена зависит от состава необходимого осмотра и требований бассейна.",
+    priceNote: "Администратор уточнит доступность услуги и актуальную стоимость.",
+    steps: [
+      { title: "Узнайте правила бассейна", text: "Уточните форму справки, срок её действия и необходимость дополнительных заключений." },
+      { title: "Подготовьте документы", text: "Возьмите медицинскую карту и имеющиеся результаты обследований." },
+      { title: "Согласуйте осмотр", text: "Педиатр определит необходимый объём осмотра с учётом требований учреждения." }
+    ]
+  },
+  SpravkavZdorove: {
+    eyebrow: "Справка о состоянии здоровья",
+    featureTitle: "Документ с учётом цели обращения",
+    featureText: "Справка может потребоваться после болезни, для спортивной секции, поездки или предъявления в образовательную организацию. Врач оценивает состояние ребёнка и указывает сведения, соответствующие цели обращения.",
+    buttonLabel: "Записаться к педиатру",
+    priceLabel: "Опубликованная стоимость осмотра",
+    price: "2 000 ₽",
+    priceDetail: "Приём педиатра с оформлением справки по опубликованной информации.",
+    priceNote: "Актуальную стоимость и содержание документа уточните перед записью.",
+    steps: [
+      { title: "Определите цель", text: "Сообщите, куда предоставляется справка и какие сведения запросила организация." },
+      { title: "Подготовьте историю", text: "Возьмите выписки и результаты обследований, которые могут иметь отношение к обращению." },
+      { title: "Пройдите осмотр", text: "Педиатр оценит состояние ребёнка и определит возможность оформления документа." }
+    ]
+  },
+  SpravkaForma026u: {
+    eyebrow: "Медицинская карта формы 026/у",
+    featureTitle: "Медицинская карта для детского сада или школы",
+    featureText: "Форма 026/у содержит сведения о здоровье ребёнка, осмотрах специалистов, обследованиях и профилактических мероприятиях. Перед началом оформления проверьте требования образовательной организации и наличие ранее пройденных осмотров.",
+    buttonLabel: "Уточнить состав оформления",
+    priceLabel: "Стоимость по опубликованной информации",
+    price: "3 000 ₽",
+    priceDetail: "На отдельной странице услуги указана эта стоимость; состав осмотров и анализов может влиять на итоговую сумму.",
+    priceNote: "В других разделах сайта встречается другая цена. Обязательно подтвердите актуальную стоимость у администратора.",
+    steps: [
+      { title: "Уточните требования", text: "Проверьте у школы или детского сада форму карты и перечень необходимых сведений." },
+      { title: "Соберите результаты", text: "Подготовьте заключения врачей и анализы, если ребёнок проходил обследования ранее." },
+      { title: "Согласуйте оформление", text: "Администратор поможет уточнить недостающие этапы и порядок записи." }
+    ]
+  },
+  MedicinskayaSpravka079u: {
+    eyebrow: "Медицинская справка для детского лагеря",
+    featureTitle: "Подготовьте справку 079/у к поездке в лагерь",
+    featureText: "Справка содержит сведения о состоянии здоровья ребёнка, прививках и перенесённых заболеваниях. Начните оформление заранее и запросите у лагеря актуальный список документов, анализов и срок их действия.",
+    buttonLabel: "Уточнить и записаться",
+    priceLabel: "Стоимость по опубликованному прайсу",
+    price: "3 000 ₽",
+    priceDetail: "Оформление справки 079/у для детского лагеря.",
+    priceNote: "Проверьте у лагеря актуальную форму документа и подтвердите стоимость перед записью.",
+    steps: [
+      { title: "Уточните требования лагеря", text: "Запросите список анализов, сведения о прививках и сроки подготовки справки." },
+      { title: "Подготовьте документы", text: "Возьмите свидетельство о рождении, прививочные сведения и медицинские выписки." },
+      { title: "Пройдите необходимые этапы", text: "Согласуйте осмотр и обследования с администратором и врачом." }
+    ]
+  }
+} as const;
+
 export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const page = MIGRATED_PAGES[pageKey];
   if (!page) return null;
@@ -22,7 +115,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" ? "migrated-content--sanatorium" : "", pageKey === "SpravkavShkolu" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkavDetskiiSad" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkavBassein" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkavZdorove" ? "migrated-content--certificate-detail" : "", pageKey === "SpravkaForma026u" ? "migrated-content--certificate-detail" : "", pageKey === "MedicinskayaSpravka079u" ? "migrated-content--certificate-detail" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" || ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--sanatorium" : "", ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--certificate-detail" : "", pageKey === "Doctors" ? "migrated-content--doctors" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -55,19 +148,35 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
 
-      {pageKey === "SpravkavShkolu" || pageKey === "SpravkavDetskiiSad" || pageKey === "SpravkavBassein" || pageKey === "SpravkavZdorove" || pageKey === "SpravkaForma026u" || pageKey === "MedicinskayaSpravka079u" && (
-        <section className="certificate-detail-panel" aria-label="Запись на оформление медицинской справки">
-          <div className="certificate-detail-panel__copy">
-            <span>Детские медицинские документы · Томск</span>
-            <h2>Подскажем, как подготовить нужную справку</h2>
-            <p>Сообщите, куда требуется документ и к какой дате. Администратор поможет уточнить порядок обращения, а врач определит необходимые осмотры и обследования.</p>
-            <div className="certificate-detail-panel__links">
-              <a className="button button--primary" href="tel:+73822609243">Позвонить: 60-92-43 <span aria-hidden="true">→</span></a>
-              <Link href="/uslugi-i-ceny/medicinskie-spravki-rebenku/">Все медицинские справки</Link>
+      {pageKey in certificatePageConfig && (
+        <>
+          <section className="sanatorium-feature" aria-labelledby="certificate-feature-title">
+            <div className="sanatorium-feature__copy">
+              <span className="sanatorium-feature__eyebrow">{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].eyebrow}</span>
+              <h2 id="certificate-feature-title">{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].featureTitle}</h2>
+              <p>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].featureText}</p>
+              <div className="sanatorium-feature__actions">
+                <a className="button button--primary" href="tel:+73822609243">{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].buttonLabel} <span aria-hidden="true">→</span></a>
+                <Link href="/uslugi-i-ceny/medicinskie-spravki-rebenku/">Все медицинские справки</Link>
+              </div>
             </div>
-          </div>
-          <div className="certificate-detail-panel__mark" aria-hidden="true"><span>А</span><small>АЙБОЛИТ · ТОМСК</small></div>
-        </section>
+            <aside className="sanatorium-price" aria-label="Стоимость оформления документа">
+              <span>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].priceLabel}</span>
+              <strong>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].price}</strong>
+              <p>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].priceDetail}</p>
+              <small>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].priceNote}</small>
+            </aside>
+          </section>
+          <section className="sanatorium-steps" aria-label="Порядок оформления медицинского документа">
+            {certificatePageConfig[pageKey as keyof typeof certificatePageConfig].steps.map((step, index) => (
+              <article key={step.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </article>
+            ))}
+          </section>
+        </>
       )}
 
       {pageKey === "SanatornoKurortnayaKarta" && (
