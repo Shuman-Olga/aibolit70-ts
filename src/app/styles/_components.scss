@@ -2452,3 +2452,34 @@
   .sanatorium-steps { grid-template-columns: 1fr; gap: 10px; margin-bottom: 30px; }
   .sanatorium-steps article { padding: 18px; }
 }
+
+
+/* Individual medical certificate pages */
+.migrated-content--certificate-detail .content-hero { min-height: 150px; background: linear-gradient(115deg, #f3faf5 0%, #e8f4ec 58%, #dcefe3 100%); }
+.migrated-content--certificate-detail .content-hero__copy { max-width: 1080px; }
+.migrated-content--certificate-detail .content-hero__decor { color: #a9d8bd; }
+.certificate-detail-panel { display:grid; grid-template-columns:minmax(0,1fr) 210px; align-items:center; gap:30px; margin:0 0 30px; padding:clamp(22px,3vw,34px); border:1px solid #dcebe1; border-radius:24px; background:linear-gradient(120deg,#f3faf5 0%,#fff 78%); }
+.certificate-detail-panel__copy { max-width:780px; }
+.certificate-detail-panel__copy>span { color:#43866b; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.certificate-detail-panel__copy h2 { margin:9px 0 10px; color:#29483a; font-size:clamp(24px,2.7vw,32px); line-height:1.2; }
+.certificate-detail-panel__copy p { margin:0; color:#596e62; font-size:15px; line-height:1.7; }
+.certificate-detail-panel__links { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:20px; }
+.certificate-detail-panel__links .button { display:inline-flex; align-items:center; gap:10px; }
+.certificate-detail-panel__links>a:not(.button) { color:#28775c; font-size:14px; font-weight:700; text-decoration:none; }
+.certificate-detail-panel__links>a:not(.button):hover { text-decoration:underline; }
+.certificate-detail-panel__mark { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:160px; border-radius:20px; background:radial-gradient(circle at 50% 35%,#fff 0 25%,#e8f5ec 26% 100%); color:#4a9b76; }
+.certificate-detail-panel__mark>span { display:grid; width:76px; height:76px; place-items:center; border:2px solid #9acfb0; border-radius:24px; color:#358761; font-size:42px; font-weight:800; }
+.certificate-detail-panel__mark small { margin-top:12px; color:#6f9d82; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.migrated-content--certificate-detail .content-section { max-width:1060px; margin-top:28px; }
+.migrated-content--certificate-detail .content-section p,.migrated-content--certificate-detail .content-section li { line-height:1.75; }
+.migrated-content--certificate-detail .content-section ul { padding-left:22px; }
+.migrated-content--certificate-detail .content-section li { padding-left:4px; margin-bottom:5px; }
+.migrated-content--certificate-detail .content-action { margin-top:34px; }
+@media(max-width:760px) {
+ .certificate-detail-panel { grid-template-columns:1fr; gap:18px; padding:20px 16px; border-radius:19px; }
+ .certificate-detail-panel__mark { min-height:115px; }
+ .certificate-detail-panel__mark>span { width:58px; height:58px; border-radius:18px; font-size:32px; }
+ .certificate-detail-panel__links { flex-direction:column; align-items:stretch; gap:13px; }
+ .certificate-detail-panel__links .button { justify-content:center; width:100%; }
+ .certificate-detail-panel__links>a:not(.button) { text-align:center; }
+}
