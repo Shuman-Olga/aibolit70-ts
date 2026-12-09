@@ -2483,3 +2483,100 @@
  .certificate-detail-panel__links .button { justify-content:center; width:100%; }
  .certificate-detail-panel__links>a:not(.button) { text-align:center; }
 }
+
+
+/* Страница с памятками по подготовке к исследованиям */
+.migrated-content--preparation-rules .content-hero {
+  margin-bottom: 28px;
+}
+.migrated-content--preparation-rules .content-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 34px;
+}
+.migrated-content--preparation-rules .content-highlight {
+  min-height: 150px;
+  padding: 22px;
+  border: 1px solid #dcefe6;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f4fbf7 0%, #ffffff 100%);
+}
+.migrated-content--preparation-rules .content-highlight__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 30px;
+  margin-bottom: 15px;
+  padding: 0 9px;
+  border-radius: 10px;
+  background: #dff3e9;
+  color: #267c61;
+  font-size: 12px;
+  font-weight: 700;
+}
+.migrated-content--preparation-rules .content-highlight h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.migrated-content--preparation-rules .content-highlight p {
+  margin: 0;
+  color: #53665e;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.migrated-content--preparation-rules .content-section {
+  margin-top: 20px;
+  padding: 28px 30px;
+  border: 1px solid #e1eee7;
+  border-radius: 22px;
+  background: #fff;
+}
+.migrated-content--preparation-rules .content-section:nth-of-type(even) {
+  background: #f7fbf8;
+}
+.migrated-content--preparation-rules .content-section__heading h2 {
+  font-size: clamp(20px, 2vw, 25px);
+}
+.migrated-content--preparation-rules .content-section p,
+.migrated-content--preparation-rules .content-section li {
+  line-height: 1.75;
+}
+.migrated-content--preparation-rules .content-section ul {
+  padding-left: 22px;
+}
+.migrated-content--preparation-rules .content-section li {
+  padding-left: 4px;
+  margin: 8px 0;
+}
+.migrated-content--preparation-rules .content-note {
+  padding: 16px 18px;
+  border-left: 3px solid #70c4a0;
+  border-radius: 0 12px 12px 0;
+  background: #edf8f2;
+}
+.migrated-content--preparation-rules .content-action {
+  margin-top: 30px;
+}
+@media (max-width: 980px) {
+  .migrated-content--preparation-rules .content-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .migrated-content--preparation-rules .content-highlights {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .migrated-content--preparation-rules .content-highlight {
+    min-height: 0;
+    padding: 18px;
+  }
+  .migrated-content--preparation-rules .content-section {
+    margin-top: 14px;
+    padding: 20px 18px;
+    border-radius: 17px;
+  }
+}
