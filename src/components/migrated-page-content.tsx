@@ -4,6 +4,7 @@ import type { PageContentKey } from "@/types/content";
 import { MIGRATED_PAGES } from "@/data/migrated-pages";
 import { PatientReviewsList } from "@/components/patient-reviews-list";
 import { routes } from "@/routing/route-registry";
+import { ROUTES } from "@/routing/paths";
 
 const siteMapGroups: { title: string; keys: PageContentKey[] }[] = [
   { title: "О нас", keys: ["About", "ControllingOrgan", "Licenses", "Documents", "OurPartners", "PravovyInformation", "Vacancies"] },
