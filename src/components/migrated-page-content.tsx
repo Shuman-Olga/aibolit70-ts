@@ -702,6 +702,49 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 
+      {pageKey === "SvedeniyaSpecialistah" && (
+        <section className="specialists-table-section" aria-labelledby="specialists-table-title">
+          <div className="content-section__heading">
+            <span aria-hidden="true" />
+            <h2 id="specialists-table-title">Сведения о медицинских специалистах</h2>
+          </div>
+          <div className="specialists-table-wrap" role="region" aria-label="Таблица сведений о специалистах" tabIndex={0}>
+            <table className="specialists-table">
+              <thead>
+                <tr>
+                  <th scope="col">ФИО</th>
+                  <th scope="col">Должность и специальность</th>
+                  <th scope="col">Профиль специалиста</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Садовникова Елена Геннадьевна</th>
+                  <td>Директор, врач-педиатр, аллерголог</td>
+                  <td><Link href={ROUTES.doctorSadovnikova}>Открыть профиль</Link></td>
+                </tr>
+                <tr>
+                  <th scope="row">Петухова Ольга Викторовна</th>
+                  <td>Главный врач, врач-педиатр</td>
+                  <td><Link href={ROUTES.doctorPetuhova}>Открыть профиль</Link></td>
+                </tr>
+                <tr>
+                  <th scope="row">Шевченко Анастасия Николаевна</th>
+                  <td>Врач-педиатр, неонатолог</td>
+                  <td><Link href={ROUTES.doctorShevchenko}>Открыть профиль</Link></td>
+                </tr>
+                <tr>
+                  <th scope="row">Остроухова Наталья Петровна</th>
+                  <td>Врач-педиатр</td>
+                  <td><Link href={ROUTES.doctorOstrouhova}>Открыть профиль</Link></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="specialists-table-note">Сведения о стаже и сроках действия сертификатов на прежней версии страницы могли устареть. Актуальную информацию об образовании, квалификации и действующих документах можно уточнить у администратора «Айболита».</p>
+        </section>
+      )}
+
       {page.cards && (
         <div className="content-cards">
           {page.cards.map((card, index) => (
