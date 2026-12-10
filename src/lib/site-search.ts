@@ -12,12 +12,12 @@ function normalize(value: string): string {
     .toLocaleLowerCase("ru")
     .replace(/ё/g, "е")
     .replace(/[’'"`]/g, "")
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 
 export function searchSitePages(query: string, limit = 30): SiteSearchResult[] {
-  const terms = normalize(query).split(/\\s+/).filter(Boolean);
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
 
   return routes
@@ -51,7 +51,7 @@ export function searchSitePages(query: string, limit = 30): SiteSearchResult[] {
         terms.some((term) => normalize(snippet).includes(term)),
       );
       const excerpt = (matchingSnippet ?? page?.intro ?? route.description)
-        .replace(/\\s+/g, " ")
+        .replace(/\s+/g, " ")
         .trim();
 
       return { path: route.path, label: route.label, excerpt };
