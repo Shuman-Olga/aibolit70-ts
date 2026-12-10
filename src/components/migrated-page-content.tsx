@@ -363,7 +363,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 <li>Общий анализ крови и мочи</li>
                 <li>Кал на копрограмму</li>
               </ul>
-              <div className="checkup-card__price"><strong>14 500 ₽</strong><span>стоимость комплекса</span></div>
+              <div className="checkup-card__price"><strong>15 000 ₽</strong><span>стоимость комплекса</span></div>
             </article>
             <article className="checkup-card">
               <div className="checkup-card__topline"><span>Перед новым этапом</span><b>03</b></div>
@@ -378,7 +378,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 <li>Кал на копрограмму</li>
                 <li>Оформление медицинской карты</li>
               </ul>
-              <div className="checkup-card__price"><strong>15 500 ₽</strong><span>стоимость комплекса</span></div>
+              <div className="checkup-card__price"><strong>16 000 ₽</strong><span>стоимость комплекса</span></div>
             </article>
           </div>
           <p className="checkup-options__note">Обследования проводятся на дому. Конкретный состав и возможность проведения процедур согласуются при записи с учётом возраста ребёнка и медицинских показаний. Уточняйте актуальную стоимость у администратора.</p>
