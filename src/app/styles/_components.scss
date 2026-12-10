@@ -3695,40 +3695,100 @@
 }
 
 
-/* Floating callback action */
+/* Floating callback action — polished visual with an accessible hover response */
 .floating-callback-button {
   position: fixed;
   z-index: 900;
-  right: max(28px, env(safe-area-inset-right));
-  bottom: max(28px, env(safe-area-inset-bottom));
+  right: max(30px, env(safe-area-inset-right));
+  bottom: max(30px, env(safe-area-inset-bottom));
   display: grid;
   width: 82px;
   height: 82px;
   place-items: center;
-  border: 0;
+  isolation: isolate;
+  overflow: visible;
+  border: 5px solid rgba(255, 255, 255, .92);
   border-radius: 50%;
-  color: #172a35;
-  background: #3199ed;
-  box-shadow: 0 0 0 11px rgba(49, 153, 237, .17), 0 9px 24px rgba(35, 119, 190, .25);
+  color: #102f49;
+  background: linear-gradient(145deg, #55b8ff 0%, #2798ef 52%, #1685df 100%);
+  box-shadow:
+    0 0 0 1px rgba(36, 148, 231, .12),
+    0 8px 18px rgba(26, 119, 190, .18),
+    0 14px 30px rgba(26, 119, 190, .22);
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 260ms cubic-bezier(.2, .8, .2, 1),
+    box-shadow 260ms ease,
+    background 260ms ease,
+    border-color 260ms ease;
 }
-.floating-callback-button::before {
+.floating-callback-button::before,
+.floating-callback-button::after {
   position: absolute;
-  inset: -11px;
-  border: 1px solid rgba(49, 153, 237, .18);
+  z-index: -1;
+  inset: -10px;
+  border: 1px solid rgba(48, 157, 238, .2);
   border-radius: inherit;
   content: "";
   pointer-events: none;
 }
+.floating-callback-button::before {
+  background: rgba(57, 164, 242, .09);
+  box-shadow: 0 0 0 5px rgba(57, 164, 242, .055);
+  transition: inset 260ms ease, background 260ms ease, box-shadow 260ms ease;
+}
+.floating-callback-button::after {
+  inset: -15px;
+  border-color: rgba(48, 157, 238, .13);
+  animation: callbackSoftPulse 3s ease-out infinite;
+}
 .floating-callback-button svg {
-  transform: rotate(-8deg);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .28));
+  transition: transform 260ms cubic-bezier(.2, .8, .2, 1);
 }
 @media (hover: hover) and (pointer: fine) {
   .floating-callback-button:hover {
-    background: #238be0;
-    box-shadow: 0 0 0 13px rgba(49, 153, 237, .2), 0 12px 28px rgba(35, 119, 190, .3);
-    transform: translateY(-3px) scale(1.03);
+    border-color: #fff;
+    background: linear-gradient(145deg, #69c4ff 0%, #2699f2 48%, #0879d4 100%);
+    box-shadow:
+      0 0 0 5px rgba(48, 157, 238, .14),
+      0 12px 25px rgba(26, 119, 190, .25),
+      0 18px 38px rgba(26, 119, 190, .28);
+    transform: translateY(-5px) scale(1.07);
+  }
+  .floating-callback-button:hover::before {
+    inset: -13px;
+    background: rgba(57, 164, 242, .13);
+    box-shadow: 0 0 0 7px rgba(57, 164, 242, .07);
+  }
+  .floating-callback-button:hover::after {
+    animation-play-state: paused;
+    opacity: .7;
+  }
+  .floating-callback-button:hover svg {
+    transform: rotate(-13deg) scale(1.08);
+  }
+}
+.floating-callback-button:active {
+  transform: translateY(-1px) scale(.96);
+}
+.floating-callback-button:focus-visible {
+  outline: 3px solid #126db4;
+  outline-offset: 7px;
+}
+@keyframes callbackSoftPulse {
+  0% { transform: scale(.88); opacity: .7; }
+  70%, 100% { transform: scale(1.14); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-callback-button::after {
+    animation: none;
+  }
+  .floating-callback-button,
+  .floating-callback-button::before,
+  .floating-callback-button svg {
+    transition: none;
   }
 }
 @media (max-width: 700px) {
@@ -3737,6 +3797,7 @@
     bottom: max(22px, env(safe-area-inset-bottom));
     width: 66px;
     height: 66px;
+    border-width: 4px;
   }
   .floating-callback-button svg {
     width: 27px;
