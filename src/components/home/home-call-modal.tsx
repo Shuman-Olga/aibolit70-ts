@@ -2,14 +2,14 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, CalendarCheck, X } from "lucide-react";
+import { ArrowRight, CalendarCheck, Phone, X } from "lucide-react";
 import styles from "@/app/home.module.scss";
 
 const CONSENT_URL = "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh-dannyh-klientov-fizicheskih-lic.pdf";
 const POLICY_URL = "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf";
 const EMAILJS_PUBLIC_KEY = "PhUOVu-NXcTpMJR7t";
 
-export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "primary" | "secondary" }) {
+export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { variant?: "primary" | "secondary" | "floating"; mode?: "call" | "callback" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -67,7 +67,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
           user_id: EMAILJS_PUBLIC_KEY,
           template_params: {
             to_email: "aibolit.tomsk@gmail.com",
-            subject: "Заявка на вызов врача — сайт Айболит",
+            subject: mode === "callback" ? "Заказ обратного звонка — сайт Айболит" : "Заявка на вызов врача — сайт Айболит",
             name: name.trim(),
             phone: phone.trim(),
             from_name: name.trim(),
@@ -78,13 +78,15 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
             doctor,
             comment: comment.trim() || "Не указан",
             message: [
-              "Новая заявка на вызов врача с сайта «Айболит»",
+              mode === "callback" ? "Новая заявка на обратный звонок с сайта «Айболит»" : "Новая заявка на вызов врача с сайта «Айболит»",
               "",
               `Имя: ${name.trim()}`,
               `Телефон: ${phone.trim()}`,
-              `Адрес вызова: ${address.trim() || "Не указан"}`,
-              `Врач: ${doctor}`,
-              `Комментарий: ${comment.trim() || "Не указан"}`,
+              ...(mode === "callback" ? ["Просьба перезвонить клиенту."] : [
+                `Адрес вызова: ${address.trim() || "Не указан"}`,
+                `Врач: ${doctor}`,
+                `Комментарий: ${comment.trim() || "Не указан"}`,
+              ]),
               "Согласие на обработку персональных данных: Да",
               `Время отправки: ${new Date().toLocaleString("ru-RU")}`,
             ].join("\n"),
@@ -115,10 +117,14 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
 
   return (
     <>
-      <button className={variant === "secondary" ? styles.secondary : styles.primary} type="button" onClick={() => { setStatus("idle"); setIsOpen(true); }}>
-        <CalendarCheck size={19} aria-hidden="true" />
-        <span>Вызвать врача</span>
-        <ArrowRight size={19} aria-hidden="true" />
+      <button
+        className={variant === "floating" ? "floating-callback-button" : variant === "secondary" ? styles.secondary : styles.primary}
+        type="button"
+        aria-label={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
+        title={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
+        onClick={() => { setStatus("idle"); setIsOpen(true); }}
+      >
+        {variant === "floating" ? <Phone size={31} strokeWidth={2.6} aria-hidden="true" /> : <><CalendarCheck size={19} aria-hidden="true" /><span>Вызвать врача</span><ArrowRight size={19} aria-hidden="true" /></>}
       </button>
       {isOpen && typeof document !== "undefined" && createPortal(
         <div className={styles.callModalOverlay} onMouseDown={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
@@ -127,8 +133,8 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
               <X size={20} />
             </button>
             <p className={styles.callModalEyebrow}>Детская медицинская служба «Айболит»</p>
-            <h2 className={styles.callModalTitle} id="home-call-title">Вызвать врача на дом</h2>
-            <p className={styles.callModalDescription}>Укажите контакты и данные для вызова. Администратор свяжется с вами для подтверждения.</p>
+            <h2 className={styles.callModalTitle} id="home-call-title">{mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача на дом"}</h2>
+            <p className={styles.callModalDescription}>{mode === "callback" ? "Оставьте имя и номер телефона. Администратор перезвонит вам в рабочее время." : "Укажите контакты и данные для вызова. Администратор свяжется с вами для подтверждения."}</p>
             {status === "success" ? (
               <p className={styles.callModalMessage} role="status">Заявка отправлена. Спасибо! Мы свяжемся с вами.</p>
             ) : (
@@ -143,7 +149,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                   <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} aria-invalid={missingFields.includes("телефон")} onChange={(event) => { setPhone(event.target.value); setMissingFields((fields) => fields.filter((field) => field !== "телефон")); setValidationMessage(""); }} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
                   {missingFields.includes("телефон") && <small className={styles.callModalFieldHint}>Укажите телефон</small>}
                 </label>
-                <label className={styles.callModalField}>
+                {mode === "call" && <><label className={styles.callModalField}>
                   Адрес вызова
                   <input name="address" autoComplete="street-address" value={address} onChange={(event) => setAddress(event.target.value)} maxLength={250} placeholder="Улица, дом, квартира" />
                 </label>
@@ -161,6 +167,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                   Комментарий
                   <textarea name="comment" value={comment} onChange={(event) => setComment(event.target.value)} maxLength={1000} rows={3} placeholder="Возраст ребёнка, жалобы или удобное время — по желанию" />
                 </label>
+                </>}
                 <label className={`${styles.callModalConsent} ${missingFields.includes("согласие на обработку персональных данных") ? styles.callModalConsentInvalid : ""}`}>
                   <input type="checkbox" checked={consent} aria-invalid={missingFields.includes("согласие на обработку персональных данных")} onChange={(event) => { setConsent(event.target.checked); setMissingFields((fields) => fields.filter((field) => field !== "согласие на обработку персональных данных")); setValidationMessage(""); }} required />
                   <span>Вы даёте <a href={CONSENT_URL} target="_blank" rel="noreferrer">согласие</a> на обработку <a href={POLICY_URL} target="_blank" rel="noreferrer">персональных данных</a>. <b className={styles.callModalRequired}>*</b></span>
