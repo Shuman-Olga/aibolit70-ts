@@ -161,6 +161,14 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
       </section>
 
+      {pageKey === "Post8" && (
+        <div className="blog-article-quick-cta">
+          <a className="button button--primary" href="tel:+73822609243">
+            Вызвать педиатра <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      )}
+
       {pageKey in certificatePageConfig && (
         <>
           <section className="sanatorium-feature" aria-labelledby="certificate-feature-title">
