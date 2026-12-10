@@ -22,7 +22,7 @@ export function searchSitePages(query: string, limit = 30): SiteSearchResult[] {
 
   return routes
     .filter((route) => route.contentKey !== "SearchPage" && route.path !== "/")
-    .map((route) => {
+    .flatMap((route) => {
       const page = MIGRATED_PAGES[route.contentKey];
       const snippets = [
         page?.intro,
@@ -49,7 +49,7 @@ export function searchSitePages(query: string, limit = 30): SiteSearchResult[] {
         searchable.includes(term) ||
         (term.length >= 5 && searchableWords.some((word) => word.startsWith(term.slice(0, -1)) || term.startsWith(word.slice(0, -1)))),
       );
-      if (!matches) return null;
+      if (!matches) return [];
 
       const matchingSnippet = snippets.find((snippet) =>
         terms.some((term) => normalize(snippet).includes(term)),
@@ -58,8 +58,7 @@ export function searchSitePages(query: string, limit = 30): SiteSearchResult[] {
         .replace(/\s+/g, " ")
         .trim();
 
-      return { path: route.path, label: route.label, excerpt };
+      return [{ path: route.path, label: route.label, excerpt }];
     })
-    .filter((result): result is SiteSearchResult => result !== null)
     .slice(0, limit);
 }
