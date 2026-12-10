@@ -17,12 +17,6 @@ export function HomeReviews() {
           </a>
         </div>
         <div className={styles.reviewsContent}>
-          <div className={styles.ratingCard}>
-            <span className={styles.ratingLabel}>Отзывы пациентов</span>
-            <div className={styles.ratingValue}>{PATIENT_REVIEWS.length}</div>
-            <span className={styles.ratingCount}>Опубликовано на сайте</span>
-            <span className={styles.ratingSource}>Отзывы с указанием даты и врача</span>
-          </div>
           <div className={styles.reviewCards}>
             {featuredReviews.map((review) => (
               <article className={styles.reviewCard} key={`${review.date}-${review.author}`}>
