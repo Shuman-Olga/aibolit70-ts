@@ -12,6 +12,9 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [doctor, setDoctor] = useState("Педиатр");
+  const [comment, setComment] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -34,15 +37,44 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
     if (!consent || status === "sending") return;
     setStatus("sending");
     try {
-      const response = await fetch("/api/home-call", {
+      if (website.trim()) {
+        setStatus("success");
+        return;
+      }
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+      if (!publicKey) throw new Error("Не настроен EmailJS Public Key");
+      const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, consent, website }),
+        body: JSON.stringify({
+          service_id: "service_3v0hnkn",
+          template_id: "template_ooahi3b",
+          user_id: publicKey,
+          template_params: {
+            to_email: "aibolit.tomsk@gmail.com",
+            subject: "Заявка на вызов врача — сайт Айболит",
+            name,
+            phone,
+            address,
+            doctor,
+            comment: comment.trim() || "Не указан",
+            consent: "Да",
+            consent_url: CONSENT_URL,
+            policy_url: POLICY_URL,
+            time: new Date().toLocaleString("ru-RU"),
+          },
+        }),
       });
-      if (!response.ok) throw new Error("Не удалось отправить заявку");
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || "EmailJS не принял заявку");
+      }
       setStatus("success");
       setName("");
       setPhone("");
+      setAddress("");
+      setDoctor("Педиатр");
+      setComment("");
       setConsent(false);
       setWebsite("");
     } catch {
@@ -65,7 +97,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
             </button>
             <p className={styles.callModalEyebrow}>Детская медицинская служба «Айболит»</p>
             <h2 className={styles.callModalTitle} id="home-call-title">Вызвать врача на дом</h2>
-            <p className={styles.callModalDescription}>Оставьте контакты — администратор свяжется с вами, уточнит адрес и детали вызова.</p>
+            <p className={styles.callModalDescription}>Укажите контакты и данные для вызова. Администратор свяжется с вами для подтверждения.</p>
             {status === "success" ? (
               <p className={styles.callModalMessage} role="status">Заявка отправлена. Спасибо! Мы свяжемся с вами.</p>
             ) : (
@@ -77,6 +109,24 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                 <label className={styles.callModalField}>
                   Телефон
                   <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
+                </label>
+                <label className={styles.callModalField}>
+                  Адрес вызова
+                  <input name="address" autoComplete="street-address" value={address} onChange={(event) => setAddress(event.target.value)} required maxLength={250} placeholder="Улица, дом, квартира" />
+                </label>
+                <label className={styles.callModalField}>
+                  Какой врач нужен?
+                  <select name="doctor" value={doctor} onChange={(event) => setDoctor(event.target.value)} required>
+                    <option value="Педиатр">Педиатр</option>
+                    <option value="ЛОР">ЛОР</option>
+                    <option value="Окулист">Окулист</option>
+                    <option value="Невролог">Невролог</option>
+                    <option value="Хирург">Хирург</option>
+                  </select>
+                </label>
+                <label className={styles.callModalField}>
+                  Комментарий
+                  <textarea name="comment" value={comment} onChange={(event) => setComment(event.target.value)} maxLength={1000} rows={3} placeholder="Возраст ребёнка, жалобы или удобное время — по желанию" />
                 </label>
                 <label className={styles.callModalConsent}>
                   <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required />
