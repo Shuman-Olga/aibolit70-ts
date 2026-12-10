@@ -154,7 +154,6 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                   Не заполняйте это поле
                   <input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
                 </label>
-                {validationMessage && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">{validationMessage}</p>}
                 {status === "error" && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">Не удалось отправить заявку. {errorMessage || "Попробуйте ещё раз или позвоните нам."}</p>}
                 <button className={styles.callModalSubmit} type="submit" disabled={status === "sending"}>
                   {status === "sending" ? "Отправляем…" : "Отправить заявку"}
