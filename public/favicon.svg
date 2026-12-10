@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Цыплёнок Айболит</title>
+  <path d="M22 14c-2-7 2-11 7-10 3 1 4 4 3 8 4-6 10-7 13-3 2 3 0 7-4 10" fill="#f58225" stroke="#d9651b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 36c0-15 10-26 24-26s24 11 24 26-10 25-24 25S10 51 10 36Z" fill="#ffd43b" stroke="#f0a91e" stroke-width="2.5"/>
+  <path d="M15 29c3-9 10-15 19-16" fill="none" stroke="#fff0a0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="24" cy="34" rx="4.3" ry="5.6" fill="#263c3a"/>
+  <ellipse cx="43" cy="34" rx="4.3" ry="5.6" fill="#263c3a"/>
+  <circle cx="25.3" cy="32.4" r="1.5" fill="#fff"/>
+  <circle cx="44.3" cy="32.4" r="1.5" fill="#fff"/>
+  <path d="M28 42c2-2 7-2 9 0l-4.5 5Z" fill="#ef7b24" stroke="#da671c" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M15 45c2 2 4 3 7 3M43 48c3 0 5-1 7-3" fill="none" stroke="#f5a928" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
