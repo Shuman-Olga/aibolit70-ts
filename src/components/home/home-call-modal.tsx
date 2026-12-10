@@ -151,7 +151,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                 </label>
                 {validationMessage && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">{validationMessage}</p>}
                 {status === "error" && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">Не удалось отправить заявку. {errorMessage || "Попробуйте ещё раз или позвоните нам."}</p>}
-                <button className={styles.callModalSubmit} type="submit" disabled={!consent || status === "sending"}>
+                <button className={styles.callModalSubmit} type="submit" disabled={status === "sending"}>
                   {status === "sending" ? "Отправляем…" : "Отправить заявку"}
                 </button>
               </form>
