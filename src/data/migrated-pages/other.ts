@@ -95,7 +95,101 @@ export const otherPages: Partial<Record<PageContentKey, MigratedPage>> = {
     sections: [{ heading: "Популярные разделы", links: [{ label: "Услуги и цены", href: ROUTES.services }, { label: "Педиатры", href: ROUTES.doctors }, { label: "Программы наблюдения", href: ROUTES.observationPrograms }, { label: "Информация для пациентов", href: ROUTES.patients }, { label: "Контакты", href: ROUTES.contacts }] }]
   },
   MapSite: {
-    intro: "Карта сайта поможет быстро найти нужный раздел: информацию о службе «Айболит», врачах, программах наблюдения, услугах и материалах для пациентов."
+    intro: "На этой странице собраны основные разделы и страницы детской медицинской службы «Айболит» в Томске. Выберите нужную тему, чтобы перейти к описанию услуг, профилям врачей, программам наблюдения, документам или полезным статьям для родителей.",
+    sections: [
+      {
+        heading: "Основные страницы",
+        links: [
+          { label: "Главная страница", href: ROUTES.home },
+          { label: "О службе «Айболит»", href: ROUTES.about },
+          { label: "Услуги и цены", href: ROUTES.services },
+          { label: "Чек-апы для детей", href: ROUTES.checkUp },
+          { label: "Контакты и адрес", href: ROUTES.contacts }
+        ]
+      },
+      {
+        heading: "Услуги для детей",
+        links: [
+          { label: "Вызов педиатра на дом", href: ROUTES.pediatricianHome },
+          { label: "Приём педиатра", href: ROUTES.pediatrician },
+          { label: "Медицинские справки для детей", href: ROUTES.medicalCertificates },
+          { label: "Санаторно-курортная карта", href: ROUTES.sanatoriumCard },
+          { label: "Справка в школу", href: ROUTES.schoolCertificate },
+          { label: "Справка в детский сад", href: ROUTES.kindergartenCertificate },
+          { label: "Справка в бассейн", href: ROUTES.poolCertificate },
+          { label: "Справка о состоянии здоровья", href: ROUTES.healthCertificate },
+          { label: "Медицинская карта 026/у", href: ROUTES.certificate026u },
+          { label: "Справка в детский лагерь 079/у", href: ROUTES.certificate079u },
+          { label: "Цены на медицинские услуги", href: ROUTES.prices }
+        ]
+      },
+      {
+        heading: "Врачи",
+        links: [
+          { label: "Все детские врачи", href: ROUTES.doctors },
+          { label: "Садовникова Елена Геннадьевна", href: ROUTES.doctorSadovnikova },
+          { label: "Петухова Ольга Викторовна", href: ROUTES.doctorPetuhova },
+          { label: "Шевченко Анастасия Николаевна", href: ROUTES.doctorShevchenko },
+          { label: "Остроухова Наталья Петровна", href: ROUTES.doctorOstrouhova }
+        ]
+      },
+      {
+        heading: "Программы наблюдения за здоровьем",
+        links: [
+          { label: "Все программы наблюдения", href: ROUTES.observationPrograms },
+          { label: "Малыш Хоум Стандарт — от рождения до 2 лет", href: ROUTES.programBaby },
+          { label: "Здоровый ребёнок Хоум Стандарт", href: ROUTES.programHealthyChild },
+          { label: "Педиатр рядом", href: ROUTES.programPediatricianNearby }
+        ]
+      },
+      {
+        heading: "Информация для пациентов",
+        links: [
+          { label: "Раздел для пациентов", href: ROUTES.patients },
+          { label: "Способы оплаты", href: ROUTES.paymentMethods },
+          { label: "Лекарственное обеспечение", href: ROUTES.medicationSupply },
+          { label: "Правила подготовки к исследованиям", href: ROUTES.preparationRules },
+          { label: "Сведения о медицинских специалистах", href: ROUTES.specialists },
+          { label: "Налоговый вычет за лечение", href: ROUTES.taxDeduction },
+          { label: "Отзывы пациентов", href: ROUTES.reviews }
+        ]
+      },
+      {
+        heading: "О службе «Айболит» и документы",
+        links: [
+          { label: "Контролирующие организации", href: ROUTES.controllingOrganizations },
+          { label: "Лицензии", href: ROUTES.licenses },
+          { label: "Документы", href: ROUTES.documents },
+          { label: "Наши партнёры", href: ROUTES.partners },
+          { label: "Правовая информация", href: ROUTES.legalInformation },
+          { label: "Вакансии", href: ROUTES.vacancies }
+        ]
+      },
+      {
+        heading: "Блог о здоровье детей",
+        links: [
+          { label: "Все статьи блога", href: ROUTES.blog },
+          { label: "Детский невролог на дом", href: ROUTES.blogNeurolog },
+          { label: "Календарь вакцинации детей", href: ROUTES.blogVaccination },
+          { label: "Детский хирург на дом", href: ROUTES.blogSurgeon },
+          { label: "Патронаж новорождённого", href: ROUTES.blogNewborn },
+          { label: "Адаптация ребёнка к детскому саду", href: ROUTES.blogKindergarten },
+          { label: "Как помочь ребёнку перенести жару", href: ROUTES.blogHeat },
+          { label: "Детский ЛОР на дом", href: ROUTES.blogEnt },
+          { label: "Вызов педиатра на дом", href: ROUTES.blogPediatrician },
+          { label: "Вакцина Пентаксим", href: ROUTES.blogPentaxim },
+          { label: "Детский чек-ап на дому", href: ROUTES.blogCheckUp },
+          { label: "Советы врача-аллерголога", href: ROUTES.blogAllergist },
+          { label: "Внимание, поллиноз!", href: ROUTES.blogPollinosis }
+        ]
+      }
+    ],
+    action: {
+      title: "Не нашли нужную страницу?",
+      description: "Позвоните в детскую медицинскую службу «Айболит» — администратор подскажет, где найти нужную информацию, и ответит на вопросы об услугах.",
+      label: "Позвонить: 60-92-43",
+      href: "tel:+73822609243"
+    }
   },
   PravovyInformation: {
     intro: "В этом разделе размещены сведения о детской медицинской службе «Айболит», документы, регулирующие оказание медицинской помощи, и информация о правах пациентов.",
