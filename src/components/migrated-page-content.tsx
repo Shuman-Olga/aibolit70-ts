@@ -117,12 +117,23 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" || ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--sanatorium" : "", ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--certificate-detail" : "", pageKey === "Doctors" ? "migrated-content--doctors" : "", pageKey === "SvedeniyaSpecialistah" ? "migrated-content--specialists" : "", pageKey === "PravilaPodgotovki" ? "migrated-content--preparation-rules" : "", pageKey === "Blog" ? "migrated-content--blog" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" || ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--sanatorium" : "", ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--certificate-detail" : "", pageKey === "Doctors" ? "migrated-content--doctors" : "", pageKey === "SvedeniyaSpecialistah" ? "migrated-content--specialists" : "", pageKey === "PravilaPodgotovki" ? "migrated-content--preparation-rules" : "", pageKey === "Blog" ? "migrated-content--blog" : "", pageKey.startsWith("Post") ? "migrated-content--blog-article" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
         </div>
-        {pageKey === "About" ? (
+        {page.image ? (
+          <div className="content-hero__article-image">
+            <Image
+              src={page.image}
+              alt={pageKey === "Blog" ? "Статьи о здоровье детей" : "Иллюстрация к статье о здоровье ребёнка"}
+              width={960}
+              height={640}
+              sizes="(max-width: 760px) 100vw, 38vw"
+              priority
+            />
+          </div>
+        ) : pageKey === "About" ? (
           <div className="content-hero__chick-wrap" aria-hidden="true">
             <Image
               className="content-hero__chick"
