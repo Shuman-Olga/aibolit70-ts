@@ -7,6 +7,7 @@ import styles from "@/app/home.module.scss";
 
 const CONSENT_URL = "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh-dannyh-klientov-fizicheskih-lic.pdf";
 const POLICY_URL = "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf";
+const EMAILJS_PUBLIC_KEY = "PhUOVu-NXcTpMJR7t";
 
 export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "primary" | "secondary" }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +19,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -41,15 +43,14 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
         setStatus("success");
         return;
       }
-      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-      if (!publicKey) throw new Error("Не настроен EmailJS Public Key");
+      setErrorMessage("");
       const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           service_id: "service_3v0hnkn",
           template_id: "template_ooahi3b",
-          user_id: publicKey,
+          user_id: EMAILJS_PUBLIC_KEY,
           template_params: {
             to_email: "aibolit.tomsk@gmail.com",
             subject: "Заявка на вызов врача — сайт Айболит",
@@ -77,7 +78,8 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
       setComment("");
       setConsent(false);
       setWebsite("");
-    } catch {
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : String(error));
       setStatus("error");
     }
   }
@@ -136,7 +138,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                   Не заполняйте это поле
                   <input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
                 </label>
-                {status === "error" && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.</p>}
+                {status === "error" && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">Не удалось отправить заявку. {errorMessage || "Попробуйте ещё раз или позвоните нам."}</p>}
                 <button className={styles.callModalSubmit} type="submit" disabled={!consent || status === "sending"}>
                   {status === "sending" ? "Отправляем…" : "Отправить заявку"}
                 </button>
