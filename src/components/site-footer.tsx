@@ -96,7 +96,7 @@ export function SiteFooter() {
             <Link href={ROUTES.siteMap}>Карта сайта</Link>
             <Link href={ROUTES.documents}>Документы</Link>
             <Link href={ROUTES.legalInformation}>Правовая информация</Link>
-            <a href="/obrabotka-personalnyh-dannyh/">Политика обработки персональных данных</a>
+            <Link href={ROUTES.personalDataPolicy}>Политика обработки персональных данных</Link>
           </nav>
 
           <div className="footer-bottom">
