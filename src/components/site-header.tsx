@@ -86,6 +86,7 @@ export function SiteHeader() {
     document.body.style.overflow = "hidden";
 
     const drawer = drawerRef.current;
+    const menuToggle = menuToggleRef.current;
     const focusableSelector = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
     const getFocusableElements = () =>
       Array.from(drawer?.querySelectorAll<HTMLElement>(focusableSelector) ?? [])
@@ -123,7 +124,7 @@ export function SiteHeader() {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
-      menuToggleRef.current?.focus();
+      menuToggle?.focus();
     };
   }, [menuOpen]);
 
