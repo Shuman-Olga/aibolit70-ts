@@ -21,6 +21,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [validationMessage, setValidationMessage] = useState("");
+  const [missingFields, setMissingFields] = useState<string[]>([]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -43,11 +44,13 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
     if (!phone.trim()) missing.push("телефон");
     if (!consent) missing.push("согласие на обработку персональных данных");
     if (missing.length) {
+      setMissingFields(missing);
       setValidationMessage(`Пожалуйста, заполните обязательные поля: ${missing.join(", ")}.`);
       setStatus("idle");
       return;
     }
     setValidationMessage("");
+    setMissingFields([]);
     setStatus("sending");
     try {
       if (website.trim()) {
@@ -115,13 +118,15 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
               <p className={styles.callModalMessage} role="status">Заявка отправлена. Спасибо! Мы свяжемся с вами.</p>
             ) : (
               <form className={styles.callModalForm} onSubmit={handleSubmit} noValidate>
-                <label className={styles.callModalField}>
-                  Имя
-                  <input name="name" autoComplete="name" value={name} onChange={(event) => { setName(event.target.value); setValidationMessage(""); }} required maxLength={100} placeholder="Как к вам обращаться" />
+                <label className={`${styles.callModalField} ${missingFields.includes("имя") ? styles.callModalFieldInvalid : ""}`}>
+                  Имя <span className={styles.callModalRequired}>*</span>
+                  <input name="name" autoComplete="name" value={name} aria-invalid={missingFields.includes("имя")} onChange={(event) => { setName(event.target.value); setMissingFields((fields) => fields.filter((field) => field !== "имя")); setValidationMessage(""); }} required maxLength={100} placeholder="Как к вам обращаться" />
+                  {missingFields.includes("имя") && <small className={styles.callModalFieldHint}>Заполните имя</small>}
                 </label>
-                <label className={styles.callModalField}>
-                  Телефон
-                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => { setPhone(event.target.value); setValidationMessage(""); }} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
+                <label className={`${styles.callModalField} ${missingFields.includes("телефон") ? styles.callModalFieldInvalid : ""}`}>
+                  Телефон <span className={styles.callModalRequired}>*</span>
+                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} aria-invalid={missingFields.includes("телефон")} onChange={(event) => { setPhone(event.target.value); setMissingFields((fields) => fields.filter((field) => field !== "телефон")); setValidationMessage(""); }} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
+                  {missingFields.includes("телефон") && <small className={styles.callModalFieldHint}>Укажите телефон</small>}
                 </label>
                 <label className={styles.callModalField}>
                   Адрес вызова
@@ -141,9 +146,9 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                   Комментарий
                   <textarea name="comment" value={comment} onChange={(event) => setComment(event.target.value)} maxLength={1000} rows={3} placeholder="Возраст ребёнка, жалобы или удобное время — по желанию" />
                 </label>
-                <label className={styles.callModalConsent}>
-                  <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setValidationMessage(""); }} required />
-                  <span>Вы даёте <a href={CONSENT_URL} target="_blank" rel="noreferrer">согласие</a> на обработку <a href={POLICY_URL} target="_blank" rel="noreferrer">персональных данных</a>.</span>
+                <label className={`${styles.callModalConsent} ${missingFields.includes("согласие на обработку персональных данных") ? styles.callModalConsentInvalid : ""}`}>
+                  <input type="checkbox" checked={consent} aria-invalid={missingFields.includes("согласие на обработку персональных данных")} onChange={(event) => { setConsent(event.target.checked); setMissingFields((fields) => fields.filter((field) => field !== "согласие на обработку персональных данных")); setValidationMessage(""); }} required />
+                  <span>Вы даёте <a href={CONSENT_URL} target="_blank" rel="noreferrer">согласие</a> на обработку <a href={POLICY_URL} target="_blank" rel="noreferrer">персональных данных</a>. <b className={styles.callModalRequired}>*</b></span>
                 </label>
                 <label className={styles.callModalHoneypot} aria-hidden="true">
                   Не заполняйте это поле
