@@ -87,7 +87,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
               `Комментарий: ${comment.trim() || "Не указан"}`,
               "Согласие на обработку персональных данных: Да",
               `Время отправки: ${new Date().toLocaleString("ru-RU")}`,
-            ].join("\\n"),
+            ].join("\n"),
             consent: "Да",
             consent_url: CONSENT_URL,
             policy_url: POLICY_URL,
