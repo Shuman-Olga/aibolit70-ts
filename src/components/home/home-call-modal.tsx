@@ -20,6 +20,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [validationMessage, setValidationMessage] = useState("");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -36,7 +37,17 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!consent || status === "sending") return;
+    if (status === "sending") return;
+    const missing: string[] = [];
+    if (!name.trim()) missing.push("имя");
+    if (!phone.trim()) missing.push("телефон");
+    if (!consent) missing.push("согласие на обработку персональных данных");
+    if (missing.length) {
+      setValidationMessage(`Пожалуйста, заполните обязательные поля: ${missing.join(", ")}.`);
+      setStatus("idle");
+      return;
+    }
+    setValidationMessage("");
     setStatus("sending");
     try {
       if (website.trim()) {
@@ -103,22 +114,22 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
             {status === "success" ? (
               <p className={styles.callModalMessage} role="status">Заявка отправлена. Спасибо! Мы свяжемся с вами.</p>
             ) : (
-              <form className={styles.callModalForm} onSubmit={handleSubmit}>
+              <form className={styles.callModalForm} onSubmit={handleSubmit} noValidate>
                 <label className={styles.callModalField}>
                   Имя
-                  <input name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required maxLength={100} placeholder="Как к вам обращаться" />
+                  <input name="name" autoComplete="name" value={name} onChange={(event) => { setName(event.target.value); setValidationMessage(""); }} required maxLength={100} placeholder="Как к вам обращаться" />
                 </label>
                 <label className={styles.callModalField}>
                   Телефон
-                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
+                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => { setPhone(event.target.value); setValidationMessage(""); }} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
                 </label>
                 <label className={styles.callModalField}>
                   Адрес вызова
-                  <input name="address" autoComplete="street-address" value={address} onChange={(event) => setAddress(event.target.value)} required maxLength={250} placeholder="Улица, дом, квартира" />
+                  <input name="address" autoComplete="street-address" value={address} onChange={(event) => setAddress(event.target.value)} maxLength={250} placeholder="Улица, дом, квартира" />
                 </label>
                 <label className={styles.callModalField}>
                   Какой врач нужен?
-                  <select name="doctor" value={doctor} onChange={(event) => setDoctor(event.target.value)} required>
+                  <select name="doctor" value={doctor} onChange={(event) => setDoctor(event.target.value)}>
                     <option value="Педиатр">Педиатр</option>
                     <option value="ЛОР">ЛОР</option>
                     <option value="Окулист">Окулист</option>
@@ -131,13 +142,14 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
                   <textarea name="comment" value={comment} onChange={(event) => setComment(event.target.value)} maxLength={1000} rows={3} placeholder="Возраст ребёнка, жалобы или удобное время — по желанию" />
                 </label>
                 <label className={styles.callModalConsent}>
-                  <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required />
+                  <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setValidationMessage(""); }} required />
                   <span>Вы даёте <a href={CONSENT_URL} target="_blank" rel="noreferrer">согласие</a> на обработку <a href={POLICY_URL} target="_blank" rel="noreferrer">персональных данных</a>.</span>
                 </label>
                 <label className={styles.callModalHoneypot} aria-hidden="true">
                   Не заполняйте это поле
                   <input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
                 </label>
+                {validationMessage && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">{validationMessage}</p>}
                 {status === "error" && <p className={`${styles.callModalMessage} ${styles.callModalMessageError}`} role="alert">Не удалось отправить заявку. {errorMessage || "Попробуйте ещё раз или позвоните нам."}</p>}
                 <button className={styles.callModalSubmit} type="submit" disabled={!consent || status === "sending"}>
                   {status === "sending" ? "Отправляем…" : "Отправить заявку"}
