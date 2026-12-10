@@ -1,6 +1,6 @@
-import { ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, CheckCircle2, Phone } from "lucide-react";
+import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 import { PHONE_HREF } from "@/config/site";
-import { ROUTES } from "@/routing/paths";
 import styles from "@/app/home.module.scss";
 
 const PROCESS_STEPS = [
@@ -35,7 +35,7 @@ export function HomeProcess() {
         </ol>
         <div className={styles.processAction}>
           <a className={styles.primary} href={phoneHref}><Phone size={18} /> Позвонить в «Айболит» <ArrowRight size={18} /></a>
-          <a className={styles.secondary} href={ROUTES.pediatricianHome}><ClipboardList size={18} /> Оставить заявку</a>
+          <HomeCallModalTrigger variant="secondary" />
         </div>
       </div>
     </section>
