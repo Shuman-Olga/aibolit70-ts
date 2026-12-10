@@ -723,7 +723,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 <tr>
                   <th scope="row">Садовникова Елена Геннадьевна</th>
                   <td>Директор, врач-педиатр, аллерголог</td>
-                  <td>«Педиатрия» — до 25.12.2024</td>
+                  <td>«Педиатрия» — до 25.11.2030</td>
                   <td><Link className="specialists-table__button" href={ROUTES.doctorSadovnikova}>Подробнее <span aria-hidden="true">→</span></Link></td>
                 </tr>
                 <tr>
