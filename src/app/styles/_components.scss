@@ -3693,3 +3693,53 @@
 @media (prefers-reduced-motion: reduce) {
   .footer-social-link, .footer-column a { transition: none; }
 }
+
+
+/* Floating callback action */
+.floating-callback-button {
+  position: fixed;
+  z-index: 900;
+  right: max(28px, env(safe-area-inset-right));
+  bottom: max(28px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #172a35;
+  background: #3199ed;
+  box-shadow: 0 0 0 11px rgba(49, 153, 237, .17), 0 9px 24px rgba(35, 119, 190, .25);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.floating-callback-button::before {
+  position: absolute;
+  inset: -11px;
+  border: 1px solid rgba(49, 153, 237, .18);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+.floating-callback-button svg {
+  transform: rotate(-8deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .floating-callback-button:hover {
+    background: #238be0;
+    box-shadow: 0 0 0 13px rgba(49, 153, 237, .2), 0 12px 28px rgba(35, 119, 190, .3);
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+@media (max-width: 700px) {
+  .floating-callback-button {
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    width: 66px;
+    height: 66px;
+  }
+  .floating-callback-button svg {
+    width: 27px;
+    height: 27px;
+  }
+}
