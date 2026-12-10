@@ -11,18 +11,18 @@ export const blogPages: Partial<Record<PageContentKey, MigratedPage>> = {
       { mark: "03", title: "Профилактика", description: "Вакцинация, сезонные рекомендации и полезные привычки для всей семьи." }
     ],
     cards: [
-      { title: "Детский невролог на дом", description: "Когда ребёнку может потребоваться консультация невролога, какие вопросы можно обсудить на приёме.", href: ROUTES.blogNeurolog, meta: "Врачи и специалисты" },
-      { title: "Календарь вакцинаций", description: "Основные этапы вакцинации детей. Почему индивидуальный график важно согласовывать с врачом.", href: ROUTES.blogVaccination, meta: "Вакцинация" },
-      { title: "Детский хирург на дом", description: "Чем занимается детский хирург, зачем нужны профилактические осмотры и когда обращаться за помощью.", href: ROUTES.blogSurgeon, meta: "Врачи и специалисты" },
-      { title: "Патронаж новорождённого", description: "Что оценивает педиатр после выписки из роддома и какие вопросы ухода можно задать врачу.", href: ROUTES.blogNewborn, meta: "Малыш и уход" },
-      { title: "Адаптация к детскому саду", description: "Как поддержать ребёнка в период привыкания к новому режиму, воспитателям и сверстникам.", href: ROUTES.blogKindergarten, meta: "Развитие ребёнка" },
-      { title: "Как помочь ребёнку перенести жару", description: "Питьевой режим, одежда, защита от солнца и признаки перегрева, на которые важно обратить внимание.", href: ROUTES.blogHeat, meta: "Советы родителям" },
-      { title: "Детский ЛОР на дом", description: "При каких симптомах стоит обсудить состояние уха, горла и носа с оториноларингологом.", href: ROUTES.blogEnt, meta: "Врачи и специалисты" },
-      { title: "Вызов педиатра на дом", description: "Как подготовиться к домашнему осмотру и какую информацию заранее сообщить администратору.", href: ROUTES.blogPediatrician, meta: "Вызов врача" },
-      { title: "Пентаксим", description: "От каких инфекций защищает комбинированная вакцина и что обсудить с педиатром перед прививкой.", href: ROUTES.blogPentaxim, meta: "Вакцинация" },
-      { title: "Детский чек-ап на дому", description: "Для чего нужны профилактические осмотры и как врач оценивает здоровье и развитие ребёнка.", href: ROUTES.blogCheckUp, meta: "Профилактика" },
-      { title: "Советы врача-аллерголога", description: "На какие проявления аллергии у детей обратить внимание и когда нужна консультация специалиста.", href: ROUTES.blogAllergist, meta: "Аллергология" },
-      { title: "Внимание, поллиноз!", description: "Сезонная аллергия у детей: распространённые симптомы и способы снизить контакт с аллергенами.", href: ROUTES.blogPollinosis, meta: "Аллергология" }
+      { title: "Детский невролог на дом", description: "Когда ребёнку может потребоваться консультация невролога, какие вопросы можно обсудить на приёме.", href: ROUTES.blogNeurolog, image: "/images/blog/01-nevrolog-na-dom.webp", meta: "Врачи и специалисты" },
+      { title: "Календарь вакцинаций", description: "Основные этапы вакцинации детей. Почему индивидуальный график важно согласовывать с врачом.", href: ROUTES.blogVaccination, image: "/images/blog/02-kalendar-vakcinacii.webp", meta: "Вакцинация" },
+      { title: "Детский хирург на дом", description: "Чем занимается детский хирург, зачем нужны профилактические осмотры и когда обращаться за помощью.", href: ROUTES.blogSurgeon, image: "/images/blog/03-detskiy-hirurg.webp", meta: "Врачи и специалисты" },
+      { title: "Патронаж новорождённого", description: "Что оценивает педиатр после выписки из роддома и какие вопросы ухода можно задать врачу.", href: ROUTES.blogNewborn, image: "/images/blog/04-patronazh-novorozhdennogo.webp", meta: "Малыш и уход" },
+      { title: "Адаптация к детскому саду", description: "Как поддержать ребёнка в период привыкания к новому режиму, воспитателям и сверстникам.", href: ROUTES.blogKindergarten, image: "/images/blog/05-adaptaciya-k-detskomu-sadu.webp", meta: "Развитие ребёнка" },
+      { title: "Как помочь ребёнку перенести жару", description: "Питьевой режим, одежда, защита от солнца и признаки перегрева, на которые важно обратить внимание.", href: ROUTES.blogHeat, image: "/images/blog/06-rebenok-v-zharu.webp", meta: "Советы родителям" },
+      { title: "Детский ЛОР на дом", description: "При каких симптомах стоит обсудить состояние уха, горла и носа с оториноларингологом.", href: ROUTES.blogEnt, image: "/images/blog/07-detskiy-lor.webp", meta: "Врачи и специалисты" },
+      { title: "Вызов педиатра на дом", description: "Как подготовиться к домашнему осмотру и какую информацию заранее сообщить администратору.", href: ROUTES.blogPediatrician, image: "/images/blog/08-vyzov-pediatra.webp", meta: "Вызов врача" },
+      { title: "Пентаксим", description: "От каких инфекций защищает комбинированная вакцина и что обсудить с педиатром перед прививкой.", href: ROUTES.blogPentaxim, image: "/images/blog/09-vakcina-pentaksim.webp", meta: "Вакцинация" },
+      { title: "Детский чек-ап на дому", description: "Для чего нужны профилактические осмотры и как врач оценивает здоровье и развитие ребёнка.", href: ROUTES.blogCheckUp, image: "/images/blog/10-detskiy-chek-up.webp", meta: "Профилактика" },
+      { title: "Советы врача-аллерголога", description: "На какие проявления аллергии у детей обратить внимание и когда нужна консультация специалиста.", href: ROUTES.blogAllergist, image: "/images/blog/11-sovety-allergologa.webp", meta: "Аллергология" },
+      { title: "Внимание, поллиноз!", description: "Сезонная аллергия у детей: распространённые симптомы и способы снизить контакт с аллергенами.", href: ROUTES.blogPollinosis, image: "/images/blog/12-pollinoz-u-detey.webp", meta: "Аллергология" }
     ],
     action: {
       title: "Остались вопросы о здоровье ребёнка?",
