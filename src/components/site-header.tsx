@@ -7,7 +7,6 @@ import Link from "next/link";
 import { Clock3, MapPin, Menu, Phone, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
 import { MAIN_NAVIGATION, type NavigationItem } from "@/navigation";
 import { getRouteByPath } from "@/routing/route-resolver";
-import { routes } from "@/routing/route-registry";
 import { PHONE_HREF, SITE_ADDRESS, SITE_HOURS, SITE_LOGO, SITE_PHONE } from "@/config/site";
 import { searchSitePages } from "@/lib/site-search";
 
