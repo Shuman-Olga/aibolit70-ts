@@ -44,7 +44,11 @@ export function searchSitePages(query: string, limit = 30): SiteSearchResult[] {
         ...(route.keywords ?? []),
         ...snippets,
       ].join(" "));
-      const matches = terms.every((term) => searchable.includes(term));
+      const searchableWords = searchable.split(" ");
+      const matches = terms.every((term) =>
+        searchable.includes(term) ||
+        (term.length >= 5 && searchableWords.some((word) => word.startsWith(term.slice(0, -1)) || term.startsWith(word.slice(0, -1)))),
+      );
       if (!matches) return null;
 
       const matchingSnippet = snippets.find((snippet) =>
