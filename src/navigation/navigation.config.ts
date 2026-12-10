@@ -52,5 +52,6 @@ export const MAIN_NAVIGATION: readonly NavigationItem[] = [
       { href: ROUTES.reviews },
     ],
   },
+  { href: ROUTES.blog },
   { href: ROUTES.contacts },
 ];
