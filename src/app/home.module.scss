@@ -2114,3 +2114,108 @@
   border-color: #45ae91;
   box-shadow: 0 0 0 3px rgba(69, 174, 145, .14);
 }
+
+
+/* Home call modal: wider layout with compact fields to fit without an inner scrollbar */
+.callModal {
+  width: min(100%, 700px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  padding: 28px 32px 26px;
+}
+.callModalDescription {
+  margin-bottom: 16px;
+}
+.callModalForm {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 16px;
+}
+.callModalField {
+  gap: 5px;
+  font-size: 12px;
+}
+.callModalField input,
+.callModalField select {
+  min-height: 46px;
+  padding: 10px 13px;
+  font-size: 14px;
+}
+.callModalForm > .callModalField:nth-child(5),
+.callModalForm > .callModalConsent,
+.callModalForm > .callModalSubmit {
+  grid-column: 1 / -1;
+}
+.callModalField textarea {
+  min-height: 64px;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.callModalConsent {
+  margin-top: 1px;
+}
+.callModalSubmit {
+  min-height: 48px;
+}
+@media (max-width: 600px) {
+  .callModalOverlay {
+    padding: 12px;
+  }
+  .callModal {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 24px 20px 20px;
+    border-radius: 22px;
+  }
+  .callModalForm {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .callModalForm > .callModalField,
+  .callModalForm > .callModalConsent,
+  .callModalForm > .callModalSubmit {
+    grid-column: 1;
+  }
+  .callModalDescription {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .callModalField input,
+  .callModalField select {
+    min-height: 42px;
+  }
+  .callModalField textarea {
+    min-height: 54px;
+  }
+  .callModalSubmit {
+    min-height: 46px;
+  }
+}
+@media (max-height: 720px) {
+  .callModal {
+    padding-top: 20px;
+    padding-bottom: 18px;
+  }
+  .callModalEyebrow {
+    margin-bottom: 6px;
+  }
+  .callModalTitle {
+    font-size: 26px;
+    margin-bottom: 7px;
+  }
+  .callModalDescription {
+    margin-bottom: 10px;
+  }
+  .callModalForm {
+    gap: 8px 14px;
+  }
+  .callModalField input,
+  .callModalField select {
+    min-height: 40px;
+  }
+  .callModalField textarea {
+    min-height: 48px;
+  }
+  .callModalSubmit {
+    min-height: 44px;
+  }
+}
