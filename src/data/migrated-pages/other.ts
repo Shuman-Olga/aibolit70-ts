@@ -239,6 +239,7 @@ export const otherPages: Partial<Record<PageContentKey, MigratedPage>> = {
           { label: "Контролирующие организации", href: ROUTES.controllingOrganizations },
           { label: "Лицензии", href: ROUTES.licenses },
           { label: "Документы", href: ROUTES.documents },
+          { label: "Политика обработки персональных данных", href: ROUTES.personalDataPolicy },
           { label: "Наши партнёры", href: ROUTES.partners },
           { label: "Правовая информация", href: ROUTES.legalInformation },
           { label: "Вакансии", href: ROUTES.vacancies }
