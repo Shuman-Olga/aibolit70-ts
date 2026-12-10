@@ -3415,6 +3415,27 @@
   height: 100%;
   object-fit: cover;
 }
+.migrated-content--blog-article .blog-article-quick-cta {
+  display: flex;
+  justify-content: flex-start;
+  margin: -8px 0 28px;
+}
+.migrated-content--blog-article .blog-article-quick-cta .button {
+  min-height: 48px;
+  padding: 13px 23px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(48, 132, 99, .14);
+}
+@media (max-width: 760px) {
+  .migrated-content--blog-article .blog-article-quick-cta {
+    margin: -6px 0 22px;
+  }
+  .migrated-content--blog-article .blog-article-quick-cta .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
 .migrated-content--blog-article .content-section {
   margin: 18px 0 0;
   padding: clamp(21px, 3vw, 30px);
