@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, CalendarCheck, X } from "lucide-react";
 import styles from "@/app/home.module.scss";
 
@@ -56,7 +57,7 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
         <span>Вызвать врача</span>
         <ArrowRight size={19} aria-hidden="true" />
       </button>
-      {isOpen && (
+      {isOpen && typeof document !== "undefined" && createPortal(
         <div className={styles.callModalOverlay} onMouseDown={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
           <section className={styles.callModal} role="dialog" aria-modal="true" aria-labelledby="home-call-title">
             <button className={styles.callModalClose} type="button" aria-label="Закрыть форму" onClick={() => setIsOpen(false)}>
@@ -92,7 +93,8 @@ export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "prima
               </form>
             )}
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
