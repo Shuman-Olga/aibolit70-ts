@@ -1687,10 +1687,13 @@
 }
 .reviewSourceLink:hover { color: #0e665b; }
 .reviewsContent {
-  display: grid;
-  grid-template-columns: minmax(145px, 0.62fr) minmax(0, 1.7fr);
-  gap: 16px;
-  align-items: stretch;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.reviewCards {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .ratingCard {
   display: flex;
