@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Manrope } from "next/font/google";
 import Link from "next/link";
-import { ArrowRight, Baby, CalendarCheck, HousePlus, MapPin, Stethoscope } from "lucide-react";
+import { ArrowRight, Baby, HousePlus, MapPin, Stethoscope } from "lucide-react";
+import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 import { ROUTES } from "@/routing/paths";
 import { HOME_FEATURES } from "@/data/home";
 import styles from "@/app/home.module.scss";
@@ -32,11 +33,7 @@ export function HomeHero() {
                     за здоровьем ребёнка.
                   </p>
                   <div className={styles.actions}>
-                    <Link className={styles.primary} href={ROUTES.pediatricianHome}>
-                      <CalendarCheck size={19} aria-hidden="true" />
-                      <span>Оставить заявку</span>
-                      <ArrowRight size={19} aria-hidden="true" />
-                    </Link>
+                    <HomeCallModalTrigger />
                     <Link className={styles.secondary} href={ROUTES.services}>
                       <span>Посмотреть услуги</span>
                       <ArrowRight size={18} aria-hidden="true" />
