@@ -7,7 +7,7 @@ import styles from "@/app/home.module.scss";
 const CONSENT_URL = "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh-dannyh-klientov-fizicheskih-lic.pdf";
 const POLICY_URL = "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf";
 
-export function HomeCallModalTrigger() {
+export function HomeCallModalTrigger({ variant = "primary" }: { variant?: "primary" | "secondary" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -51,7 +51,7 @@ export function HomeCallModalTrigger() {
 
   return (
     <>
-      <button className={styles.primary} type="button" onClick={() => { setStatus("idle"); setIsOpen(true); }}>
+      <button className={variant === "secondary" ? styles.secondary : styles.primary} type="button" onClick={() => { setStatus("idle"); setIsOpen(true); }}>
         <CalendarCheck size={19} aria-hidden="true" />
         <span>Вызвать врача</span>
         <ArrowRight size={19} aria-hidden="true" />
