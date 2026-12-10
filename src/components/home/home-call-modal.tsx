@@ -20,7 +20,6 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { v
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [validationMessage, setValidationMessage] = useState("");
   const [missingFields, setMissingFields] = useState<string[]>([]);
 
   useEffect(() => {
@@ -45,11 +44,9 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { v
     if (!consent) missing.push("согласие на обработку персональных данных");
     if (missing.length) {
       setMissingFields(missing);
-      setValidationMessage(`Пожалуйста, заполните обязательные поля: ${missing.join(", ")}.`);
       setStatus("idle");
       return;
     }
-    setValidationMessage("");
     setMissingFields([]);
     setStatus("sending");
     try {
@@ -141,7 +138,7 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { v
               <form className={styles.callModalForm} onSubmit={handleSubmit} noValidate>
                 <label className={`${styles.callModalField} ${missingFields.includes("имя") ? styles.callModalFieldInvalid : ""}`}>
                   Имя <span className={styles.callModalRequired}>*</span>
-                  <input name="name" autoComplete="name" value={name} aria-invalid={missingFields.includes("имя")} onChange={(event) => { setName(event.target.value); setMissingFields((fields) => fields.filter((field) => field !== "имя")); setValidationMessage(""); }} required maxLength={100} placeholder="Как к вам обращаться" />
+                  <input name="name" autoComplete="name" value={name} aria-invalid={missingFields.includes("имя")} onChange={(event) => { setName(event.target.value); setMissingFields((fields) => fields.filter((field) => field !== "имя")); }} required maxLength={100} placeholder="Как к вам обращаться" />
                   {missingFields.includes("имя") && <small className={styles.callModalFieldHint}>Заполните имя</small>}
                 </label>
                 <label className={`${styles.callModalField} ${missingFields.includes("телефон") ? styles.callModalFieldInvalid : ""}`}>
