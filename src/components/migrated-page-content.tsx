@@ -117,7 +117,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const isOverview = ["About", "Uslugi", "Doctors", "Programs"].includes(pageKey);
 
   return (
-    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" || ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--sanatorium" : "", ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--certificate-detail" : "", pageKey === "Doctors" ? "migrated-content--doctors" : "", pageKey === "SvedeniyaSpecialistah" ? "migrated-content--specialists" : "", pageKey === "PravilaPodgotovki" ? "migrated-content--preparation-rules" : ""].filter(Boolean).join(" ")}>
+    <div className={["migrated-content", isOverview ? "migrated-content--overview" : "", page.profile ? "migrated-content--profile" : "", pageKey.startsWith("Program") ? "migrated-content--program" : "", pageKey === "Programs" ? "migrated-content--programs-overview" : "", pageKey === "Prices" ? "migrated-content--prices" : "", pageKey === "ChekUp" ? "migrated-content--checkup" : "", pageKey === "DoctorNaDom" ? "migrated-content--doctor-home" : "", pageKey === "Pediatr" ? "migrated-content--pediatrician" : "", pageKey === "MedicalCertificates" ? "migrated-content--certificates" : "", pageKey === "SanatornoKurortnayaKarta" || ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--sanatorium" : "", ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ? "migrated-content--certificate-detail" : "", pageKey === "Doctors" ? "migrated-content--doctors" : "", pageKey === "SvedeniyaSpecialistah" ? "migrated-content--specialists" : "", pageKey === "PravilaPodgotovki" ? "migrated-content--preparation-rules" : "", pageKey === "Blog" ? "migrated-content--blog" : ""].filter(Boolean).join(" ")}>
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
@@ -752,9 +752,9 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       )}
 
       {page.cards && (
-        <div className="content-cards">
+        <div className={pageKey === "Blog" ? "content-cards blog-articles" : "content-cards"}>
           {page.cards.map((card, index) => (
-            <Link className="content-card" href={card.href} key={card.href}>
+            <Link className={pageKey === "Blog" ? "content-card blog-article-card" : "content-card"} href={card.href} key={card.href}>
               {card.image ? <Image className="content-card__photo" src={card.image} alt={card.title} width={640} height={380} sizes="(max-width: 760px) 100vw, 50vw" /> : <span className="content-card__index">{String(index + 1).padStart(2, "0")}</span>}
               {card.meta && <span className="content-card__meta">{card.meta}</span>}
               <h2>{card.title}</h2>
