@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { PATIENT_REVIEWS } from "@/data/patient-reviews";
 import styles from "@/app/home.module.scss";
 
@@ -12,9 +13,9 @@ export function HomeReviews() {
           <p className={styles.sectionEyebrow}>Отзывы родителей</p>
           <h2 id="reviews-title">Нам доверяют <em>самое важное</em></h2>
           <p>Публикуем отзывы родителей о работе наших врачей и детской медицинской службы «Айболит».</p>
-          <a className={styles.reviewSourceLink} href="/pacientam/otzyvy/">
+          <Link className={styles.reviewSourceLink} href="/pacientam/otzyvy/">
             Все отзывы <ArrowRight size={17} />
-          </a>
+          </Link>
         </div>
         <div className={styles.reviewsContent}>
           <div className={styles.reviewCards}>
