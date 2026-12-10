@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { PageContentKey } from "@/types/content";
 import { MIGRATED_PAGES } from "@/data/migrated-pages";
 import { PatientReviewsList } from "@/components/patient-reviews-list";
+import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 import { routes } from "@/routing/route-registry";
 import { ROUTES } from "@/routing/paths";
 
@@ -893,7 +894,27 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <p>В приложении к договору указан состав услуг и базовые условия программы. Перед оформлением уточните актуальную редакцию документа и стоимость у администратора.</p>
           <div className="program-documents__list">
             <a href="/documents/programs/healthy-child-home-standard-appendix.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение к договору № 1</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
+            {(
+        pageKey === "DoctorNaDom" ||
+        pageKey === "Pediatr" ||
+        pageKey === "ChekUp" ||
+        pageKey === "MedicalCertificates" ||
+        pageKey === "SanatornoKurortnayaKarta" ||
+        ["SpravkavShkolu", "SpravkavDetskiiSad", "SpravkavBassein", "SpravkavZdorove", "SpravkaForma026u", "MedicinskayaSpravka079u"].includes(pageKey) ||
+        ["ProgramOne", "ProgramTwo", "ProgramThree"].includes(pageKey) ||
+        ["DoctorSadovnikova", "DoctorPetuhova", "DoctorShevchenko", "DoctorOstrouhova"].includes(pageKey) ||
+        pageKey === "Contacts"
+      ) && (
+        <aside className="content-action content-action--call-doctor">
+          <div>
+            <h2>Нужен врач для ребёнка?</h2>
+            <p>Оставьте контакты — администратор свяжется с вами, уточнит адрес и поможет согласовать вызов врача на дом.</p>
           </div>
+          <HomeCallModalTrigger variant="secondary" />
+        </aside>
+      )}
+
+    </div>
         </section>
       )}
     </div>
