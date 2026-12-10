@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
 import "./globals.scss";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <HomeCallModalTrigger variant="floating" mode="callback" />
       </body>
     </html>
   );
