@@ -18,7 +18,7 @@ function HeaderSearch({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="header-search">
       <form className="header-search__field" action="/search/" method="get" role="search">
-        <SearchIcon size={19} aria-hidden="true" />
+        <button type="submit" aria-label="Искать"><SearchIcon size={19} aria-hidden="true" /></button>
         <input
           type="search"
           name="q"
