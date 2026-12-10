@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Manrope } from "next/font/google";
 import Link from "next/link";
 import { ArrowRight, Baby, HousePlus, MapPin, Stethoscope } from "lucide-react";
 import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
@@ -7,7 +6,6 @@ import { ROUTES } from "@/routing/paths";
 import { HOME_FEATURES } from "@/data/home";
 import styles from "@/app/home.module.scss";
 
-const headingFont = Manrope({ subsets: ["cyrillic", "latin"], weight: ["500", "600", "700", "800"], display: "swap" });
 const FEATURE_ICONS = {
   home: HousePlus,
   stethoscope: Stethoscope,
@@ -23,7 +21,7 @@ export function HomeHero() {
               </div>
               <div className={`container ${styles.heroInner}`}>
                 <div className={styles.copy}>
-                  <h1 id="home-title" className={headingFont.className}>
+                  <h1 id="home-title" >
                     Педиатр на дом в Томске —
                     внимательная забота о здоровье ребёнка
                   </h1>
