@@ -900,6 +900,9 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </section>
       )}
 {(
+        pageKey === "Uslugi" ||
+        pageKey === "Doctors" ||
+        pageKey === "Programs" ||
         pageKey === "DoctorNaDom" ||
         pageKey === "Pediatr" ||
         pageKey === "ChekUp" ||
