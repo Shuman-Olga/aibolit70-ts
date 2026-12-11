@@ -1,17 +1,56 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, MapPin, Menu, Phone, X, ChevronRight, ChevronDown } from "lucide-react";
+import { Clock3, MapPin, Menu, Phone, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
 import { MAIN_NAVIGATION, type NavigationItem } from "@/navigation";
-import { routes } from "@/routing/route-registry";
+import { getRouteByPath } from "@/routing/route-resolver";
 import { PHONE_HREF, SITE_ADDRESS, SITE_HOURS, SITE_LOGO, SITE_PHONE } from "@/config/site";
+import { searchSitePages } from "@/lib/site-search";
 
+
+function HeaderSearch({ onNavigate }: { onNavigate?: () => void }) {
+  const [query, setQuery] = useState("");
+  const results = useMemo(() => searchSitePages(query, 6), [query]);
+
+  return (
+    <div className="header-search">
+      <form className="header-search__field" action="/search/" method="get" role="search">
+        <button type="submit" aria-label="Искать"><SearchIcon size={19} aria-hidden="true" /></button>
+        <input
+          type="search"
+          name="q"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Поиск по сайту"
+          aria-label="Поиск по сайту"
+        />
+        {query && (
+          <button type="button" onClick={() => setQuery("")} aria-label="Очистить поиск">
+            <X size={16} />
+          </button>
+        )}
+      </form>
+      {query.trim().length >= 2 && (
+        <div className="header-search__results" aria-live="polite">
+          {results.length ? results.map((result) => (
+            <Link key={result.path} href={result.path} onClick={onNavigate}>
+              <span>{result.label}</span><ChevronRight size={16} aria-hidden="true" />
+            </Link>
+          )) : <p>По вашему запросу ничего не найдено</p>}
+          <Link className="header-search__all" href={`/search/?q=${encodeURIComponent(query.trim())}`} onClick={onNavigate}>
+            Все результаты поиска <ChevronRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function getNavigationLabel(href: NavigationItem["href"]): string {
-  return routes.find((route) => route.path === href)?.label ?? "";
+  return getRouteByPath(href)?.label ?? href;
 }
 
 function NavigationLinks({ items, onNavigate, className }: { items: readonly NavigationItem[]; onNavigate?: () => void; className?: string }) {
@@ -47,6 +86,7 @@ export function SiteHeader() {
     document.body.style.overflow = "hidden";
 
     const drawer = drawerRef.current;
+    const menuToggle = menuToggleRef.current;
     const focusableSelector = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
     const getFocusableElements = () =>
       Array.from(drawer?.querySelectorAll<HTMLElement>(focusableSelector) ?? [])
@@ -84,7 +124,7 @@ export function SiteHeader() {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
-      menuToggleRef.current?.focus();
+      menuToggle?.focus();
     };
   }, [menuOpen]);
 
@@ -94,7 +134,6 @@ export function SiteHeader() {
           <>
             <button
               className="aibolit-mobile-backdrop"
-              style={{ position: "fixed", inset: 0, zIndex: 2147483000, display: "block", width: "100vw", height: "100dvh", margin: 0, padding: 0, border: 0, background: "rgba(22, 42, 33, 0.48)", backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)" }}
               type="button"
               aria-label="Закрыть меню"
               onClick={closeMenu}
@@ -102,15 +141,12 @@ export function SiteHeader() {
             <nav
               ref={drawerRef}
               className="aibolit-mobile-drawer mobile-nav-panel"
-              style={{ position: "fixed", top: 0, right: 0, bottom: 0, zIndex: 2147483001, display: "flex", flexDirection: "column", width: "min(88vw, 390px)", height: "100dvh", minHeight: "100dvh", boxSizing: "border-box", padding: "max(22px, env(safe-area-inset-top)) 22px max(24px, env(safe-area-inset-bottom))", overflowY: "auto", visibility: "visible", opacity: 1, transform: "none", background: "#ffffff", color: "#20352e", boxShadow: "-18px 0 55px rgba(20, 48, 34, 0.18)" }}
               id="mobile-navigation"
               aria-label="Мобильная навигация"
-              aria-labelledby="mobile-navigation-title"
               aria-modal="true"
               role="dialog"
             >
-              <div className="mobile-nav-heading">
-                <span id="mobile-navigation-title">Меню сайта</span>
+              <div className="mobile-nav-heading mobile-nav-heading--compact">
                 <button
                   className="mobile-nav-close"
                   type="button"
@@ -121,6 +157,7 @@ export function SiteHeader() {
                 </button>
               </div>
 
+              <div className="mobile-nav-search"><HeaderSearch onNavigate={closeMenu} /></div>
               <NavigationLinks items={MAIN_NAVIGATION} onNavigate={closeMenu} className="mobile-nav-links" />
 
               <a
@@ -130,9 +167,6 @@ export function SiteHeader() {
               >
                 <Phone size={18} /> {SITE_PHONE}
               </a>
-              <p className="mobile-nav-caption">
-                Детская медицинская служба «Айболит» · Томск
-              </p>
             </nav>
           </>,
           document.body,
@@ -141,11 +175,12 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" id="top">
         <div className="topline">
           <div className="container topline-inner">
             <span><MapPin size={15} /> г. {SITE_ADDRESS.city}, {SITE_ADDRESS.street}</span>
             <span className="hours"><Clock3 size={15} /> {SITE_HOURS.weekdays} · {SITE_HOURS.saturday}</span>
+            <div className="topline-search"><HeaderSearch /></div>
           </div>
         </div>
 
@@ -200,7 +235,7 @@ export function SiteHeader() {
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <X size={25} /> : <Menu size={25} />}
-            <span>{menuOpen ? "Закрыть" : "Меню"}</span>
+            
           </button>
         </div>
       </header>
