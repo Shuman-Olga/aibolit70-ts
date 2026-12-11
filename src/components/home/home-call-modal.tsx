@@ -143,7 +143,7 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { v
                 </label>
                 <label className={`${styles.callModalField} ${missingFields.includes("телефон") ? styles.callModalFieldInvalid : ""}`}>
                   Телефон <span className={styles.callModalRequired}>*</span>
-                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} aria-invalid={missingFields.includes("телефон")} onChange={(event) => { setPhone(event.target.value); setMissingFields((fields) => fields.filter((field) => field !== "телефон")); setValidationMessage(""); }} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
+                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} aria-invalid={missingFields.includes("телефон")} onChange={(event) => { setPhone(event.target.value); setMissingFields((fields) => fields.filter((field) => field !== "телефон"));  }} required minLength={6} maxLength={30} placeholder="+7 (___) ___-__-__" />
                   {missingFields.includes("телефон") && <small className={styles.callModalFieldHint}>Укажите телефон</small>}
                 </label>
                 {mode === "call" && <><label className={styles.callModalField}>
@@ -166,7 +166,7 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { v
                 </label>
                 </>}
                 <label className={`${styles.callModalConsent} ${missingFields.includes("согласие на обработку персональных данных") ? styles.callModalConsentInvalid : ""}`}>
-                  <input type="checkbox" checked={consent} aria-invalid={missingFields.includes("согласие на обработку персональных данных")} onChange={(event) => { setConsent(event.target.checked); setMissingFields((fields) => fields.filter((field) => field !== "согласие на обработку персональных данных")); setValidationMessage(""); }} required />
+                  <input type="checkbox" checked={consent} aria-invalid={missingFields.includes("согласие на обработку персональных данных")} onChange={(event) => { setConsent(event.target.checked); setMissingFields((fields) => fields.filter((field) => field !== "согласие на обработку персональных данных"));  }} required />
                   <span>Вы даёте <a href={CONSENT_URL} target="_blank" rel="noreferrer">согласие</a> на обработку <a href={POLICY_URL} target="_blank" rel="noreferrer">персональных данных</a>. <b className={styles.callModalRequired}>*</b></span>
                 </label>
                 <label className={styles.callModalHoneypot} aria-hidden="true">
