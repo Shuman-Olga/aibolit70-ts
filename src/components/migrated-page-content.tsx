@@ -148,7 +148,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <div className="content-hero__article-image">
             <Image
               src={page.image}
-              alt={pageKey === "Blog" ? "Статьи о здоровье детей" : "Иллюстрация к статье о здоровье ребёнка"}
+              alt={pageKey === "Blog" ? "Статьи о здоровье детей в детской медицинской службе «Айболит» в Томске" : `Иллюстрация к странице «${page.title ?? pageKey}» сайта детской медицинской службы «Айболит»`}
+              title={pageKey === "Blog" ? "Полезные статьи о здоровье и развитии детей — Айболит, Томск" : `${page.title ?? "Информация для родителей"} — детская медицинская служба «Айболит», Томск`}
               width={960}
               height={640}
               sizes="(max-width: 760px) 100vw, 38vw"
@@ -171,7 +172,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           <div className="content-hero__programs-image">
             <Image
               src="/images/programs/programs-main.webp"
-              alt="Педиатрическое наблюдение и забота о здоровье ребёнка"
+              alt="Педиатрическое наблюдение за здоровьем и развитием ребёнка в Томске"
+              title="Программы наблюдения за здоровьем детей — Айболит, Томск"
               width={900}
               height={620}
               sizes="(max-width: 760px) 100vw, 38vw"
@@ -254,7 +256,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         <>
           <section className="certificates-feature" aria-labelledby="certificates-feature-title">
             <div className="certificates-feature__photo">
-              <Image src="/images/about/aibolit-doctors-team.webp" alt="Врачи детской медицинской службы «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
+              <Image src="/images/about/aibolit-doctors-team.webp" alt="Врачи-педиатры детской медицинской службы «Айболит» в Томске"
+                title="Врачи-педиатры медицинской службы «Айболит» — Томск" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
             </div>
             <div className="certificates-feature__copy">
               <span>Документы для детей</span>
@@ -286,7 +289,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         <>
           <section className="pediatrician-feature" aria-labelledby="pediatrician-feature-title">
             <div className="pediatrician-feature__photo">
-              <Image src="/images/about/aibolit-doctors-team.webp" alt="Команда врачей детской медицинской службы «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
+              <Image src="/images/about/aibolit-doctors-team.webp" alt="Команда врачей-педиатров детской медицинской службы «Айболит» в Томске"
+                title="Команда детских врачей «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
             </div>
             <div className="pediatrician-feature__copy">
               <span>Консультация детского врача</span>
@@ -352,7 +356,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <Image
               className="program-feature__image"
               src="/images/services/check-up-doctor.webp"
-              alt="Педиатр проводит осмотр ребёнка во время комплексного чек-апа"
+              alt="Педиатр проводит профилактический осмотр ребёнка во время детского чек-апа"
+              title="Профилактический осмотр ребёнка и детский чек-ап — Айболит, Томск"
               width={1200}
               height={800}
               sizes="(max-width: 760px) 100vw, 42vw"
@@ -429,7 +434,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       {pageKey === "ProgramOne" && (
         <section className="program-feature" aria-label="Программа Малыш Хоум Стандарт">
           <div className="program-feature__image-wrap">
-            <Image className="program-feature__image" src="/images/programs/program-malysh-home-standard.webp" alt="Программа наблюдения за здоровьем малыша от рождения до двух лет" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
+            <Image className="program-feature__image" src="/images/programs/program-malysh-home-standard.webp" alt="Программа планового наблюдения педиатра за малышом от рождения до двух лет"
+                title="Программа «Малыш Хоум Стандарт» — наблюдение педиатра от рождения до двух лет" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
           </div>
           <div className="program-feature__copy">
             <span>Первые два года жизни</span>
@@ -447,7 +453,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               <Image
                 className="program-feature__image"
                 src="/images/programs/program-healthy-child-standard.webp"
-                alt="Программа наблюдения за здоровьем ребёнка от двух до пяти лет"
+                alt="Плановое наблюдение педиатра за здоровьем ребёнка от двух до пяти лет"
+                  title="Программа «Здоровый ребёнок Хоум Стандарт» — Айболит, Томск"
                 width={1200}
                 height={800}
                 sizes="(max-width: 760px) 100vw, 42vw"
@@ -549,7 +556,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               <Image
                 className="program-feature__image"
                 src="/images/programs/program-pediatrician-nearby.webp"
-                alt="Педиатр осматривает ребёнка — программа наблюдения с пяти лет"
+                alt="Педиатр осматривает ребёнка в рамках программы наблюдения «Педиатр рядом»"
+                  title="Программа «Педиатр рядом» — наблюдение детского врача в Томске"
                 width={1200}
                 height={800}
                 sizes="(max-width: 760px) 100vw, 42vw"
@@ -629,7 +637,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <Image
               className="about-team__photo"
               src="/images/about/partners/tomoko.webp"
-              alt="Центр микрохирургии глаза «ТомОко» в Томске"
+              alt="Центр микрохирургии глаза «ТомОко» — медицинский партнёр в Томске"
+                title="Медицинский партнёр «ТомОко» — центр микрохирургии глаза, Томск"
               width={1200}
               height={800}
               sizes="(max-width: 760px) 100vw, 48vw"
@@ -652,6 +661,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               className="about-team__photo"
               src="/images/about/aibolit-doctors-team.webp"
               alt="Команда врачей детской медицинской службы «Айболит» в Томске"
+                title="Команда детских врачей «Айболит» — педиатрическая помощь в Томске"
               width={1200}
               height={800}
               sizes="(max-width: 760px) 100vw, 48vw"
@@ -730,7 +740,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <Image
               className="content-profile__photo"
               src={page.profile.image}
-              alt={page.profile.name}
+              alt={`${page.profile.name} — ${page.profile.role}, детский врач медицинской службы «Айболит» в Томске`}
+              title={`${page.profile.name} — ${page.profile.role}, приём детей в Томске`}
               width={560}
               height={680}
               sizes="(max-width: 760px) 240px, 280px"
@@ -796,7 +807,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         <div className={pageKey === "Blog" ? "content-cards blog-articles" : "content-cards"}>
           {page.cards.map((card, index) => (
             <Link className={pageKey === "Blog" ? "content-card blog-article-card" : "content-card"} href={card.href} key={card.href}>
-              {card.image ? <Image className="content-card__photo" src={card.image} alt={card.title} width={640} height={380} sizes="(max-width: 760px) 100vw, 50vw" /> : <span className="content-card__index">{String(index + 1).padStart(2, "0")}</span>}
+              {card.image ? <Image className="content-card__photo" src={card.image} alt={`${card.title} — ${card.description}`}
+                title={`${card.title} — статья о здоровье детей на сайте «Айболит», Томск`} width={640} height={380} sizes="(max-width: 760px) 100vw, 50vw" /> : <span className="content-card__index">{String(index + 1).padStart(2, "0")}</span>}
               {card.meta && <span className="content-card__meta">{card.meta}</span>}
               <h2>{card.title}</h2>
               <p>{card.description}</p>
@@ -932,7 +944,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             </div>
             {profileImage && (
               <div className="profile-block__image">
-                <Image src={profileImage.src} alt={profileImage.alt} width={480} height={360} sizes="(max-width: 760px) 100vw, 260px" />
+                <Image src={profileImage.src} alt={profileImage.alt} title={`${section.heading ?? "Раздел профиля врача"} — медицинская служба «Айболит», Томск`} width={480} height={360} sizes="(max-width: 760px) 100vw, 260px" />
               </div>
             )}
           </section>
