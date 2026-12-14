@@ -43,7 +43,8 @@ export function HomeHero() {
                   <div className={styles.illustrationHalo} />
                   <Image
                     src="/images/home/chick-doctor-scene.png"
-                    alt="Цыплёнок-врач — персонаж детской медицинской службы «Айболит»"
+                    alt="Иллюстрация цыплёнка-врача — символ детской медицинской службы «Айболит» в Томске"
+                    title="Цыплёнок-врач — детская медицинская служба «Айболит», Томск"
                     width={972}
                     height={615}
                     priority
