@@ -321,7 +321,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         <>
           <section className="doctor-home-feature" aria-labelledby="doctor-home-feature-title">
             <div className="doctor-home-feature__photo">
-              <Image src="/images/about/aibolit-doctors-team.webp" alt="Врачи детской медицинской службы «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
+              <Image src="/images/about/aibolit-doctors-team.webp" alt="Педиатры детской медицинской службы «Айболит» выезжают на дом к детям в Томске" title="Вызов детского педиатра на дом — врачи «Айболит», Томск" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
             </div>
             <div className="doctor-home-feature__copy">
               <span>Педиатрическая помощь на дому</span>
