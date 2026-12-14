@@ -110,6 +110,28 @@ const certificatePageConfig = {
   }
 } as const;
 
+const profileSectionImages = [
+  { src: "/images/about/aibolit-doctors-team.webp", alt: "Команда медицинских специалистов" },
+  { src: "/images/blog/08-vyzov-pediatra.webp", alt: "Педиатрическая помощь ребёнку" },
+  { src: "/images/blog/02-kalendar-vakcinacii.webp", alt: "Профилактика и вакцинация детей" },
+  { src: "/images/services/check-up-doctor.webp", alt: "Врач проводит медицинский осмотр" },
+  { src: "/images/blog/04-patronazh-novorozhdennogo.webp", alt: "Наблюдение и уход за новорождённым" },
+  { src: "/images/programs/program-pediatrician-nearby.webp", alt: "Консультация детского врача" }
+];
+
+function getProfileSectionImage(heading: string | undefined, index: number) {
+  const title = heading?.toLocaleLowerCase("ru") ?? "";
+  if (title.includes("о враче")) return profileSectionImages[0];
+  if (title.includes("педиатр") || title.includes("неонатолог")) return profileSectionImages[1];
+  if (title.includes("профилактик") || title.includes("питан")) return profileSectionImages[2];
+  if (title.includes("образован")) return profileSectionImages[3];
+  if (title.includes("сертификат") || title.includes("профессиональн")) return profileSectionImages[5];
+  if (title.includes("приём") || title.includes("запис")) return profileSectionImages[1];
+  if (title.includes("остеопат")) return profileSectionImages[3];
+  if (title.includes("пищевар") || title.includes("аллерг") || title.includes("заболеван")) return profileSectionImages[4];
+  return profileSectionImages[index % profileSectionImages.length];
+}
+
 export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
   const page = MIGRATED_PAGES[pageKey];
   if (!page) return null;
@@ -883,29 +905,39 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
-      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => (
-        <section className={`content-section${page.profile ? ` content-section--profile-block content-section--profile-block-${index % 4}` : ""}`} key={section.heading ?? index}>
-          {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
-          {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {section.bullets && (
-            <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
-          )}
-          {section.links && (
-            <ul className="content-link-list">
-              {section.links.map((item) => (
-                <li key={item.href}>
-                  {item.href.startsWith("http") ? (
-                    <a href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
-                  ) : (
-                    <Link href={item.href}>{item.label}</Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          {section.note && <p className="content-note">{section.note}</p>}
-        </section>
-      ))}
+      {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => {
+        const profileImage = page.profile ? getProfileSectionImage(section.heading, index) : null;
+        return (
+          <section className={`content-section${page.profile ? ` content-section--profile-block content-section--profile-block-${index % 4}` : ""}`} key={section.heading ?? index}>
+            <div className={page.profile ? "profile-block__content" : undefined}>
+              {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
+              {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.bullets && (
+                <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
+              )}
+              {section.links && (
+                <ul className="content-link-list">
+                  {section.links.map((item) => (
+                    <li key={item.href}>
+                      {item.href.startsWith("http") ? (
+                        <a href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+                      ) : (
+                        <Link href={item.href}>{item.label}</Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {section.note && <p className="content-note">{section.note}</p>}
+            </div>
+            {profileImage && (
+              <div className="profile-block__image">
+                <Image src={profileImage.src} alt={profileImage.alt} width={480} height={360} sizes="(max-width: 760px) 100vw, 260px" />
+              </div>
+            )}
+          </section>
+        );
+      })}
 
       {pageKey === "ProgramTwo" && (
         <section className="program-documents" aria-labelledby="program-two-documents-title">
