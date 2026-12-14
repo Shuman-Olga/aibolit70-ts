@@ -188,7 +188,8 @@ export function SiteHeader() {
           <Link className="brand" href="/" aria-label="Айболит — главная">
             <Image
               src={SITE_LOGO}
-              alt="Айболит — детская медицинская служба"
+              alt="Логотип детской медицинской службы «Айболит» — педиатрия в Томске"
+              title="Айболит — детская медицинская служба, вызов педиатра на дом в Томске"
               width={431}
               height={147}
               priority
