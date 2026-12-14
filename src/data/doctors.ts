@@ -25,7 +25,7 @@ export const DOCTORS = {
   },
   ostrouhova: {
     name: "Остроухова Наталья Петровна",
-    role: "Педиатр · остеопат (с 05.07.2026)",
+    role: "Педиатр · остеопат",
     image: "/images/doctors/Ostrouhova_Natalya_Petrovna.webp",
     initials: "НО",
     href: ROUTES.doctorOstrouhova,
