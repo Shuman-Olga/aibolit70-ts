@@ -3766,3 +3766,109 @@
     transition: none;
   }
 }
+
+
+/* Doctor profile sections: soft branded cards */
+.migrated-content--profile .content-section--profile-block {
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+  min-height: 150px;
+  padding: clamp(24px, 3vw, 34px);
+  overflow: hidden;
+  border: 1px solid #dceee4;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(190, 231, 210, .48), transparent 30%),
+    linear-gradient(135deg, #f7fcf8 0%, #edf8f1 100%);
+  box-shadow: 0 8px 26px rgba(40, 91, 65, .055);
+}
+.migrated-content--profile .content-section--profile-block::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -24px;
+  bottom: -42px;
+  width: 190px;
+  height: 190px;
+  opacity: .10;
+  background: url("/images/about/about-chick.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+.migrated-content--profile .content-section--profile-block-1 {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(198, 232, 215, .55), transparent 32%),
+    linear-gradient(135deg, #f2faf5 0%, #e8f5ed 100%);
+}
+.migrated-content--profile .content-section--profile-block-2 {
+  background:
+    radial-gradient(circle at 92% 12%, rgba(215, 239, 224, .62), transparent 30%),
+    linear-gradient(135deg, #fbfdfb 0%, #f0f8f2 100%);
+}
+.migrated-content--profile .content-section--profile-block-3 {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(190, 228, 208, .42), transparent 32%),
+    linear-gradient(135deg, #f4faf6 0%, #eaf6ef 100%);
+}
+.migrated-content--profile .content-section--profile-block .content-section__heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 18px;
+}
+.migrated-content--profile .content-section--profile-block .content-section__heading > span {
+  width: 7px;
+  min-width: 7px;
+  height: 28px;
+  border-radius: 99px;
+  background: #49b58f;
+}
+.migrated-content--profile .content-section--profile-block h2 {
+  color: #205f49;
+  font-size: clamp(20px, 2vw, 25px);
+}
+.migrated-content--profile .content-section--profile-block p,
+.migrated-content--profile .content-section--profile-block li {
+  position: relative;
+  z-index: 1;
+  color: #405b4c;
+  line-height: 1.75;
+}
+.migrated-content--profile .content-section--profile-block ul {
+  padding-left: 22px;
+}
+.migrated-content--profile .content-section--profile-block li::marker {
+  color: #42a982;
+}
+.migrated-content--profile .content-profile {
+  position: relative;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #d7ecdf;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(190, 231, 210, .55), transparent 34%),
+    linear-gradient(125deg, #f1faf4 0%, #e7f5ec 100%);
+  box-shadow: 0 12px 32px rgba(40, 91, 65, .08);
+}
+.migrated-content--profile .content-profile__photo {
+  border: 7px solid rgba(255,255,255,.92);
+  box-shadow: 0 12px 30px rgba(32, 67, 52, .14);
+}
+.migrated-content--profile .content-profile__tags span {
+  border-color: #cfe7d8;
+  background: rgba(255,255,255,.88);
+  color: #326d52;
+}
+@media (max-width: 760px) {
+  .migrated-content--profile .content-section--profile-block {
+    min-height: 0;
+    padding: 21px;
+    border-radius: 19px;
+  }
+  .migrated-content--profile .content-section--profile-block::after {
+    right: -32px;
+    bottom: -36px;
+    width: 140px;
+    height: 140px;
+    opacity: .07;
+  }
+}
