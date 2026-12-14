@@ -162,6 +162,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               className="content-hero__chick"
               src="/images/about/about-chick.webp"
               alt=""
+              title="Декоративный цыплёнок — персонаж детской медицинской службы «Айболит»"
               width={1305}
               height={1205}
               sizes="(max-width: 760px) 124px, (max-width: 1100px) 220px, 300px"
