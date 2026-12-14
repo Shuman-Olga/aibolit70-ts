@@ -8,7 +8,7 @@ export function HomeDoctors() {
   return (
       <section className={`container ${styles.doctorsSection}`} aria-labelledby="doctors-title">
               <div className={styles.sectionHeading}>
-                <h2 id="doctors-title">Наши <em>педиатры</em></h2>
+                <h2 id="doctors-title">Наши <em>врачи</em></h2>
                 <p>Познакомьтесь с врачами, которые заботятся о здоровье детей.</p>
               </div>
               <div className={styles.doctorsGrid}>
