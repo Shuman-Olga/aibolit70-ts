@@ -760,7 +760,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 </tr>
                 <tr>
                   <th scope="row">Остроухова Наталья Петровна</th>
-                  <td>Врач-педиатр · врач-остеопат (с 05.07.2026)</td>
+                  <td>Врач-педиатр · врач-остеопат</td>
                   <td>«Педиатрия» — до 25.11.2030</td>
                   <td><Link className="specialists-table__button" href={ROUTES.doctorOstrouhova}>Подробнее <span aria-hidden="true">→</span></Link></td>
                 </tr>
