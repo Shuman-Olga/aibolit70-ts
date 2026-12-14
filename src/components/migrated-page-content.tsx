@@ -110,26 +110,61 @@ const certificatePageConfig = {
   }
 } as const;
 
-const profileSectionImages = [
-  { src: "/images/about/aibolit-doctors-team.webp", alt: "Команда медицинских специалистов" },
-  { src: "/images/blog/08-vyzov-pediatra.webp", alt: "Педиатрическая помощь ребёнку" },
-  { src: "/images/blog/02-kalendar-vakcinacii.webp", alt: "Профилактика и вакцинация детей" },
-  { src: "/images/services/check-up-doctor.webp", alt: "Врач проводит медицинский осмотр" },
-  { src: "/images/blog/04-patronazh-novorozhdennogo.webp", alt: "Наблюдение и уход за новорождённым" },
-  { src: "/images/programs/program-pediatrician-nearby.webp", alt: "Консультация детского врача" }
-];
+type ProfileIllustrationKind = "doctor" | "pediatrics" | "prevention" | "education" | "certificate" | "osteopathy" | "care";
 
-function getProfileSectionImage(heading: string | undefined, index: number) {
+function getProfileIllustrationKind(heading: string | undefined, index: number): ProfileIllustrationKind {
   const title = heading?.toLocaleLowerCase("ru") ?? "";
-  if (title.includes("о враче")) return profileSectionImages[0];
-  if (title.includes("педиатр") || title.includes("неонатолог")) return profileSectionImages[1];
-  if (title.includes("профилактик") || title.includes("питан")) return profileSectionImages[2];
-  if (title.includes("образован")) return profileSectionImages[3];
-  if (title.includes("сертификат") || title.includes("профессиональн")) return profileSectionImages[5];
-  if (title.includes("приём") || title.includes("запис")) return profileSectionImages[1];
-  if (title.includes("остеопат")) return profileSectionImages[3];
-  if (title.includes("пищевар") || title.includes("аллерг") || title.includes("заболеван")) return profileSectionImages[4];
-  return profileSectionImages[index % profileSectionImages.length];
+  if (title.includes("образован")) return "education";
+  if (title.includes("сертификат") || title.includes("профессиональн") || title.includes("повышен")) return "certificate";
+  if (title.includes("профилактик") || title.includes("вакцин") || title.includes("питан")) return "prevention";
+  if (title.includes("остеопат")) return "osteopathy";
+  if (title.includes("педиатр") || title.includes("неонатолог") || title.includes("приём") || title.includes("запис")) return "pediatrics";
+  if (title.includes("о враче") || title.includes("специализац") || title.includes("направлен")) return "doctor";
+  if (title.includes("путь") || title.includes("опыт") || title.includes("уход") || title.includes("наблюден")) return "care";
+  return (["doctor", "pediatrics", "prevention", "education", "certificate", "care"] as const)[index % 6];
+}
+
+function ProfileSectionIllustration({ kind, label }: { kind: ProfileIllustrationKind; label: string }) {
+  return (
+    <svg className="profile-block__illustration" viewBox="0 0 120 120" role="img" aria-label={label} focusable="false">
+      <path d="M60 7c27 0 49 19 51 46 2 28-17 55-45 59C38 116 10 96 8 68 6 39 29 9 60 7Z" fill="#e5f4e9" />
+      <path d="M25 87c10 9 22 14 36 14 15 0 28-6 37-17" fill="none" stroke="#b6ddc4" strokeWidth="2.5" strokeLinecap="round" />
+      {kind === "education" && <>
+        <path d="M31 43 60 31l29 12-29 12-29-12Z" fill="#fff" stroke="#43866b" strokeWidth="3" strokeLinejoin="round"/>
+        <path d="M42 50v17c10 8 26 8 36 0V50M89 44v20" fill="none" stroke="#43866b" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M85 65h8l-4 9Z" fill="#e6ad58" stroke="#43866b" strokeWidth="2" strokeLinejoin="round"/>
+        <path d="m49 39 11-5 11 5" fill="none" stroke="#e6ad58" strokeWidth="3" strokeLinecap="round"/>
+      </>}
+      {kind === "certificate" && <>
+        <path d="M37 27h37l13 13v43H37Z" fill="#fff" stroke="#43866b" strokeWidth="3" strokeLinejoin="round"/>
+        <path d="M74 27v14h13M47 51h29M47 60h23" fill="none" stroke="#43866b" strokeWidth="2.5" strokeLinecap="round"/>
+        <circle cx="67" cy="79" r="10" fill="#f7d99a" stroke="#43866b" strokeWidth="2.5"/>
+        <path d="m61 87-3 13 9-5 7 6-1-14" fill="#e8b65f" stroke="#43866b" strokeWidth="2" strokeLinejoin="round"/>
+      </>}
+      {kind === "prevention" && <>
+        <path d="M60 25 86 35v21c0 18-11 29-26 38-15-9-26-20-26-38V35Z" fill="#fff" stroke="#43866b" strokeWidth="3" strokeLinejoin="round"/>
+        <path d="m47 59 9 9 18-21" fill="none" stroke="#e6ad58" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M29 36c-5-7-4-13 2-17M91 36c5-7 4-13-2-17" fill="none" stroke="#43866b" strokeWidth="2.5" strokeLinecap="round"/>
+      </>}
+      {kind === "osteopathy" && <>
+        <path d="M42 34c-8 7-8 18 0 25l11 10c8 7 19 7 26-1 7-8 6-19-2-26L66 32c-7-6-17-6-24 2Z" fill="#fff" stroke="#43866b" strokeWidth="3"/>
+        <path d="m44 45 32 27M76 45 45 74" stroke="#e6ad58" strokeWidth="4" strokeLinecap="round"/>
+        <path d="M60 21v-8M29 61h-9M91 61h9" stroke="#43866b" strokeWidth="3" strokeLinecap="round"/>
+      </>}
+      {kind === "pediatrics" && <>
+        <circle cx="60" cy="47" r="20" fill="#fff" stroke="#43866b" strokeWidth="3"/>
+        <path d="M48 48h1m22 0h1M54 57c4 4 8 4 12 0" stroke="#43866b" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M35 91c2-17 12-26 25-26s23 9 25 26" fill="#fff" stroke="#43866b" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M60 73c-8-10-19 1 0 15 19-14 8-25 0-15Z" fill="#e6ad58" stroke="#43866b" strokeWidth="2"/>
+      </>}
+      {(kind === "doctor" || kind === "care") && <>
+        <path d="M42 31h36v17c0 16-8 25-18 25S42 64 42 48Z" fill="#fff" stroke="#43866b" strokeWidth="3"/>
+        <path d="M51 31v-7h18v7M60 73v12c0 8 13 8 13 0s-10-8-10-2" fill="none" stroke="#43866b" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M53 47h2m10 0h2M55 57c3 3 7 3 10 0" stroke="#43866b" strokeWidth="2.5" strokeLinecap="round"/>
+        <path d="M28 92c8-7 18-10 32-10s24 3 32 10" fill="none" stroke="#e6ad58" strokeWidth="4" strokeLinecap="round"/>
+      </>}
+    </svg>
+  );
 }
 
 export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
@@ -919,7 +954,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       )}
 
       {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => {
-        const profileImage = page.profile ? getProfileSectionImage(section.heading, index) : null;
+        const profileIllustration = page.profile ? getProfileIllustrationKind(section.heading, index) : null;
         return (
           <section className={`content-section${page.profile ? ` content-section--profile-block content-section--profile-block-${index % 4}` : ""}`} key={section.heading ?? index}>
             <div className={page.profile ? "profile-block__content" : undefined}>
@@ -943,9 +978,12 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               )}
               {section.note && <p className="content-note">{section.note}</p>}
             </div>
-            {profileImage && (
-              <div className="profile-block__image">
-                <Image src={profileImage.src} alt={profileImage.alt} title={`${section.heading ?? "Раздел профиля врача"} — медицинская служба «Айболит», Томск`} width={480} height={360} sizes="(max-width: 760px) 100vw, 260px" />
+            {profileIllustration && (
+              <div className="profile-block__illustration-wrap">
+                <ProfileSectionIllustration
+                  kind={profileIllustration}
+                  label={`${section.heading ?? "Раздел профиля врача"} — тематическая иллюстрация`}
+                />
               </div>
             )}
           </section>
