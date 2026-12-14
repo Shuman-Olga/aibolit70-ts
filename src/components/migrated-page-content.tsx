@@ -884,7 +884,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       )}
 
       {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => (
-        <section className="content-section" key={section.heading ?? index}>
+        <section className={`content-section${page.profile ? ` content-section--profile-block content-section--profile-block-${index % 4}` : ""}`} key={section.heading ?? index}>
           {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
           {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {section.bullets && (
