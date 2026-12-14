@@ -958,7 +958,17 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         return (
           <section className={`content-section${page.profile ? ` content-section--profile-block content-section--profile-block-${index % 4}` : ""}`} key={section.heading ?? index}>
             <div className={page.profile ? "profile-block__content" : undefined}>
-              {section.heading && <div className="content-section__heading"><span aria-hidden="true" /> <h2>{section.heading}</h2></div>}
+              {section.heading && (
+                <div className="content-section__heading">
+                  {profileIllustration && (
+                    <ProfileSectionIllustration
+                      kind={profileIllustration}
+                      label={`${section.heading} — тематическая иллюстрация`}
+                    />
+                  )}
+                  <h2>{section.heading}</h2>
+                </div>
+              )}
               {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.bullets && (
                 <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -978,14 +988,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               )}
               {section.note && <p className="content-note">{section.note}</p>}
             </div>
-            {profileIllustration && (
-              <div className="profile-block__illustration-wrap">
-                <ProfileSectionIllustration
-                  kind={profileIllustration}
-                  label={`${section.heading ?? "Раздел профиля врача"} — тематическая иллюстрация`}
-                />
-              </div>
-            )}
+
           </section>
         );
       })}
