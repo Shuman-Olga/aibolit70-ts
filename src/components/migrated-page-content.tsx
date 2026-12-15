@@ -643,7 +643,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 <p className="healthy-program-pricing__details">Для двух детей — 10 400 ₽ в месяц.</p>
                 <p className="healthy-program-pricing__details">Минимальный срок договора — 3 месяца. Первый платёж за три месяца вносится сразу.</p>
               </div>
-              <a className="baby-program-card__document" href="https://aibolit70.ru/docs/prilozhenie-k-dogovoru-4.pdf" target="_blank" rel="noreferrer">Приложение № 1 к договору <span aria-hidden="true">↓</span></a>
+              <a className="baby-program-card__document" href="/documents/programs/healthy-child-home-midi-appendix.pdf" target="_blank" rel="noreferrer">Приложение к договору <span aria-hidden="true">↓</span></a>
             </div>
             <p className="baby-program-options__disclaimer">Для отдалённых районов в приложении к договору указана стоимость 8 100–9 200 ₽ в месяц за одного ребёнка. Дополнительные консультации оплачиваются отдельно. Информация и цены носят справочный характер и не являются публичной офертой — уточняйте актуальные условия у администратора.</p>
           </section>
