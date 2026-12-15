@@ -9,7 +9,7 @@ const CONSENT_URL = "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh
 const POLICY_URL = "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf";
 const EMAILJS_PUBLIC_KEY = "PhUOVu-NXcTpMJR7t";
 
-export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { variant?: "primary" | "secondary" | "floating"; mode?: "call" | "callback" }) {
+export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { variant?: "primary" | "secondary" | "floating" | "header"; mode?: "call" | "callback" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -115,7 +115,7 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { v
   return (
     <>
       <button
-        className={variant === "floating" ? "floating-callback-button" : variant === "secondary" ? styles.secondary : styles.primary}
+        className={variant === "floating" ? "floating-callback-button" : variant === "header" ? "header-call-button" : variant === "secondary" ? styles.secondary : styles.primary}
         type="button"
         aria-label={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
         title={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
