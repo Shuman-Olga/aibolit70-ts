@@ -2106,7 +2106,9 @@
 .healthy-program-pricing__amount { margin: .25rem 0; color: #176f56; font-size: clamp(1.9rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.2; }
 .healthy-program-pricing__amount span { color: #53665f; font-size: .95rem; font-weight: 500; }
 .healthy-program-pricing__details { margin: .35rem 0 0; color: #64746e; font-size: .9rem; line-height: 1.5; }
+.healthy-program-pricing__actions { display: flex; flex: 0 0 auto; flex-direction: column; gap: .65rem; min-width: 220px; }
 .healthy-program-pricing .baby-program-card__document { flex: 0 0 auto; min-width: 190px; margin: 0; background: #fff; }
+.healthy-program-pricing__actions .baby-program-card__document { width: 100%; }
 @media (max-width: 760px) {
   .healthy-program-overview__grid { grid-template-columns: 1fr; }
   .healthy-program-pricing { align-items: stretch; flex-direction: column; }
