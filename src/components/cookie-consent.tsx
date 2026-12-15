@@ -45,7 +45,7 @@ export function CookieConsent() {
   }, []);
 
   const acceptCookies = () => {
-    document.cookie = `${CONSENT_COOKIE}=accepted; Max-Age=15552000; Path=/; SameSite=Lax; Secure`;
+    document.cookie = `${CONSENT_COOKIE}=accepted; Max-Age=15552000; Path=/; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
     setVisible(false);
     loadAnalytics();
   };
