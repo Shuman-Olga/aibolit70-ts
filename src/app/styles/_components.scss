@@ -10,6 +10,37 @@
   gap: clamp(12px, 1.7vw, 26px);
   font-size: 15px;
 }
+.header-call-desktop {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+.header-call-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid #238b70;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #36aa8e, #168272);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(24, 137, 116, 0.14);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.header-call-button:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(24, 137, 116, 0.2);
+}
+.mobile-nav-call {
+  display: none;
+}
 .phone-link {
   display: inline-flex;
   align-items: center;
@@ -120,6 +151,10 @@
   transform: translateY(1px);
 }
 @media (max-width: 700px) {
+  .header-call-desktop {
+    display: none;
+  }
+
   .topline-inner {
     min-height: 36px;
     height: auto;
@@ -407,6 +442,16 @@
     color: #8aa99a;
   }
 
+  .mobile-nav-call {
+    display: block;
+    margin: 8px 0 12px;
+  }
+  .mobile-nav-call .header-call-button {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
   .mobile-nav-phone {
     display: flex;
     align-items: center;
