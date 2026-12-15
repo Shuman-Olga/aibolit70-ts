@@ -537,7 +537,10 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
                 <p className="healthy-program-pricing__details">Для двух детей — 12 200 ₽ в месяц.</p>
                 <p className="healthy-program-pricing__details">Минимальный срок договора — 3 месяца. Первый платёж за три месяца вносится сразу.</p>
               </div>
-              <a className="baby-program-card__document" href={routes.find((route) => route.contentKey === "Prices")?.path ?? "/"}>Все цены и условия <span aria-hidden="true">→</span></a>
+              <div className="healthy-program-pricing__actions">
+                <a className="baby-program-card__document" href="/documents/programs/healthy-child-home-standard-appendix.pdf" target="_blank" rel="noreferrer">Приложение к договору <span aria-hidden="true">↓</span></a>
+                <a className="baby-program-card__document" href={routes.find((route) => route.contentKey === "Prices")?.path ?? "/"}>Все цены и условия <span aria-hidden="true">→</span></a>
+              </div>
             </div>
             <p className="baby-program-options__disclaimer">Для отдельных районов Томска и Томского района стоимость может повышаться в зависимости от расстояния. Информация и цены носят справочный характер и не являются публичной офертой. Уточните актуальные условия у администратора.</p>
           </section>
@@ -993,17 +996,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         );
       })}
 
-      {pageKey === "ProgramTwo" && (
-        <section className="program-documents" aria-labelledby="program-two-documents-title">
-          <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="program-two-documents-title">Документы программы</h2></div>
-          <p>В приложении к договору указан состав услуг и базовые условия программы. Перед оформлением уточните актуальную редакцию документа и стоимость у администратора.</p>
-          <div className="program-documents__list">
-            <a href="/documents/programs/healthy-child-home-standard-appendix.pdf" target="_blank" rel="noreferrer"><span><strong>Приложение к договору № 1</strong><small>PDF-документ</small></span><b aria-hidden="true">↓</b></a>
 
-
-    </div>
-        </section>
-      )}
 {(
         pageKey === "Uslugi" ||
         pageKey === "Doctors" ||
