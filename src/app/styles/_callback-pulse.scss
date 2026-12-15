@@ -1,16 +1,18 @@
-/* Stronger hover feedback for the floating callback button */
+/* Strong, clearly visible hover feedback for the floating callback button.
+   Loaded after _components.scss so these hover rules intentionally override
+   the base pulse animation. */
 @media (hover: hover) and (pointer: fine) {
   .floating-callback-button:hover {
-    animation: callbackButtonPulseStrong 850ms ease-in-out infinite;
-    filter: saturate(1.12);
+    animation: callbackButtonPulseStrong 760ms ease-in-out infinite;
+    filter: saturate(1.18) brightness(1.04);
   }
 
   .floating-callback-button:hover::before {
-    animation: callbackRingPulseStrong 1.05s ease-out infinite;
+    animation: callbackRingPulseStrong 950ms ease-out infinite;
   }
 
   .floating-callback-button:hover svg {
-    transform: rotate(-12deg) scale(1.12);
+    transform: rotate(-14deg) scale(1.16);
   }
 }
 
@@ -22,31 +24,34 @@
       0 8px 22px rgba(45, 108, 83, .24);
   }
   50% {
-    transform: translateY(-50%) scale(1.2);
+    transform: translateY(-50%) scale(1.24);
     box-shadow:
-      0 0 0 13px rgba(234, 244, 238, .82),
-      0 17px 38px rgba(45, 108, 83, .46);
+      0 0 0 15px rgba(234, 244, 238, .78),
+      0 19px 42px rgba(45, 108, 83, .5);
   }
 }
 
 @keyframes callbackRingPulseStrong {
   0% {
     inset: -8px;
-    opacity: .95;
+    opacity: .98;
     border-width: 2px;
-    border-color: rgba(67, 134, 107, .55);
+    border-color: rgba(67, 134, 107, .62);
   }
   100% {
-    inset: -34px;
+    inset: -42px;
     opacity: 0;
     border-width: 1px;
-    border-color: rgba(67, 134, 107, .03);
+    border-color: rgba(67, 134, 107, .02);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .floating-callback-button:hover,
-  .floating-callback-button:hover::before {
+  .floating-callback-button:hover::before,
+  .floating-callback-button:hover svg {
     animation: none !important;
+    transform: none;
+    filter: none;
   }
 }
