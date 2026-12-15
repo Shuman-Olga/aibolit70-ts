@@ -3746,8 +3746,10 @@
 .floating-callback-button {
   position: fixed;
   z-index: 900;
-  right: max(30px, env(safe-area-inset-right));
-  bottom: max(30px, env(safe-area-inset-bottom));
+  top: 50%;
+  right: max(52px, calc(env(safe-area-inset-right) + 32px));
+  bottom: auto;
+  transform: translateY(-50%);
   display: grid;
   width: 76px;
   height: 76px;
@@ -3777,7 +3779,7 @@
   .floating-callback-button:hover {
     background: linear-gradient(145deg, #4d9675 0%, #2d6c53 100%);
     box-shadow: 0 0 0 8px rgba(234, 244, 238, .98), 0 12px 27px rgba(45, 108, 83, .25);
-    transform: translateY(-3px);
+    transform: translateY(calc(-50% - 3px));
   }
   .floating-callback-button:hover::before {
     inset: -12px;
@@ -3788,7 +3790,7 @@
   }
 }
 .floating-callback-button:active {
-  transform: translateY(0) scale(.97);
+  transform: translateY(-50%) scale(.97);
 }
 .floating-callback-button:focus-visible {
   outline: 3px solid #43866b;
@@ -3796,8 +3798,10 @@
 }
 @media (max-width: 700px) {
   .floating-callback-button {
-    right: max(20px, env(safe-area-inset-right));
-    bottom: max(22px, env(safe-area-inset-bottom));
+    top: 50%;
+    right: max(28px, calc(env(safe-area-inset-right) + 12px));
+    bottom: auto;
+    transform: translateY(-50%);
     width: 64px;
     height: 64px;
   }
