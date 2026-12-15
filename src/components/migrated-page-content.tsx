@@ -539,8 +539,7 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               </div>
               <div className="healthy-program-pricing__actions">
                 <a className="baby-program-card__document" href="/documents/programs/healthy-child-home-standard-appendix.pdf" target="_blank" rel="noreferrer">Приложение к договору <span aria-hidden="true">↓</span></a>
-                <a className="baby-program-card__document" href={routes.find((route) => route.contentKey === "Prices")?.path ?? "/"}>Все цены и условия <span aria-hidden="true">→</span></a>
-              </div>
+                    </div>
             </div>
             <p className="baby-program-options__disclaimer">Для отдельных районов Томска и Томского района стоимость может повышаться в зависимости от расстояния. Информация и цены носят справочный характер и не являются публичной офертой. Уточните актуальные условия у администратора.</p>
           </section>
