@@ -3778,12 +3778,10 @@
 @media (hover: hover) and (pointer: fine) {
   .floating-callback-button:hover {
     background: linear-gradient(145deg, #4d9675 0%, #2d6c53 100%);
-    box-shadow: 0 0 0 8px rgba(234, 244, 238, .98), 0 12px 27px rgba(45, 108, 83, .25);
-    transform: translateY(calc(-50% - 3px));
+    animation: callbackButtonPulse 900ms ease-in-out infinite;
   }
   .floating-callback-button:hover::before {
-    inset: -12px;
-    border-color: rgba(67, 134, 107, .24);
+    animation: callbackRingPulse 1.2s ease-out infinite;
   }
   .floating-callback-button:hover svg {
     transform: rotate(-8deg) scale(1.06);
@@ -3796,6 +3794,31 @@
   outline: 3px solid #43866b;
   outline-offset: 6px;
 }
+@keyframes callbackButtonPulse {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    box-shadow: 0 0 0 7px rgba(234, 244, 238, .95), 0 8px 22px rgba(45, 108, 83, .2);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.13);
+    box-shadow: 0 0 0 11px rgba(234, 244, 238, .72), 0 15px 34px rgba(45, 108, 83, .38);
+  }
+}
+@keyframes callbackRingPulse {
+  0% {
+    inset: -8px;
+    opacity: .9;
+    border-width: 2px;
+    border-color: rgba(67, 134, 107, .42);
+  }
+  100% {
+    inset: -25px;
+    opacity: 0;
+    border-width: 1px;
+    border-color: rgba(67, 134, 107, .05);
+  }
+}
+
 @media (max-width: 700px) {
   .floating-callback-button {
     top: 50%;
@@ -3815,6 +3838,7 @@
   .floating-callback-button::before,
   .floating-callback-button svg {
     transition: none;
+    animation: none !important;
   }
 }
 
