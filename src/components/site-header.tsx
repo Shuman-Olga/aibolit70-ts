@@ -9,6 +9,7 @@ import { MAIN_NAVIGATION, type NavigationItem } from "@/navigation";
 import { getRouteByPath } from "@/routing/route-resolver";
 import { PHONE_HREF, SITE_ADDRESS, SITE_HOURS, SITE_LOGO, SITE_PHONE } from "@/config/site";
 import { searchSitePages } from "@/lib/site-search";
+import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 
 
 function HeaderSearch({ onNavigate }: { onNavigate?: () => void }) {
@@ -160,6 +161,8 @@ export function SiteHeader() {
               <div className="mobile-nav-search"><HeaderSearch onNavigate={closeMenu} /></div>
               <NavigationLinks items={MAIN_NAVIGATION} onNavigate={closeMenu} className="mobile-nav-links" />
 
+              <div className="mobile-nav-call"><HomeCallModalTrigger variant="header" /></div>
+
               <a
                 className="mobile-nav-phone"
                 href={PHONE_HREF}
@@ -218,6 +221,8 @@ export function SiteHeader() {
               </div>
             ))}
           </nav>
+
+          <div className="header-call-desktop"><HomeCallModalTrigger variant="header" /></div>
 
           <a
             className="phone-link"
