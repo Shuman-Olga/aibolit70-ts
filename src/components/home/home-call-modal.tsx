@@ -9,7 +9,7 @@ const CONSENT_URL = "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh
 const POLICY_URL = "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf";
 const EMAILJS_PUBLIC_KEY = "PhUOVu-NXcTpMJR7t";
 
-export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { variant?: "primary" | "secondary" | "floating" | "header"; mode?: "call" | "callback" }) {
+export function HomeCallModalTrigger({ variant = "primary", mode = "call", onOpen }: { variant?: "primary" | "secondary" | "floating" | "header"; mode?: "call" | "callback"; onOpen?: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -119,7 +119,7 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call" }: { v
         type="button"
         aria-label={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
         title={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
-        onClick={() => { setStatus("idle"); setIsOpen(true); }}
+        onClick={() => { setStatus("idle"); onOpen?.(); setIsOpen(true); }}
       >
         {variant === "floating" ? <Phone size={31} strokeWidth={2.6} aria-hidden="true" /> : <><CalendarCheck size={19} aria-hidden="true" /><span>Вызвать врача</span><ArrowRight size={19} aria-hidden="true" /></>}
       </button>
