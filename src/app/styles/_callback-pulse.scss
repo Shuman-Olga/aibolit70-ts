@@ -1,0 +1,52 @@
+/* Stronger hover feedback for the floating callback button */
+@media (hover: hover) and (pointer: fine) {
+  .floating-callback-button:hover {
+    animation: callbackButtonPulseStrong 850ms ease-in-out infinite;
+    filter: saturate(1.12);
+  }
+
+  .floating-callback-button:hover::before {
+    animation: callbackRingPulseStrong 1.05s ease-out infinite;
+  }
+
+  .floating-callback-button:hover svg {
+    transform: rotate(-12deg) scale(1.12);
+  }
+}
+
+@keyframes callbackButtonPulseStrong {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    box-shadow:
+      0 0 0 7px rgba(234, 244, 238, .95),
+      0 8px 22px rgba(45, 108, 83, .24);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.2);
+    box-shadow:
+      0 0 0 13px rgba(234, 244, 238, .82),
+      0 17px 38px rgba(45, 108, 83, .46);
+  }
+}
+
+@keyframes callbackRingPulseStrong {
+  0% {
+    inset: -8px;
+    opacity: .95;
+    border-width: 2px;
+    border-color: rgba(67, 134, 107, .55);
+  }
+  100% {
+    inset: -34px;
+    opacity: 0;
+    border-width: 1px;
+    border-color: rgba(67, 134, 107, .03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-callback-button:hover,
+  .floating-callback-button:hover::before {
+    animation: none !important;
+  }
+}
