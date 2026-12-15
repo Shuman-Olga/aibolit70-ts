@@ -1,6 +1,16 @@
 /* Strong, clearly visible hover feedback for the floating callback button.
-   Loaded after _components.scss so these hover rules intentionally override
-   the base pulse animation. */
+   Loaded after _components.scss so these rules intentionally override the
+   base position and hover animation. */
+.floating-callback-button {
+  top: 70%;
+}
+
+@media (max-width: 700px) {
+  .floating-callback-button {
+    top: 70%;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .floating-callback-button:hover {
     animation: callbackButtonPulseStrong 760ms ease-in-out infinite;
