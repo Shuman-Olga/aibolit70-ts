@@ -161,7 +161,7 @@ export function SiteHeader() {
               <div className="mobile-nav-search"><HeaderSearch onNavigate={closeMenu} /></div>
               <NavigationLinks items={MAIN_NAVIGATION} onNavigate={closeMenu} className="mobile-nav-links" />
 
-              <div className="mobile-nav-call"><HomeCallModalTrigger variant="header" /></div>
+              <div className="mobile-nav-call"><HomeCallModalTrigger variant="header" onOpen={closeMenu} /></div>
 
               <a
                 className="mobile-nav-phone"
