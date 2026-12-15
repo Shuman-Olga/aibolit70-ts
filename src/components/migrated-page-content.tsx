@@ -790,7 +790,12 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             <p className="content-profile__role">{page.profile.role}</p>
             <p className="content-profile__experience">{page.profile.experience}</p>
             <div className="content-profile__tags">{page.profile.specialties.map((item) => <span key={item}>{item}</span>)}</div>
-            <p className="content-profile__consent">Сотрудник дал свое согласие на распространение персональных данных.</p>
+            <p className="content-profile__consent">
+              <svg className="content-profile__consent-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="m4 10.2 4 4L16.5 5.8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>Сотрудник дал свое согласие на распространение персональных данных.</span>
+            </p>
           </div>
         </section>
       )}
