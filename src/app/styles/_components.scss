@@ -1,9 +1,14 @@
-/* Keep the logo, navigation and header actions visible while scrolling. */
-.header-main {
+/* Keep the entire site header (topline, logo, navigation and actions) visible while scrolling. */
+header:has(.header-main) {
   position: sticky;
   top: 0;
   z-index: 1100;
   background: #fff;
+}
+
+/* The inner header row scrolls as part of the complete sticky header. */
+.header-main {
+  position: relative;
 }
 
 /* Header styling for the illustrated chick identity */
