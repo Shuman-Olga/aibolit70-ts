@@ -1,3 +1,12 @@
+/* Keep the complete site header visible while scrolling. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  isolation: isolate;
+  background: #fff;
+}
+
 /* Header styling for the illustrated chick identity */
 .header-main {
   min-height: 76px;
@@ -343,8 +352,9 @@
 /* Mobile navigation overlay: opens above page content */
 @media (max-width: 700px) {
   .site-header {
-    position: relative;
-    z-index: 100;
+    position: sticky;
+    top: 0;
+    z-index: 1100;
   }
 
   .mobile-menu-toggle {
