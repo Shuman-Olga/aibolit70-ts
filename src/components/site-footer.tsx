@@ -75,6 +75,8 @@ export function SiteFooter() {
             <h2>О клинике</h2>
             <Link href={ROUTES.about}>О нас</Link>
             <Link href={ROUTES.services}>Услуги и цены</Link>
+            <Link href={ROUTES.pediatricianHome}>Вызов педиатра на дом</Link>
+            <Link href={ROUTES.pediatrician}>Приём педиатра</Link>
             <Link href={ROUTES.doctors}>Наши врачи</Link>
             <Link href={ROUTES.observationPrograms}>Программы наблюдения</Link>
             <Link href={ROUTES.checkUp}>Детские чек-апы</Link>
