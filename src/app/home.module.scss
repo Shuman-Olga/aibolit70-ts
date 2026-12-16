@@ -111,6 +111,14 @@
   border-radius: 50%;
   background: #f4c64c;
 }
+.desktopBreak {
+  display: block;
+}
+@media (max-width: 720px) {
+  .desktopBreak {
+    display: none;
+  }
+}
 .copy h1 {
   margin: 0 0 24px;
   color: #11656a;
