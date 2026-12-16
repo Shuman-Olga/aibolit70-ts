@@ -57,8 +57,8 @@ export function SiteFooter() {
               <Image
                 className="footer-brand__chick"
                 src="/images/about/about-chick-hatching-egg.png"
-                alt=""
-                title="Декоративная иллюстрация цыплёнка — символ медицинской службы «Айболит»"
+                alt="Декоративный цыплёнок в образе врача"
+                title="Декоративный цыплёнок — персонаж детской медицинской службы «Айболит»"
                 width={84}
                 height={76}
                 priority={false}
