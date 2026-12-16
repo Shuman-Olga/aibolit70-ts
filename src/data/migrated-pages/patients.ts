@@ -44,7 +44,9 @@ export const patientPages: Partial<Record<PageContentKey, MigratedPage>> = {
       { title: "Сведения о специалистах", description: "Информация о врачах детской медицинской службы", href: ROUTES.specialists },
       { title: "Лекарственное обеспечение", description: "Перечни жизненно необходимых лекарственных препаратов", href: ROUTES.medicationSupply },
       { title: "Налоговый вычет", description: "Как получить справку об оплате медицинских услуг", href: ROUTES.taxDeduction },
-      { title: "Отзывы", description: "Отзывы пациентов о работе службы и врачей", href: ROUTES.reviews }
+      { title: "Отзывы", description: "Отзывы пациентов о работе службы и врачей", href: ROUTES.reviews },
+      { title: "Вызов педиатра на дом", description: "Как организовать домашний осмотр ребёнка и уточнить стоимость выезда", href: ROUTES.pediatricianHome },
+      { title: "Приём педиатра", description: "Консультация детского врача и запись на приём в Томске", href: ROUTES.pediatrician }
     ],
     sections: [{ heading: "Режим работы", bullets: ["Понедельник — пятница: 08:00–19:00", "Суббота: 09:00–14:00", "Воскресенье: выходной"] }]
   },
