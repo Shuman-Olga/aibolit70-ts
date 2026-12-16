@@ -228,7 +228,7 @@ export function SiteHeader() {
             className="phone-link"
             href={PHONE_HREF}
           >
-            <span aria-hidden="true">☎</span> {SITE_PHONE}
+            <span className="phone-link__icon" aria-hidden="true">📞</span> {SITE_PHONE}
           </a>
 
           <button
