@@ -1,9 +1,8 @@
-/* Keep the complete site header visible while scrolling. */
-.site-header {
+/* Keep only the navigation menu visible while scrolling. */
+.main-nav {
   position: sticky;
   top: 0;
   z-index: 1100;
-  isolation: isolate;
   background: #fff;
 }
 
@@ -351,12 +350,6 @@
 
 /* Mobile navigation overlay: opens above page content */
 @media (max-width: 700px) {
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1100;
-  }
-
   .mobile-menu-toggle {
     display: inline-flex;
     align-items: center;
