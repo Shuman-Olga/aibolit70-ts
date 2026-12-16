@@ -720,26 +720,23 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Physician",
+              "@type": "Person",
+              "@id": `https://aibolit70.ru${routes.find((route) => route.contentKey === pageKey)?.path ?? "/"}#person`,
               name: page.profile.name,
               description: page.intro,
               url: `https://aibolit70.ru${routes.find((route) => route.contentKey === pageKey)?.path ?? "/"}`,
-              image: `https://aibolit70.ru${page.profile.image ?? ""}`,
+              ...(page.profile.image
+                ? { image: new URL(page.profile.image, "https://aibolit70.ru").toString() }
+                : {}),
               jobTitle: page.profile.role,
               worksFor: {
+                "@id": "https://aibolit70.ru/#medical-business",
                 "@type": "MedicalBusiness",
                 name: "Детская медицинская служба «Айболит»",
-                url: "https://aibolit70.ru/",
-                telephone: "+7-3822-60-92-43",
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "ул. Герцена, 68, стр. 2",
-                  addressLocality: "Томск",
-                  addressCountry: "RU"
-                }
+                url: "https://aibolit70.ru/"
               },
               knowsAbout: page.profile.specialties
-            })
+            }).replace(/</g, "\\u003c")
           }}
         />
       )}
