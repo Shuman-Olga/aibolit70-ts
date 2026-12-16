@@ -9,7 +9,6 @@ import {
   SITE_SOCIAL,
   SITE_ADDRESS,
   SITE_URL,
-  SITE_HOURS,
 } from "@/config/site";
 
 export function createPageMetadata(route: SiteRoute): Metadata {
