@@ -21,9 +21,10 @@ export function HomeHero() {
               </div>
               <div className={`container ${styles.heroInner}`}>
                 <div className={styles.copy}>
-                  <h1 id="home-title" >
-                    Педиатр на дом в Томске —
-                    внимательная забота о здоровье ребёнка
+                  <h1 id="home-title">
+                    Педиатр на дом<br className={styles.desktopBreak} />
+                    в Томске — забота<br className={styles.desktopBreak} />
+                    о здоровье ребёнка
                   </h1>
                   <p className={styles.lead}>
                     Работаем в Томске с 2001 года. Вызов педиатра и детских
