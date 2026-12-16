@@ -21,7 +21,14 @@ export const MAIN_NAVIGATION: readonly NavigationItem[] = [
       { href: ROUTES.siteMap },
     ],
   },
-  { href: ROUTES.services },
+  {
+    href: ROUTES.services,
+    children: [
+      { href: ROUTES.pediatricianHome },
+      { href: ROUTES.pediatrician },
+      { href: ROUTES.medicalCertificates },
+    ],
+  },
   { href: ROUTES.checkUp },
   {
     href: ROUTES.observationPrograms,
