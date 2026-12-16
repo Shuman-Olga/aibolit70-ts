@@ -1,5 +1,5 @@
-/* Keep only the navigation menu visible while scrolling. */
-.main-nav {
+/* Keep the logo, navigation and header actions visible while scrolling. */
+.header-main {
   position: sticky;
   top: 0;
   z-index: 1100;
