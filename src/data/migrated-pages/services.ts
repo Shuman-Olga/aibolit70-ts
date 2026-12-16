@@ -1,6 +1,7 @@
 import type { PageContentKey } from "@/types/content";
 import type { MigratedPage } from "@/types/migrated-page";
 import { serviceLinks, certificateLinks } from "@/data/migrated-pages/shared-links";
+import { ROUTES } from "@/routing/paths";
 
 export const servicesPages: Partial<Record<PageContentKey, MigratedPage>> = {
 Uslugi: {
