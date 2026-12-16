@@ -13,6 +13,7 @@ export const HOME_SERVICE_CARDS = [
   { number: "02", icon: "search", title: "Детские специалисты", text: "Знакомьтесь с врачами службы и выбирайте специалиста для консультации ребёнка.", href: ROUTES.doctors, link: "Наши врачи" },
   { number: "03", icon: "heart", title: "Программы наблюдения", text: "Продуманное сопровождение здоровья малыша и ребёнка на разных этапах взросления.", href: ROUTES.observationPrograms, link: "Выбрать программу" },
   { number: "04", icon: "asterisk", title: "Справки и документы", text: "Информация об оформлении медицинских справок для детского сада, школы и других случаев.", href: ROUTES.medicalCertificates, link: "Все услуги" },
+  { number: "05", icon: "stethoscope", title: "Приём педиатра", text: "Консультация и осмотр ребёнка от рождения до 18 лет в медицинской службе «Айболит».", href: ROUTES.pediatrician, link: "Записаться к педиатру" },
 ] as const;
 
 export { HOME_DOCTORS };
