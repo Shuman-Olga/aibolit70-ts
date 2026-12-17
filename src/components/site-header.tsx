@@ -23,20 +23,49 @@ function VintagePhoneIcon({ className }: { className?: string }) {
       focusable="false"
     >
       <defs>
-        <linearGradient id="vintage-phone-red" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff5555" />
-          <stop offset="1" stopColor="#b90920" />
+        <linearGradient id="vintage-phone-red" x1="0" y1="0" x2="0.9" y2="1">
+          <stop offset="0" stopColor="#ff6262" />
+          <stop offset=".48" stopColor="#ed182b" />
+          <stop offset="1" stopColor="#a90820" />
+        </linearGradient>
+        <linearGradient id="vintage-phone-highlight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ff9a91" stopOpacity=".9" />
+          <stop offset="1" stopColor="#ff9a91" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path d="M12 12 C9 8 11 4 16 3 L22 2 C26 1 29 4 30 8 L32 14 L25 20 L19 17 C16 19 14 22 15 25 L18 31 C20 34 23 36 26 37 L32 32 L38 35 L37 43 C36 48 32 50 28 48 C15 42 7 32 5 20 C4 16 7 13 12 12Z" fill="url(#vintage-phone-red)" stroke="#a90c20" strokeWidth="1.5" transform="translate(9 1) scale(1.05)" />
-      <rect x="8" y="24" width="48" height="35" rx="7" fill="url(#vintage-phone-red)" stroke="#a90c20" strokeWidth="1.5" />
-      <rect x="13" y="28" width="38" height="27" rx="4" fill="#d7192d" opacity=".55" />
+      <path
+        d="M13 14 C11 8 15 4 21 4 H43 C49 4 53 8 51 14 L48 20 C47 23 43 24 40 22 L35 18 H29 L24 22 C21 24 17 23 16 20 Z"
+        fill="url(#vintage-phone-red)"
+        stroke="#a90820"
+        strokeWidth="1.6"
+      />
+      <path d="M20 8 H44 C47 8 49 10 48 13" fill="none" stroke="url(#vintage-phone-highlight)" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        d="M15 19 H49 C53 19 56 22 56 27 V53 C56 57 53 60 49 60 H15 C11 60 8 57 8 53 V27 C8 22 11 19 15 19 Z"
+        fill="url(#vintage-phone-red)"
+        stroke="#a90820"
+        strokeWidth="1.7"
+      />
+      <path d="M14 24 Q14 22 17 22 H47 Q50 22 50 25" fill="none" stroke="#ffaaa0" strokeWidth="2" strokeLinecap="round" opacity=".8" />
+      <rect x="14" y="27" width="36" height="27" rx="4" fill="#b80d24" opacity=".42" />
       {Array.from({ length: 12 }, (_, index) => {
         const col = index % 3;
         const row = Math.floor(index / 3);
-        return <rect key={index} x={17 + col * 11} y={31 + row * 6} width="6" height="4" rx="1" fill="#fff1e8" stroke="#9e1422" strokeWidth=".5" />;
+        return (
+          <rect
+            key={index}
+            x={18 + col * 10}
+            y={29 + row * 6}
+            width="6"
+            height="4.2"
+            rx="1"
+            fill="#fff0e8"
+            stroke="#9b1022"
+            strokeWidth=".55"
+          />
+        );
       })}
-      <path d="M5 57 Q32 63 59 57" fill="none" stroke="#9e1422" strokeWidth="2" strokeLinecap="round" />
+      <path d="M12 56 Q32 60 52 56" fill="none" stroke="#ff7774" strokeWidth="1.4" strokeLinecap="round" opacity=".8" />
     </svg>
   );
 }
