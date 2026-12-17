@@ -71,6 +71,9 @@ header:has(.header-main) {
   color: #d7192d;
   filter: drop-shadow(0 1px 1px rgba(120, 0, 15, 0.18));
 }
+.phone-link:hover .phone-link__icon {
+  color: #d7192d;
+}
 @media (max-width: 980px) {
   .header-main {
     flex-wrap: wrap;
