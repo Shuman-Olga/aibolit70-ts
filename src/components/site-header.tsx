@@ -13,69 +13,6 @@ import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 
 
 
-function VintagePhoneIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 64 64"
-      role="img"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <linearGradient id="vintage-phone-red" x1="0" y1="0" x2="0.15" y2="1">
-          <stop offset="0" stopColor="#ff6666" />
-          <stop offset=".48" stopColor="#ed1829" />
-          <stop offset="1" stopColor="#b90820" />
-        </linearGradient>
-        <linearGradient id="vintage-phone-shine" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity=".65" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      {/* Receiver rests horizontally across the top edge of the phone */}
-      <path
-        d="M12 5 C8 5 6 8 7 12 L9 18 C10 21 13 23 17 22 L24 20 C27 19 29 16 28 13 L27 10 H37 L36 13 C35 16 37 19 40 20 L47 22 C51 23 54 21 55 18 L57 12 C58 8 56 5 52 5 H45 C42 5 40 7 39 10 L38 12 H26 L25 10 C24 7 22 5 19 5 Z"
-        fill="url(#vintage-phone-red)"
-        stroke="#a4071c"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path d="M11 9 Q10 12 13 17 Q14 19 17 18 L22 17" fill="none" stroke="url(#vintage-phone-shine)" strokeWidth="2" strokeLinecap="round" />
-      <path d="M42 17 L47 18 Q50 19 51 17 Q54 12 53 9" fill="none" stroke="url(#vintage-phone-shine)" strokeWidth="2" strokeLinecap="round" />
-
-      {/* Body directly beneath the receiver */}
-      <path
-        d="M13 18 H51 C55 18 58 21 58 25 V52 C58 57 55 60 50 60 H14 C9 60 6 57 6 52 V25 C6 21 9 18 13 18 Z"
-        fill="url(#vintage-phone-red)"
-        stroke="#a4071c"
-        strokeWidth="1.7"
-      />
-      <path d="M11 24 Q12 21 16 21 H48 Q52 21 53 24" fill="none" stroke="#ffaaa1" strokeWidth="2" strokeLinecap="round" opacity=".8" />
-      <rect x="12" y="27" width="40" height="27" rx="4" fill="#a9001c" opacity=".32" />
-      {Array.from({ length: 12 }, (_, index) => {
-        const col = index % 3;
-        const row = Math.floor(index / 3);
-        return (
-          <rect
-            key={index}
-            x={17 + col * 11}
-            y={29 + row * 6}
-            width="7"
-            height="4.5"
-            rx="1.2"
-            fill="#fff3e9"
-            stroke="#9e1422"
-            strokeWidth=".55"
-          />
-        );
-      })}
-      <path d="M12 56 Q32 60 52 56" fill="none" stroke="#ff8b82" strokeWidth="1.3" strokeLinecap="round" opacity=".8" />
-    </svg>
-  );
-}
-
 function HeaderSearch({ onNavigate }: { onNavigate?: () => void }) {
   const [query, setQuery] = useState("");
   const results = useMemo(() => searchSitePages(query, 6), [query]);
@@ -232,7 +169,7 @@ export function SiteHeader() {
                 href={PHONE_HREF}
                 onClick={closeMenu}
               >
-                <VintagePhoneIcon className="phone-link__icon" /> {SITE_PHONE}
+                <Phone className="phone-link__icon" size={25} strokeWidth={2.6} aria-hidden="true" /> {SITE_PHONE}
               </a>
             </nav>
           </>,
@@ -292,7 +229,7 @@ export function SiteHeader() {
             className="phone-link"
             href={PHONE_HREF}
           >
-            <VintagePhoneIcon className="phone-link__icon" /> {SITE_PHONE}
+            <Phone className="phone-link__icon" size={25} strokeWidth={2.6} aria-hidden="true" /> {SITE_PHONE}
           </a>
 
           <button
