@@ -4038,17 +4038,3 @@ header:has(.header-main) {
   background: #e7f4ec;
   color: #287b5c;
 }
-
-/* Site-wide H2 typography: consistent size and two-tone Aibolit brand color. */
-h2 {
-  font-family: inherit;
-  font-size: clamp(22px, 2.2vw, 28px) !important;
-  font-weight: 750 !important;
-  line-height: 1.25 !important;
-  letter-spacing: -0.02em !important;
-  background: linear-gradient(100deg, #29483a 0%, #43866b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent !important;
-}
