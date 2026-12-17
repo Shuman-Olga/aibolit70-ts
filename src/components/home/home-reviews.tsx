@@ -10,7 +10,7 @@ export function HomeReviews() {
     <section className={styles.reviewsSection} aria-labelledby="reviews-title">
       <div className={`container ${styles.reviewsInner}`}>
         <div className={styles.reviewsIntro}>
-          <h2 id="reviews-title">Нам доверяют <em>самое важное</em></h2>
+          <h2 id="reviews-title">Нам доверяют<br /><em>самое важное</em></h2>
           <p>Публикуем отзывы родителей о работе наших врачей и детской медицинской службы «Айболит».</p>
           <div className={styles.reviewsActions}>
             <Link className={styles.reviewSourceLink} href="/pacientam/otzyvy/">
