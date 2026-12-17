@@ -4,14 +4,36 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, MapPin, Menu, Phone, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
+import { Clock3, MapPin, Menu, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
 import { MAIN_NAVIGATION, type NavigationItem } from "@/navigation";
 import { getRouteByPath } from "@/routing/route-resolver";
 import { PHONE_HREF, SITE_ADDRESS, SITE_HOURS, SITE_LOGO, SITE_PHONE } from "@/config/site";
 import { searchSitePages } from "@/lib/site-search";
 import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 
-
+function LandlinePhoneIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      width="30"
+      height="30"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path d="M7 6.5C12.8 3.2 19.2 3.2 25 6.5L22.8 10.1C18.4 8 13.6 8 9.2 10.1L7 6.5Z" fill="currentColor" />
+      <path d="M5 13.2C5 12.1 5.9 11.2 7 11.2H25C26.1 11.2 27 12.1 27 13.2V26C27 27.1 26.1 28 25 28H7C5.9 28 5 27.1 5 26V13.2Z" fill="currentColor" />
+      <rect x="9" y="14" width="14" height="4.5" rx="1.2" fill="white" />
+      <circle cx="10.5" cy="22.2" r="1.15" fill="white" />
+      <circle cx="16" cy="22.2" r="1.15" fill="white" />
+      <circle cx="21.5" cy="22.2" r="1.15" fill="white" />
+      <circle cx="10.5" cy="25.4" r="1.05" fill="white" />
+      <circle cx="16" cy="25.4" r="1.05" fill="white" />
+      <circle cx="21.5" cy="25.4" r="1.05" fill="white" />
+    </svg>
+  );
+}
 
 function HeaderSearch({ onNavigate }: { onNavigate?: () => void }) {
   const [query, setQuery] = useState("");
@@ -169,7 +191,7 @@ export function SiteHeader() {
                 href={PHONE_HREF}
                 onClick={closeMenu}
               >
-                <Phone className="phone-link__icon" size={25} strokeWidth={2.6} aria-hidden="true" /> {SITE_PHONE}
+                <LandlinePhoneIcon className="phone-link__icon" /> {SITE_PHONE}
               </a>
             </nav>
           </>,
@@ -229,7 +251,7 @@ export function SiteHeader() {
             className="phone-link"
             href={PHONE_HREF}
           >
-            <Phone className="phone-link__icon" size={25} strokeWidth={2.6} aria-hidden="true" /> {SITE_PHONE}
+            <LandlinePhoneIcon className="phone-link__icon" /> {SITE_PHONE}
           </a>
 
           <button
@@ -242,7 +264,6 @@ export function SiteHeader() {
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <X size={25} /> : <Menu size={25} />}
-            
           </button>
         </div>
       </header>
