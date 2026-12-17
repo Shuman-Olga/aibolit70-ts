@@ -23,37 +23,38 @@ function VintagePhoneIcon({ className }: { className?: string }) {
       focusable="false"
     >
       <defs>
-        <linearGradient id="vintage-phone-red" x1="0" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor="#ff7770" />
-          <stop offset=".42" stopColor="#ef2635" />
-          <stop offset="1" stopColor="#a8071d" />
+        <linearGradient id="vintage-phone-body" x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0" stopColor="#ff5555" />
+          <stop offset=".45" stopColor="#ef1729" />
+          <stop offset="1" stopColor="#b6001b" />
         </linearGradient>
-        <linearGradient id="vintage-phone-gloss" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity=".55" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        <linearGradient id="vintage-phone-receiver" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ff7770" />
+          <stop offset=".5" stopColor="#ed1c2e" />
+          <stop offset="1" stopColor="#a90019" />
         </linearGradient>
       </defs>
 
-      {/* Classic curved handset */}
+      {/* Separate classic receiver resting on top of the telephone */}
       <path
-        d="M12 15 C9 12 10 7 14 5 L20 2 C24 0 28 2 30 6 L33 13 L27 19 L21 16 C18 17 16 19 16 22 L48 22 C48 19 46 17 43 16 L37 19 L31 13 L34 6 C36 2 40 0 44 2 L50 5 C54 7 55 12 52 15 L47 22 H17 Z"
-        fill="url(#vintage-phone-red)"
-        stroke="#a8071d"
+        d="M13 5 C10 5 8 8 8 12 L8 15 C8 19 11 22 15 22 L20 22 C23 22 25 20 26 17 L27 15 H37 L38 17 C39 20 41 22 44 22 H49 C53 22 56 19 56 15 L56 12 C56 8 54 5 51 5 H45 C42 5 40 7 39 10 L38 12 H26 L25 10 C24 7 22 5 19 5 Z"
+        fill="url(#vintage-phone-receiver)"
+        stroke="#a60019"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      <path d="M15 8 L21 5 Q24 4 26 8" fill="none" stroke="url(#vintage-phone-gloss)" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M39 8 Q42 4 45 5 L50 8" fill="none" stroke="url(#vintage-phone-gloss)" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M13 8 H19 Q22 8 23 11" fill="none" stroke="#ffaaa1" strokeWidth="2" strokeLinecap="round" opacity=".8" />
+      <path d="M41 11 Q42 8 45 8 H51" fill="none" stroke="#ffaaa1" strokeWidth="2" strokeLinecap="round" opacity=".8" />
 
-      {/* Rounded, slightly tapered telephone base */}
+      {/* Classic compact red desk-phone body */}
       <path
-        d="M13 20 H51 C55 20 57 23 57 27 V51 C57 56 54 59 49 59 H15 C10 59 7 56 7 51 V27 C7 23 9 20 13 20 Z"
-        fill="url(#vintage-phone-red)"
-        stroke="#a8071d"
+        d="M13 22 H51 C55 22 58 25 58 29 V52 C58 57 55 60 50 60 H14 C9 60 6 57 6 52 V29 C6 25 9 22 13 22 Z"
+        fill="url(#vintage-phone-body)"
+        stroke="#a60019"
         strokeWidth="1.7"
       />
-      <path d="M12 27 Q12 23 16 23 H48 Q52 23 52 27" fill="none" stroke="#ffaaa1" strokeWidth="2" strokeLinecap="round" opacity=".8" />
-      <rect x="13" y="27" width="38" height="27" rx="4" fill="#a90b21" opacity=".34" />
+      <path d="M11 28 Q12 25 16 25 H48 Q52 25 53 28" fill="none" stroke="#ffaaa1" strokeWidth="2" strokeLinecap="round" opacity=".8" />
+      <rect x="12" y="29" width="40" height="25" rx="4" fill="#a9001c" opacity=".28" />
       {Array.from({ length: 12 }, (_, index) => {
         const col = index % 3;
         const row = Math.floor(index / 3);
@@ -61,17 +62,17 @@ function VintagePhoneIcon({ className }: { className?: string }) {
           <rect
             key={index}
             x={17 + col * 11}
-            y={29 + row * 6}
+            y={31 + row * 5.5}
             width="7"
-            height="4.5"
-            rx="1.2"
-            fill="#fff3e9"
-            stroke="#9e1422"
+            height="4"
+            rx="1"
+            fill="#fff2e9"
+            stroke="#a10b20"
             strokeWidth=".55"
           />
         );
       })}
-      <path d="M12 56 Q32 60 52 56" fill="none" stroke="#ff8b82" strokeWidth="1.5" strokeLinecap="round" opacity=".85" />
+      <path d="M12 56 Q32 60 52 56" fill="none" stroke="#ff8b82" strokeWidth="1.3" strokeLinecap="round" opacity=".8" />
     </svg>
   );
 }
