@@ -6,6 +6,7 @@ import { HomeServices } from "@/components/home/home-services";
 import { HomeDoctors } from "@/components/home/home-doctors";
 import { HomeProcess } from "@/components/home/home-process";
 import { HomeTrust } from "@/components/home/home-trust";
+import { HomeReviews } from "@/components/home/home-reviews";
 import { HomeFaq } from "@/components/home/home-faq";
 import { HomeCta } from "@/components/home/home-cta";
 
@@ -23,6 +24,7 @@ export default function HomePage() {
       <HomeDoctors />
       <HomeProcess />
       <HomeTrust />
+      <HomeReviews />
       <HomeFaq />
       <HomeCta />
     </main>
