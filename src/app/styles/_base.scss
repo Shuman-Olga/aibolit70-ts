@@ -9,7 +9,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-nunito-sans), sans-serif;
-  font-size: 15px;
+  font-size: 16.5px;
   line-height: 1.6;
 }
 a {
@@ -23,7 +23,7 @@ a {
 .topline {
   background: #edf6f1;
   color: #405b4e;
-  font-size: 12px;
+  font-size: 13.2px;
 }
 .topline span,
 .topline a {
@@ -67,7 +67,7 @@ a {
   display: flex;
   align-items: center;
   gap: 19px;
-  font-size: 13px;
+  font-size: 14.3px;
   color: #40564b;
 }
 .main-nav a:hover,
@@ -78,7 +78,7 @@ a {
   font-weight: 800;
   white-space: nowrap;
   color: var(--green-dark);
-  font-size: 14px;
+  font-size: 15.4px;
 }
 .hero {
   background: linear-gradient(115deg, #f3f8f4 0%, #e7f2eb 62%, #dcece2 100%);
@@ -95,7 +95,7 @@ a {
 .eyebrow {
   margin: 0 0 12px;
   color: var(--green);
-  font-size: 12px;
+  font-size: 13.2px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -109,13 +109,13 @@ p {
 h1 {
   max-width: 720px;
   margin-bottom: 20px;
-  font-size: clamp(32px, 4.2vw, 50px);
+  font-size: clamp(35.2px, 4.62vw, 55px);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
 h2 {
   margin-bottom: 16px;
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(27.5px, 3.3vw, 37.4px);
   line-height: 1.16;
   letter-spacing: -0.03em;
 }
@@ -126,7 +126,7 @@ h3 {
 .lead {
   max-width: 640px;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 18.7px;
 }
 .hero__actions {
   display: flex;
@@ -161,7 +161,7 @@ h3 {
 .hero__meta {
   margin-top: 22px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14.3px;
 }
 .hero__visual {
   min-height: 340px;
@@ -192,7 +192,7 @@ h3 {
   border-radius: 38px;
   background: white;
   color: var(--green);
-  font-size: 78px;
+  font-size: 85.8px;
   font-weight: 800;
   box-shadow: 0 14px 30px rgba(42, 89, 66, 0.12);
 }
@@ -242,7 +242,7 @@ h3 {
   border-radius: 14px;
   color: var(--green);
   background: var(--mint);
-  font-size: 24px;
+  font-size: 26.4px;
 }
 .service-card p {
   color: var(--muted);
@@ -285,7 +285,7 @@ h3 {
   gap: 9px;
   margin: 10px 0 38px;
   color: #7a8a82;
-  font-size: 13px;
+  font-size: 14.3px;
 }
 .breadcrumbs__item {
   display: inline-flex;
@@ -296,7 +296,7 @@ h3 {
   padding-block: 18px 40px;
 }
 .page-content h1 {
-  font-size: clamp(30px, 3.6vw, 42px);
+  font-size: clamp(33px, 3.96vw, 46.2px);
 }
 .site-footer {
   padding-top: 54px;
@@ -318,13 +318,13 @@ h3 {
   text-decoration: underline;
 }
 .footer-brand {
-  font-size: 25px;
+  font-size: 27.5px;
 }
 .footer-bottom {
   padding-block: 17px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   color: #b9cbbf;
-  font-size: 12px;
+  font-size: 13.2px;
 }
 .not-found {
   min-height: 55vh;
@@ -361,12 +361,12 @@ h3 {
   }
   .phone-link {
     margin-left: auto;
-    font-size: 14px;
+    font-size: 15.4px;
   }
-  body { font-size: 14px; }
+  body { font-size: 15.4px; }
   .main-nav {
     gap: 16px;
-    font-size: 12px;
+    font-size: 13.2px;
   }
   .hero__grid {
     grid-template-columns: 1fr;
@@ -381,12 +381,12 @@ h3 {
   .hero__circle span {
     width: 88px;
     height: 88px;
-    font-size: 56px;
+    font-size: 61.6px;
   }
   .hero__floating {
     right: 5px;
     bottom: 4px;
-    font-size: 13px;
+    font-size: 14.3px;
   }
   .cards-grid,
   .split-section,
