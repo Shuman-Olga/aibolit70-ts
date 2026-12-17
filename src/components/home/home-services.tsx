@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Asterisk, Heart, Plus, Search } from "lucide-react";
+import { ArrowRight, ClipboardCheck, FileText, Home, Stethoscope } from "lucide-react";
 import { ROUTES } from "@/routing/paths";
 import { HOME_SERVICE_CARDS } from "@/data/home";
 import styles from "@/app/home.module.scss";
@@ -15,7 +15,7 @@ export function HomeServices() {
               </div>
               <div className={styles.serviceGrid}>
                 {HOME_SERVICE_CARDS.map((service) => {
-                  const Icon = service.icon === "plus" ? Plus : service.icon === "search" ? Search : service.icon === "heart" ? Heart : Asterisk;
+                  const Icon = service.icon === "home" ? Home : service.icon === "stethoscope" ? Stethoscope : service.icon === "clipboard-check" ? ClipboardCheck : FileText;
                   return (
                     <article className={styles.serviceCard} key={service.title}>
                       <div className={styles.serviceCardTop}>
