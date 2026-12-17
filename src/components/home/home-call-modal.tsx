@@ -121,7 +121,7 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call", icon 
         title={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
         onClick={() => { setStatus("idle"); onOpen?.(); setIsOpen(true); }}
       >
-        {variant === "floating" ? <Phone size={31} strokeWidth={2.6} aria-hidden="true" /> : <>{icon === "stethoscope" ? <Stethoscope size={19} aria-hidden="true" /> : <Phone size={19} aria-hidden="true"} /><span>Вызвать врача</span></> }
+        {variant === "floating" ? <Phone size={31} strokeWidth={2.6} aria-hidden="true" /> : <>{icon === "stethoscope" ? <Stethoscope size={19} aria-hidden="true" /> : <Phone size={19} aria-hidden="true" /><span>Вызвать врача</span></> }
       </button>
       {isOpen && typeof document !== "undefined" && createPortal(
         <div className={styles.callModalOverlay} onMouseDown={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
