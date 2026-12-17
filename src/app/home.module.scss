@@ -2268,3 +2268,37 @@
   outline: 2px solid rgba(217, 75, 75, .22);
   outline-offset: 2px;
 }
+
+
+/* Homepage services: prominent button for the full price list */
+.allServices a {
+  min-height: 54px;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 1px solid #2c987b;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(110deg, #36aa8e 0%, #168272 100%);
+  box-shadow: 0 10px 24px rgba(24, 137, 116, 0.16);
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+.allServices a:hover {
+  color: #fff;
+  background: linear-gradient(110deg, #299b80 0%, #116e62 100%);
+  box-shadow: 0 14px 28px rgba(24, 137, 116, 0.23);
+  transform: translateY(-2px);
+}
+.allServices a:focus-visible {
+  outline: 3px solid #e8b94d;
+  outline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .allServices a {
+    width: 100%;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding-inline: 20px;
+  }
+}
