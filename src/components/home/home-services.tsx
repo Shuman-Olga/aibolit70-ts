@@ -20,7 +20,6 @@ export function HomeServices() {
                     <article className={styles.serviceCard} key={service.title}>
                       <div className={styles.serviceCardTop}>
                         <span className={styles.serviceIcon} aria-hidden="true"><Icon size={25} strokeWidth={1.7} /></span>
-                        <span className={styles.serviceNumber}>{service.number}</span>
                       </div>
                       <h3>{service.title}</h3>
                       <p>{service.text}</p>
