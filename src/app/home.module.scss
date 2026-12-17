@@ -433,9 +433,9 @@
   letter-spacing: -0.045em;
   font-weight: 800;
 }
-.servicesHeader > p {
+.servicesHeader > div > p {
   max-width: 540px;
-  margin: 0 0 4px;
+  margin: 12px 0 0;
   color: #788985;
   font-size: 17px;
   line-height: 1.8;
@@ -665,7 +665,7 @@
   }
   .servicesHeader { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 28px; }
   .servicesHeader h2 { font-size: clamp(30px, 7vw, 38px); }
-  .servicesHeader > p { font-size: 15px; line-height: 1.6; }
+  .servicesHeader > div > p { font-size: 15px; line-height: 1.6; }
   .desktopBreak { display: none; }
   .serviceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .serviceCard { min-height: 0; padding: 22px; }
@@ -1172,7 +1172,7 @@
 .servicesHeader .sectionEyebrow {
   margin-bottom: 12px;
 }
-.servicesHeader > p {
+.servicesHeader > div > p {
   max-width: 460px;
   line-height: 1.7;
 }
@@ -1518,7 +1518,7 @@
   .servicesHeader h2 {
     font-size: clamp(29px, 7vw, 38px);
   }
-  .servicesHeader > p {
+  .servicesHeader > div > p {
     font-size: 15px;
   }
   .allServices {
@@ -1913,7 +1913,7 @@
     text-wrap: balance;
   }
 
-  .servicesHeader > p {
+  .servicesHeader > div > p {
     max-width: 100%;
     margin: 0;
     font-size: 15px;
