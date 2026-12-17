@@ -31,7 +31,7 @@ export function HomeProcess() {
         </ol>
         <div className={styles.processAction}>
           <a className={styles.primary} href={phoneHref}><Phone size={18} /> Позвонить в «Айболит» <ArrowRight size={18} /></a>
-          <HomeCallModalTrigger variant="secondary" />
+          <HomeCallModalTrigger variant="secondary" icon="stethoscope" />
         </div>
       </div>
     </section>
