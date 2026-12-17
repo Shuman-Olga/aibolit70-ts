@@ -14,7 +14,7 @@ export function HomeTrust() {
               </div>
               <div className={styles.trustFacts}>
                 <div className={styles.trustFact}><span className={styles.trustFactIcon}><HousePlus size={22} /></span><strong>На дому</strong><span>вызов детского врача</span></div>
-                <div className={styles.trustFactImage} aria-hidden="true"><Image src="/images/about/about-chick.webp" alt="" width={1305} height={1205} sizes="(max-width: 720px) 45vw, 22vw" /></div>
+                <div className={styles.trustFactImage} aria-hidden="true"><Image src="/images/home/detskii_vrach_rebenok.webp" alt="Детский врач рядом с ребёнком" width={1305} height={1205} sizes="(max-width: 720px) 45vw, 22vw" /></div>
                 <div className={styles.trustFact}><span className={styles.trustFactIcon}><Stethoscope size={22} /></span><strong>Специалисты</strong><span>детские направления</span></div>
                 <div className={styles.trustFact}><span className={styles.trustFactIcon}><MapPin size={22} /></span><strong>Томск и пригород</strong><span>уточняйте адрес выезда</span></div>
               </div>
