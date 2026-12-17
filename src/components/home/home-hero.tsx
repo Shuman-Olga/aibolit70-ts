@@ -65,7 +65,7 @@ export function HomeHero() {
                           return <Icon size={27} strokeWidth={1.8} />;
                         })()}
                       </span>
-                      <span><strong>{feature.title}</strong><br />{feature.detail}</span>
+                      <span><strong>{feature.title}</strong></span>
                     </li>
                   ))}
                 </ul>
