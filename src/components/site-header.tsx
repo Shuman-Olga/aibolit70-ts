@@ -4,13 +4,42 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, MapPin, Menu, Phone, PhoneCall, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
+import { Clock3, MapPin, Menu, Phone, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
 import { MAIN_NAVIGATION, type NavigationItem } from "@/navigation";
 import { getRouteByPath } from "@/routing/route-resolver";
 import { PHONE_HREF, SITE_ADDRESS, SITE_HOURS, SITE_LOGO, SITE_PHONE } from "@/config/site";
 import { searchSitePages } from "@/lib/site-search";
 import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 
+
+
+function VintagePhoneIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 64 64"
+      role="img"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id="vintage-phone-red" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ff5555" />
+          <stop offset="1" stopColor="#b90920" />
+        </linearGradient>
+      </defs>
+      <path d="M12 12 C9 8 11 4 16 3 L22 2 C26 1 29 4 30 8 L32 14 L25 20 L19 17 C16 19 14 22 15 25 L18 31 C20 34 23 36 26 37 L32 32 L38 35 L37 43 C36 48 32 50 28 48 C15 42 7 32 5 20 C4 16 7 13 12 12Z" fill="url(#vintage-phone-red)" stroke="#a90c20" strokeWidth="1.5" transform="translate(9 1) scale(1.05)" />
+      <rect x="8" y="24" width="48" height="35" rx="7" fill="url(#vintage-phone-red)" stroke="#a90c20" strokeWidth="1.5" />
+      <rect x="13" y="28" width="38" height="27" rx="4" fill="#d7192d" opacity=".55" />
+      {Array.from({ length: 12 }, (_, index) => {
+        const col = index % 3;
+        const row = Math.floor(index / 3);
+        return <rect key={index} x={17 + col * 11} y={31 + row * 6} width="6" height="4" rx="1" fill="#fff1e8" stroke="#9e1422" strokeWidth=".5" />;
+      })}
+      <path d="M5 57 Q32 63 59 57" fill="none" stroke="#9e1422" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 function HeaderSearch({ onNavigate }: { onNavigate?: () => void }) {
   const [query, setQuery] = useState("");
@@ -168,7 +197,7 @@ export function SiteHeader() {
                 href={PHONE_HREF}
                 onClick={closeMenu}
               >
-                <PhoneCall size={18} className="phone-link__icon" /> {SITE_PHONE}
+                <VintagePhoneIcon className="phone-link__icon" /> {SITE_PHONE}
               </a>
             </nav>
           </>,
@@ -228,7 +257,7 @@ export function SiteHeader() {
             className="phone-link"
             href={PHONE_HREF}
           >
-            <PhoneCall className="phone-link__icon" size={17} aria-hidden="true" /> {SITE_PHONE}
+            <VintagePhoneIcon className="phone-link__icon" /> {SITE_PHONE}
           </a>
 
           <button
