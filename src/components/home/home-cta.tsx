@@ -9,7 +9,6 @@ export function HomeCta() {
       <section className={styles.bottomCta}>
               <div className={`container ${styles.bottomCtaInner}`}>
                 <div>
-                  <p className={styles.eyebrow}>Мы рядом, когда это важно</p>
                   <h2>Нужна консультация детского врача?</h2>
                   <p>Позвоните нам — подскажем, как организовать помощь ребёнку.</p>
                 </div>
