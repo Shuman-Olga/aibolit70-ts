@@ -9,7 +9,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-nunito-sans), sans-serif;
-  font-size: 16.5px;
+  font-size: 18.15px;
   line-height: 1.6;
 }
 a {
@@ -23,7 +23,7 @@ a {
 .topline {
   background: #edf6f1;
   color: #405b4e;
-  font-size: 13.2px;
+  font-size: 14.52px;
 }
 .topline span,
 .topline a {
@@ -67,7 +67,7 @@ a {
   display: flex;
   align-items: center;
   gap: 19px;
-  font-size: 14.3px;
+  font-size: 15.73px;
   color: #40564b;
 }
 .main-nav a:hover,
@@ -78,7 +78,7 @@ a {
   font-weight: 800;
   white-space: nowrap;
   color: var(--green-dark);
-  font-size: 15.4px;
+  font-size: 16.94px;
 }
 .hero {
   background: linear-gradient(115deg, #f3f8f4 0%, #e7f2eb 62%, #dcece2 100%);
@@ -95,7 +95,7 @@ a {
 .eyebrow {
   margin: 0 0 12px;
   color: var(--green);
-  font-size: 13.2px;
+  font-size: 14.52px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -109,13 +109,13 @@ p {
 h1 {
   max-width: 720px;
   margin-bottom: 20px;
-  font-size: clamp(35.2px, 4.62vw, 55px);
+  font-size: clamp(38.72px, 5.082vw, 60.5px);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
 h2 {
   margin-bottom: 16px;
-  font-size: clamp(27.5px, 3.3vw, 37.4px);
+  font-size: clamp(30.25px, 3.63vw, 41.14px);
   line-height: 1.16;
   letter-spacing: -0.03em;
 }
@@ -126,7 +126,7 @@ h3 {
 .lead {
   max-width: 640px;
   color: var(--muted);
-  font-size: 18.7px;
+  font-size: 20.57px;
 }
 .hero__actions {
   display: flex;
@@ -161,7 +161,7 @@ h3 {
 .hero__meta {
   margin-top: 22px;
   color: var(--muted);
-  font-size: 14.3px;
+  font-size: 15.73px;
 }
 .hero__visual {
   min-height: 340px;
@@ -192,7 +192,7 @@ h3 {
   border-radius: 38px;
   background: white;
   color: var(--green);
-  font-size: 85.8px;
+  font-size: 94.38px;
   font-weight: 800;
   box-shadow: 0 14px 30px rgba(42, 89, 66, 0.12);
 }
@@ -242,7 +242,7 @@ h3 {
   border-radius: 14px;
   color: var(--green);
   background: var(--mint);
-  font-size: 26.4px;
+  font-size: 29.04px;
 }
 .service-card p {
   color: var(--muted);
@@ -285,7 +285,7 @@ h3 {
   gap: 9px;
   margin: 10px 0 38px;
   color: #7a8a82;
-  font-size: 14.3px;
+  font-size: 15.73px;
 }
 .breadcrumbs__item {
   display: inline-flex;
@@ -296,7 +296,7 @@ h3 {
   padding-block: 18px 40px;
 }
 .page-content h1 {
-  font-size: clamp(33px, 3.96vw, 46.2px);
+  font-size: clamp(36.3px, 4.356vw, 50.82px);
 }
 .site-footer {
   padding-top: 54px;
@@ -318,13 +318,13 @@ h3 {
   text-decoration: underline;
 }
 .footer-brand {
-  font-size: 27.5px;
+  font-size: 30.25px;
 }
 .footer-bottom {
   padding-block: 17px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   color: #b9cbbf;
-  font-size: 13.2px;
+  font-size: 14.52px;
 }
 .not-found {
   min-height: 55vh;
@@ -361,12 +361,12 @@ h3 {
   }
   .phone-link {
     margin-left: auto;
-    font-size: 15.4px;
+    font-size: 16.94px;
   }
-  body { font-size: 15.4px; }
+  body { font-size: 16.94px; }
   .main-nav {
     gap: 16px;
-    font-size: 13.2px;
+    font-size: 14.52px;
   }
   .hero__grid {
     grid-template-columns: 1fr;
@@ -381,12 +381,12 @@ h3 {
   .hero__circle span {
     width: 88px;
     height: 88px;
-    font-size: 61.6px;
+    font-size: 67.76px;
   }
   .hero__floating {
     right: 5px;
     bottom: 4px;
-    font-size: 14.3px;
+    font-size: 15.73px;
   }
   .cards-grid,
   .split-section,
