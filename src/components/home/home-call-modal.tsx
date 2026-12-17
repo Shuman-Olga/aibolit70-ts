@@ -2,14 +2,14 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, CalendarCheck, Phone, X } from "lucide-react";
+import { Phone, Stethoscope, X } from "lucide-react";
 import styles from "@/app/home.module.scss";
 
 const CONSENT_URL = "https://aibolit70.ru/docs/soglasie-na-obrabotku-personalnyh-dannyh-klientov-fizicheskih-lic.pdf";
 const POLICY_URL = "https://aibolit70.ru/docs/politika-obrabotki-personalnyh-dannyh-ooo-ajbolit.pdf";
 const EMAILJS_PUBLIC_KEY = "PhUOVu-NXcTpMJR7t";
 
-export function HomeCallModalTrigger({ variant = "primary", mode = "call", onOpen }: { variant?: "primary" | "secondary" | "floating" | "header"; mode?: "call" | "callback"; onOpen?: () => void }) {
+export function HomeCallModalTrigger({ variant = "primary", mode = "call", icon = "phone", onOpen }: { variant?: "primary" | "secondary" | "floating" | "header"; mode?: "call" | "callback"; icon?: "phone" | "stethoscope"; onOpen?: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -121,7 +121,7 @@ export function HomeCallModalTrigger({ variant = "primary", mode = "call", onOpe
         title={mode === "callback" ? "Заказать обратный звонок" : "Вызвать врача"}
         onClick={() => { setStatus("idle"); onOpen?.(); setIsOpen(true); }}
       >
-        {variant === "floating" ? <Phone size={31} strokeWidth={2.6} aria-hidden="true" /> : <><Phone size={19} aria-hidden="true" /><span>Вызвать врача</span></>}
+        {variant === "floating" ? <Phone size={31} strokeWidth={2.6} aria-hidden="true" /> : <>{icon === "stethoscope" ? <Stethoscope size={19} aria-hidden="true" /> : <Phone size={19} aria-hidden="true"} /><span>Вызвать врача</span></> }
       </button>
       {isOpen && typeof document !== "undefined" && createPortal(
         <div className={styles.callModalOverlay} onMouseDown={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
