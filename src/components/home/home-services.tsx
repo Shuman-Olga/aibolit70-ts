@@ -10,8 +10,8 @@ export function HomeServices() {
               <div className={styles.servicesHeader}>
                 <div>
                   <h2 id="services-title">Забота о <em>здоровье ребёнка</em></h2>
+                  <p>От консультации педиатра до регулярного наблюдения — выберите то, что нужно вашей семье сейчас.</p>
                 </div>
-                <p>От консультации педиатра до регулярного наблюдения — выберите то, что нужно вашей семье сейчас.</p>
               </div>
               <div className={styles.serviceGrid}>
                 {HOME_SERVICE_CARDS.map((service) => {
