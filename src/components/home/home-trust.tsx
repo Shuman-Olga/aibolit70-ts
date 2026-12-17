@@ -9,7 +9,7 @@ export function HomeTrust() {
               <div className={styles.trustCopy}>
                 <h2 id="trust-title">Рядом с семьёй<br /><em>с 2001 года</em></h2>
                 <p>«Айболит» — детская медицинская служба в Томске. Помогаем родителям организовать медицинскую помощь ребёнку: от вызова педиатра на дом до консультаций детских специалистов.</p>
-                <Link href={ROUTES.about} className={styles.textLink}>Подробнее о службе <ArrowRight size={17} /></Link>
+                <Link href={ROUTES.about} className={styles.secondary}>Подробнее о службе <ArrowRight size={17} /></Link>
               </div>
               <div className={styles.trustFacts}>
                 <div className={styles.trustFact}><span className={styles.trustFactIcon}><CalendarCheck size={22} /></span><strong>С 2001 года</strong><span>работаем в Томске</span></div>
