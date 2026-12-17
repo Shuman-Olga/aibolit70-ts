@@ -8,8 +8,9 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.65;
+  font-family: var(--font-nunito-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
 }
 a {
   color: inherit;
@@ -66,7 +67,7 @@ a {
   display: flex;
   align-items: center;
   gap: 19px;
-  font-size: 14px;
+  font-size: 13px;
   color: #40564b;
 }
 .main-nav a:hover,
@@ -77,7 +78,7 @@ a {
   font-weight: 800;
   white-space: nowrap;
   color: var(--green-dark);
-  font-size: 15px;
+  font-size: 14px;
 }
 .hero {
   background: linear-gradient(115deg, #f3f8f4 0%, #e7f2eb 62%, #dcece2 100%);
@@ -108,13 +109,13 @@ p {
 h1 {
   max-width: 720px;
   margin-bottom: 20px;
-  font-size: clamp(36px, 5vw, 58px);
+  font-size: clamp(32px, 4.2vw, 50px);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
 h2 {
   margin-bottom: 16px;
-  font-size: clamp(28px, 3.5vw, 40px);
+  font-size: clamp(25px, 3vw, 34px);
   line-height: 1.16;
   letter-spacing: -0.03em;
 }
@@ -125,7 +126,7 @@ h3 {
 .lead {
   max-width: 640px;
   color: var(--muted);
-  font-size: 19px;
+  font-size: 17px;
 }
 .hero__actions {
   display: flex;
@@ -295,7 +296,7 @@ h3 {
   padding-block: 18px 40px;
 }
 .page-content h1 {
-  font-size: clamp(34px, 4vw, 48px);
+  font-size: clamp(30px, 3.6vw, 42px);
 }
 .site-footer {
   padding-top: 54px;
@@ -362,9 +363,10 @@ h3 {
     margin-left: auto;
     font-size: 14px;
   }
+  body { font-size: 14px; }
   .main-nav {
     gap: 16px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .hero__grid {
     grid-template-columns: 1fr;
