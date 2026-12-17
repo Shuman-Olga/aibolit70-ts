@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, MapPin, Menu, Phone, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
+import { Clock3, MapPin, Menu, Phone, PhoneCall, X, ChevronRight, ChevronDown, Search as SearchIcon } from "lucide-react";
 import { MAIN_NAVIGATION, type NavigationItem } from "@/navigation";
 import { getRouteByPath } from "@/routing/route-resolver";
 import { PHONE_HREF, SITE_ADDRESS, SITE_HOURS, SITE_LOGO, SITE_PHONE } from "@/config/site";
@@ -168,7 +168,7 @@ export function SiteHeader() {
                 href={PHONE_HREF}
                 onClick={closeMenu}
               >
-                <Phone size={18} /> {SITE_PHONE}
+                <PhoneCall size={18} className="phone-link__icon" /> {SITE_PHONE}
               </a>
             </nav>
           </>,
@@ -228,7 +228,7 @@ export function SiteHeader() {
             className="phone-link"
             href={PHONE_HREF}
           >
-            <span className="phone-link__icon" aria-hidden="true">📞</span> {SITE_PHONE}
+            <PhoneCall className="phone-link__icon" size={17} aria-hidden="true" /> {SITE_PHONE}
           </a>
 
           <button
