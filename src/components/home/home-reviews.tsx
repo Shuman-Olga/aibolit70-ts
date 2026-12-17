@@ -16,9 +16,7 @@ export function HomeReviews() {
             <Link className={styles.reviewSourceLink} href="/pacientam/otzyvy/">
               Все отзывы <ArrowRight size={17} />
             </Link>
-            <Link className={styles.reviewSourceLink} href="/kontakty/">
-              Контакты службы <ArrowRight size={17} />
-            </Link>
+
           </div>
         </div>
         <div className={styles.reviewsContent}>
