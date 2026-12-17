@@ -64,8 +64,10 @@ header:has(.header-main) {
   border-radius: 999px;
   background: #e8f8f1;
 }
-.phone-link span {
-  font-size: 16px;
+.phone-link__icon {
+  flex: 0 0 auto;
+  color: #d94343;
+  stroke-width: 2.5;
 }
 @media (max-width: 980px) {
   .header-main {
