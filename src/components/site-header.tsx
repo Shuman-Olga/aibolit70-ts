@@ -24,48 +24,54 @@ function VintagePhoneIcon({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient id="vintage-phone-red" x1="0" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor="#ff6262" />
-          <stop offset=".48" stopColor="#ed182b" />
-          <stop offset="1" stopColor="#a90820" />
+          <stop offset="0" stopColor="#ff7770" />
+          <stop offset=".42" stopColor="#ef2635" />
+          <stop offset="1" stopColor="#a8071d" />
         </linearGradient>
-        <linearGradient id="vintage-phone-highlight" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff9a91" stopOpacity=".9" />
-          <stop offset="1" stopColor="#ff9a91" stopOpacity="0" />
+        <linearGradient id="vintage-phone-gloss" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity=".55" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
       </defs>
+
+      {/* Classic curved handset */}
       <path
-        d="M13 14 C11 8 15 4 21 4 H43 C49 4 53 8 51 14 L48 20 C47 23 43 24 40 22 L35 18 H29 L24 22 C21 24 17 23 16 20 Z"
+        d="M12 15 C9 12 10 7 14 5 L20 2 C24 0 28 2 30 6 L33 13 L27 19 L21 16 C18 17 16 19 16 22 L48 22 C48 19 46 17 43 16 L37 19 L31 13 L34 6 C36 2 40 0 44 2 L50 5 C54 7 55 12 52 15 L47 22 H17 Z"
         fill="url(#vintage-phone-red)"
-        stroke="#a90820"
-        strokeWidth="1.6"
+        stroke="#a8071d"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
       />
-      <path d="M20 8 H44 C47 8 49 10 48 13" fill="none" stroke="url(#vintage-phone-highlight)" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M15 8 L21 5 Q24 4 26 8" fill="none" stroke="url(#vintage-phone-gloss)" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M39 8 Q42 4 45 5 L50 8" fill="none" stroke="url(#vintage-phone-gloss)" strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* Rounded, slightly tapered telephone base */}
       <path
-        d="M15 19 H49 C53 19 56 22 56 27 V53 C56 57 53 60 49 60 H15 C11 60 8 57 8 53 V27 C8 22 11 19 15 19 Z"
+        d="M13 20 H51 C55 20 57 23 57 27 V51 C57 56 54 59 49 59 H15 C10 59 7 56 7 51 V27 C7 23 9 20 13 20 Z"
         fill="url(#vintage-phone-red)"
-        stroke="#a90820"
+        stroke="#a8071d"
         strokeWidth="1.7"
       />
-      <path d="M14 24 Q14 22 17 22 H47 Q50 22 50 25" fill="none" stroke="#ffaaa0" strokeWidth="2" strokeLinecap="round" opacity=".8" />
-      <rect x="14" y="27" width="36" height="27" rx="4" fill="#b80d24" opacity=".42" />
+      <path d="M12 27 Q12 23 16 23 H48 Q52 23 52 27" fill="none" stroke="#ffaaa1" strokeWidth="2" strokeLinecap="round" opacity=".8" />
+      <rect x="13" y="27" width="38" height="27" rx="4" fill="#a90b21" opacity=".34" />
       {Array.from({ length: 12 }, (_, index) => {
         const col = index % 3;
         const row = Math.floor(index / 3);
         return (
           <rect
             key={index}
-            x={18 + col * 10}
+            x={17 + col * 11}
             y={29 + row * 6}
-            width="6"
-            height="4.2"
-            rx="1"
-            fill="#fff0e8"
-            stroke="#9b1022"
+            width="7"
+            height="4.5"
+            rx="1.2"
+            fill="#fff3e9"
+            stroke="#9e1422"
             strokeWidth=".55"
           />
         );
       })}
-      <path d="M12 56 Q32 60 52 56" fill="none" stroke="#ff7774" strokeWidth="1.4" strokeLinecap="round" opacity=".8" />
+      <path d="M12 56 Q32 60 52 56" fill="none" stroke="#ff8b82" strokeWidth="1.5" strokeLinecap="round" opacity=".85" />
     </svg>
   );
 }
