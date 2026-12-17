@@ -16,7 +16,7 @@ export function HomeFaq() {
               <div className={styles.faqIntro}>
                 <h2 id="faq-title">Частые <em>вопросы</em></h2>
                 <p>Коротко ответили на то, что родители часто хотят узнать перед обращением.</p>
-                <Link href={ROUTES.contacts} className={styles.textLink}>Контакты службы <ArrowRight size={17} /></Link>
+                <Link href={ROUTES.contacts} className={styles.reviewSourceLink}>Контакты службы <ArrowRight size={17} /></Link>
               </div>
               <div className={styles.faqList}>
                 {HOME_FAQ.map((item) => (
