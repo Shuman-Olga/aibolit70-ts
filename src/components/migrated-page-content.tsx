@@ -721,7 +721,12 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
         </aside>
       )}
 
-      {page.reviews && <PatientReviewsList reviews={page.reviews} />}
+      {page.reviews && (
+        <PatientReviewsList
+          reviews={page.reviews}
+          maxReviews={pageKey === "DoctorNaDom" ? 3 : undefined}
+        />
+      )}
 
       {pageKey === "Prices" && page.sections && (
         <div className="price-page">
