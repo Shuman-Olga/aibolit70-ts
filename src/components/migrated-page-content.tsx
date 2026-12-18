@@ -178,210 +178,39 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
-        </div>
-        {page.image ? (
-          <div className="content-hero__article-image">
-            <Image
-              src={page.image}
-              alt={pageKey === "Blog" ? "Статьи о здоровье детей в детской медицинской службе «Айболит» в Томске" : `Иллюстрация к странице «${page.intro}» сайта детской медицинской службы «Айболит»`}
-              title={pageKey === "Blog" ? "Полезные статьи о здоровье и развитии детей — Айболит, Томск" : `${page.intro} — детская медицинская служба «Айболит», Томск`}
-              width={960}
-              height={640}
-              sizes="(max-width: 760px) 100vw, 38vw"
-              priority
-            />
-          </div>
-        ) : pageKey === "About" ? (
-          <div className="content-hero__chick-wrap" aria-hidden="true">
-            <Image
-              className="content-hero__chick"
-              src="/images/about/about-chick.webp"
-              alt=""
-              title="Декоративный цыплёнок — персонаж детской медицинской службы «Айболит»"
-              width={1305}
-              height={1205}
-              sizes="(max-width: 760px) 124px, (max-width: 1100px) 220px, 300px"
-              priority={false}
-            />
-          </div>
-        ) : pageKey === "Programs" ? (
-          <div className="content-hero__programs-image">
-            <Image
-              src="/images/programs/programs-main.webp"
-              alt="Педиатрическое наблюдение за здоровьем и развитием ребёнка в Томске"
-              title="Программы наблюдения за здоровьем детей — Айболит, Томск"
-              width={900}
-              height={620}
-              sizes="(max-width: 760px) 100vw, 38vw"
-              priority
-            />
-          </div>
-        ) : pageKey === "ProgramTwo" ? (
-          <span className="content-hero__decor" aria-hidden="true">✳</span>
-        ) : <span className="content-hero__decor" aria-hidden="true">✳</span>}
-      </section>
-
-      {pageKey === "Post8" && (
-        <div className="blog-article-quick-cta">
-          <a className="button button--primary" href="tel:+73822609243">
-            Вызвать педиатра <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      )}
-
-      {pageKey in certificatePageConfig && (
-        <>
-          <section className="sanatorium-feature" aria-labelledby="certificate-feature-title">
-            <div className="sanatorium-feature__copy">
-              <span className="sanatorium-feature__eyebrow">{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].eyebrow}</span>
-              <h2 id="certificate-feature-title">{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].featureTitle}</h2>
-              <p>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].featureText}</p>
-              <div className="sanatorium-feature__actions">
-                <a className="button button--primary" href="tel:+73822609243">{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].buttonLabel} <span aria-hidden="true">→</span></a>
-                <Link href="/uslugi-i-ceny/medicinskie-spravki-rebenku/">Все медицинские справки</Link>
-              </div>
-            </div>
-            <aside className="sanatorium-price" aria-label="Стоимость оформления документа">
-              <span>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].priceLabel}</span>
-              <strong>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].price}</strong>
-              <p>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].priceDetail}</p>
-              <small>{certificatePageConfig[pageKey as keyof typeof certificatePageConfig].priceNote}</small>
-            </aside>
-          </section>
-          <section className="sanatorium-steps" aria-label="Порядок оформления медицинского документа">
-            {certificatePageConfig[pageKey as keyof typeof certificatePageConfig].steps.map((step, index) => (
-              <article key={step.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </article>
-            ))}
-          </section>
-        </>
-      )}
-
-      {pageKey === "SanatornoKurortnayaKarta" && (
-        <>
-          <section className="sanatorium-feature" aria-labelledby="sanatorium-feature-title">
-            <div className="sanatorium-feature__copy">
-              <span className="sanatorium-feature__eyebrow">Медицинские документы для поездки</span>
-              <h2 id="sanatorium-feature-title">Подготовьте документы для санатория заранее</h2>
-              <p>Поможем сориентироваться по оформлению детской санаторно-курортной карты. Перед обращением проверьте требования учреждения, в которое направляется ребёнок: от них зависят сроки и список необходимых обследований.</p>
-              <div className="sanatorium-feature__actions">
-                <a className="button button--primary" href="tel:+73822609243">Уточнить и записаться <span aria-hidden="true">→</span></a>
-                <Link href="/uslugi-i-ceny/medicinskie-spravki-rebenku/">Все медицинские справки</Link>
-              </div>
-            </div>
-            <aside className="sanatorium-price" aria-label="Стоимость оформления санаторно-курортной карты">
-              <span>Стоимость оформления</span>
-              <strong>3 000 ₽</strong>
-              <p>При наличии необходимых результатов анализов</p>
-              <small>Уточните актуальную цену и состав услуги перед записью.</small>
-            </aside>
-          </section>
-
-          <section className="sanatorium-steps" aria-label="Как подготовиться к оформлению карты">
-            <article><span>01</span><h3>Уточните требования</h3><p>Запросите в санатории форму документа, сроки и список анализов.</p></article>
-            <article><span>02</span><h3>Подготовьте документы</h3><p>Соберите путёвку, полис ОМС, сведения о прививках и медицинские выписки.</p></article>
-            <article><span>03</span><h3>Согласуйте запись</h3><p>Позвоните администратору и уточните доступные варианты оформления.</p></article>
-          </section>
-        </>
-      )}
-
-      {pageKey === "MedicalCertificates" && (
-        <>
-          <section className="certificates-feature" aria-labelledby="certificates-feature-title">
-            <div className="certificates-feature__photo">
-              <Image src="/images/about/aibolit-doctors-team.webp" alt="Врачи-педиатры детской медицинской службы «Айболит» в Томске"
-                title="Врачи-педиатры медицинской службы «Айболит» — Томск" width={1200} height={800} sizes="(max-width: 760px) 100vw, 42vw" priority />
-            </div>
-            <div className="certificates-feature__copy">
-              <span>Документы для детей</span>
-              <h2 id="certificates-feature-title">Подготовим к оформлению нужной медицинской справки</h2>
-              <p>Подскажем, с чего начать, какие осмотры могут потребоваться и как организовать запись. Перечень процедур зависит от назначения документа и требований учреждения.</p>
-              <a className="button button--primary" href="tel:+73822609243">Позвонить: 60-92-43 <span aria-hidden="true">→</span></a>
-            </div>
-          </section>
-          <section className="certificates-types" aria-labelledby="certificates-types-title">
-            <div className="certificates-types__heading">
-              <span>Выберите нужный документ</span>
-              <h2 id="certificates-types-title">Медицинские справки и карты</h2>
-              <p>Перейдите на страницу нужного документа, чтобы узнать подробнее о назначении и подготовке.</p>
-            </div>
-            <div className="certificates-types__grid">
-              {page.sections?.[0]?.links?.map((item, index) => (
-                <Link className="certificate-type-card" href={item.href} key={item.href}>
-                  <span className="certificate-type-card__number">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="certificate-type-card__title">{item.label}</span>
-                  <span className="certificate-type-card__arrow" aria-hidden="true">↗</span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
-
-      {pageKey === "Pediatr" && (
-        <>
-          <section className="pediatrician-feature" aria-labelledby="pediatrician-feature-title">
-            <div className="pediatrician-feature__photo">
-              <Image src="/images/about/aibolit-doctors-team.webp" alt="Команда врачей-педиатров детской медицинской службы «Айболит» в Томске"
-                title="Команда детских врачей «Айболит» в Томске" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
-            </div>
-            <div className="pediatrician-feature__copy">
-              <span>Консультация детского врача</span>
-              <h2 id="pediatrician-feature-title">Приём педиатра в клинике</h2>
-              <p>Педиатр помогает разобраться с жалобами, оценить состояние и развитие ребёнка, а также определить дальнейшую тактику наблюдения. Приём проводится по предварительной записи.</p>
-              <div className="pediatrician-price">
-                <div><small>Стоимость приёма</small><strong>2 500 ₽</strong></div>
-                <a className="button button--primary" href="tel:+73822609243">Записаться по телефону <span aria-hidden="true">→</span></a>
-              </div>
-              <p className="pediatrician-feature__caption">Актуальную стоимость и свободное время уточняйте у администратора.</p>
-            </div>
-          </section>
-          <section className="pediatrician-benefits" aria-label="Что можно обсудить с педиатром">
-            <article><span>01</span><h3>Самочувствие</h3><p>Разобраться с симптомами и обсудить изменения в состоянии ребёнка.</p></article>
-            <article><span>02</span><h3>Рост и развитие</h3><p>Обсудить питание, сон, физическое развитие и возрастные вопросы.</p></article>
-            <article><span>03</span><h3>Дальнейшие действия</h3><p>Получить рекомендации и при необходимости направления на обследования.</p></article>
-          </section>
-          <section className="pediatrician-appointment" aria-labelledby="pediatrician-appointment-title">
-            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="pediatrician-appointment-title">Как записаться на приём</h2></div>
-            <p>Позвоните в детскую медицинскую службу «Айболит» по номеру <a href="tel:+73822609243">+7 (3822) 60-92-43</a>. Администратор уточнит возраст ребёнка, повод обращения и предложит доступное время посещения.</p>
-            <p>Адрес клиники: Томск, ул. Герцена, 68, строение 2 (вход через «ТомОко», 3 этаж).</p>
-            <p><Link href="/doctors/">Познакомиться с педиатрами службы <span aria-hidden="true">→</span></Link></p>
-          </section>
-        </>
-      )}
-
-      {pageKey === "DoctorNaDom" && (
+          {pageKey === "DoctorNaDom" && (
         <>
           <section className="doctor-home-feature" aria-labelledby="doctor-home-feature-title">
             <div className="doctor-home-feature__photo">
-              <Image src="/images/about/aibolit-doctors-team.webp" alt="Педиатры детской медицинской службы «Айболит» выезжают на дом к детям в Томске" title="Вызов детского педиатра на дом — врачи «Айболит», Томск" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
+              <Image src="/images/about/aibolit-doctors-team.webp" alt="Команда детских врачей медицинской службы «Айболит» в Томске" title="Детские врачи «Айболит»" width={1200} height={800} sizes="(max-width: 760px) 100vw, 44vw" priority />
             </div>
             <div className="doctor-home-feature__copy">
               <span>Педиатрическая помощь на дому</span>
-              <h2 id="doctor-home-feature-title">Врач рядом, когда ребёнку нужен осмотр</h2>
-              <p>Домашний визит позволяет обсудить состояние ребёнка с педиатром без поездки в клинику. Врач осмотрит ребёнка, уточнит жалобы и даст рекомендации в рамках своей компетенции.</p>
-              <a className="button button--primary" href="tel:+73822609243">Позвонить: 60-92-43 <span aria-hidden="true">→</span></a>
+              <h2 id="doctor-home-feature-title">Осмотр ребёнка дома — спокойно и без поездки в клинику</h2>
+              <p>Педиатр уточнит жалобы, проведёт осмотр, ответит на вопросы родителей и даст рекомендации в рамках своей компетенции. Выезд согласуется заранее с администратором.</p>
+              <HomeCallModalTrigger variant="secondary" />
             </div>
           </section>
           <section className="doctor-home-prices" aria-labelledby="doctor-home-prices-title">
-            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="doctor-home-prices-title">Сколько стоит вызов педиатра</h2></div>
+            <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="doctor-home-prices-title">Стоимость вызова педиатра</h2></div>
             <div className="doctor-home-prices__grid">
               <article><span>Томск</span><strong>4 000 ₽</strong><small>Выезд педиатра по городу</small></article>
-              <article><span>Пригородные районы</span><strong>5 200 ₽</strong><small>Стоимость зависит от адреса</small></article>
-              <article><span>Отдалённые районы</span><strong>6 300 ₽</strong><small>Стоимость зависит от расстояния</small></article>
+              <article><span>Пригород</span><strong>4 600 ₽</strong><small>Стоимость выезда в пригород</small></article>
+              <article><span>Отдалённые районы</span><strong>5 200 ₽</strong><small>Стоимость выезда в отдалённые районы</small></article>
             </div>
-            <p className="doctor-home-prices__note">Цены указаны по опубликованному прайсу. Для некоторых адресов может действовать дополнительная стоимость. Перед записью подтвердите актуальную цену у администратора.</p>
+            <p className="doctor-home-prices__note">Перед оформлением заявки администратор подтвердит возможность выезда по вашему адресу и итоговую стоимость.</p>
             <p className="doctor-home-prices__link"><Link href="/pacientam/prices/">Посмотреть полный прайс-лист <span aria-hidden="true">→</span></Link></p>
           </section>
           <section className="doctor-home-faq" aria-labelledby="doctor-home-faq-title">
             <div className="content-section__heading"><span aria-hidden="true" /> <h2 id="doctor-home-faq-title">Частые вопросы о вызове педиатра</h2></div>
-            <details><summary>Можно ли выбрать удобное время приезда?</summary><p>Сообщите администратору желаемый интервал. Он проверит расписание и предложит доступное время; визит считается согласованным после подтверждения.</p></details>
-            <details><summary>Выезжает ли педиатр за пределы Томска?</summary><p>Выезд в пригородные и отдалённые районы возможен по согласованию. Сообщите точный адрес, чтобы администратор проверил территорию обслуживания и стоимость.</p></details>
-            <details><summary>Что подготовить к осмотру?</summary><p>Желательно подготовить медицинские документы ребёнка, результаты предыдущих обследований и список принимаемых препаратов. Также заранее запишите вопросы к врачу.</p></details>
-            <details><summary>Можно ли вызвать на дом другого детского специалиста?</summary><p>Возможность выезда профильного врача уточняйте у администратора. Подробнее о врачах службы можно узнать на странице <Link href="/doctors/">«Наши педиатры»</Link>.</p></details>
+            <details><summary>Можно ли выбрать удобное время приезда?</summary><p>Сообщите администратору желаемый интервал. Он проверит расписание и предложит доступное время. Визит считается согласованным после подтверждения.</p></details>
+            <details><summary>Как быстро приедет врач?</summary><p>Время зависит от расписания педиатров, адреса и текущей загруженности. Администратор сообщит ближайшее доступное время при оформлении заявки.</p></details>
+            <details><summary>Выезжает ли педиатр за пределы Томска?</summary><p>Да, возможен выезд в пригородные и отдалённые районы по предварительному согласованию. Назовите точный адрес, чтобы уточнить возможность поездки и стоимость.</p></details>
+            <details><summary>Что входит в стоимость вызова?</summary><p>Стоимость выезда зависит от территории обслуживания. Объём осмотра и рекомендации определяет врач с учётом состояния ребёнка. Дополнительные услуги, если они потребуются, следует согласовать отдельно.</p></details>
+            <details><summary>Что подготовить к приезду врача?</summary><p>Подготовьте медицинскую карту, выписки, результаты обследований и список препаратов, которые принимает ребёнок. Полезно записать, когда начались симптомы и как они менялись.</p></details>
+            <details><summary>Можно ли вызвать на дом другого детского специалиста?</summary><p>Возможность выезда профильного врача уточняйте у администратора. Познакомиться с врачами службы можно на странице <Link href="/doctors/">«Наши педиатры»</Link>.</p></details>
+            <details><summary>Можно ли вызвать педиатра для планового осмотра?</summary><p>Да, при наличии свободного времени можно согласовать плановый осмотр, консультацию по развитию, питанию и профилактике.</p></details>
+            <details><summary>Что делать, если ребёнку резко стало хуже?</summary><p>При затруднённом дыхании, потере сознания, судорогах, сильном кровотечении или другой непосредственной угрозе жизни немедленно звоните 103 или 112. Не ждите приезда врача по плановой заявке.</p></details>
           </section>
         </>
       )}
@@ -842,6 +671,13 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
             </table>
           </div>
         </section>
+      )}
+
+      {pageKey === "DoctorNaDom" && page.cards && (
+        <div className="doctor-home-doctors-heading">
+          <h2>Педиатры, которые выезжают на дом</h2>
+          <p>Познакомьтесь с врачами службы и откройте профиль специалиста.</p>
+        </div>
       )}
 
       {page.cards && (
