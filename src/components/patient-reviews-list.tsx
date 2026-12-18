@@ -10,16 +10,25 @@ function parseReviewDate(value: string): number {
   return new Date(year, month - 1, day).getTime();
 }
 
-export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
+export function PatientReviewsList({
+  reviews,
+  maxReviews,
+}: {
+  reviews: PatientReview[];
+  maxReviews?: number;
+}) {
   const [currentPage, setCurrentPage] = useState(1);
   const sortedReviews = useMemo(
     () => [...reviews].sort((a, b) => parseReviewDate(b.date) - parseReviewDate(a.date)),
     [reviews]
   );
-  const pageCount = Math.ceil(sortedReviews.length / REVIEWS_PER_PAGE);
+  const displayedReviews = typeof maxReviews === "number"
+    ? sortedReviews.slice(0, maxReviews)
+    : sortedReviews;
+  const pageCount = Math.ceil(displayedReviews.length / REVIEWS_PER_PAGE);
   const safePage = Math.min(currentPage, Math.max(pageCount, 1));
   const startIndex = (safePage - 1) * REVIEWS_PER_PAGE;
-  const visibleReviews = sortedReviews.slice(startIndex, startIndex + REVIEWS_PER_PAGE);
+  const visibleReviews = displayedReviews.slice(startIndex, startIndex + REVIEWS_PER_PAGE);
 
   if (sortedReviews.length === 0) return null;
 
@@ -59,10 +68,11 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
         ))}
       </section>
 
-      <nav className="reviews-pagination" aria-label="Страницы отзывов">
-        <p className="reviews-pagination__count">
-          Показаны {startIndex + 1}–{Math.min(startIndex + REVIEWS_PER_PAGE, sortedReviews.length)} из {sortedReviews.length} отзывов
-        </p>
+      {!maxReviews && (
+        <nav className="reviews-pagination" aria-label="Страницы отзывов">
+          <p className="reviews-pagination__count">
+            Показаны {startIndex + 1}–{Math.min(startIndex + REVIEWS_PER_PAGE, displayedReviews.length)} из {displayedReviews.length} отзывов
+          </p>
         <div className="reviews-pagination__controls">
           <button
             className="reviews-pagination__arrow"
@@ -95,7 +105,8 @@ export function PatientReviewsList({ reviews }: { reviews: PatientReview[] }) {
             Вперёд
           </button>
         </div>
-      </nav>
+        </nav>
+      )}
     </>
   );
 }
