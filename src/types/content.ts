@@ -4,6 +4,7 @@ export type PageContentKey =
   | "ControllingOrgan"
   | "Licenses"
   | "Documents"
+  | "PersonalDataPolicy"
   | "OurPartners"
   | "PravovyInformation"
   | "Vacancies"

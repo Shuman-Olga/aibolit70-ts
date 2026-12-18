@@ -5,6 +5,7 @@ export const ROUTES = {
   controllingOrganizations: "/o-nas/kontroliruyushie-organizacii/",
   licenses: "/o-nas/licenzii/",
   documents: "/o-nas/documents/",
+  personalDataPolicy: "/obrabotka-personalnyh-dannyh/",
   partners: "/o-nas/nashi-partnery/",
   legalInformation: "/o-nas/pravovaya-informaciya/",
   vacancies: "/o-nas/vacancies/",

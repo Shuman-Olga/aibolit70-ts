@@ -1,0 +1,64 @@
+# Apache configuration for https://aibolit70.ru
+# Keep this file in the document root served by Apache/Beget.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Use the canonical host without www.
+  RewriteCond %{HTTP_HOST} ^www\.aibolit70\.ru$ [NC]
+  RewriteRule ^ https://aibolit70.ru%{REQUEST_URI} [R=301,L,NE]
+
+  # Force HTTPS. The forwarded-proto check prevents redirect loops
+  # when HTTPS is terminated by a hosting proxy.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://aibolit70.ru%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+# Basic security headers.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Next.js files under /_next/static/ have content hashes in their names.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_next/static/" NEXT_STATIC_ASSET
+    Header set Cache-Control "public, max-age=31536000, immutable" env=NEXT_STATIC_ASSET
+  </IfModule>
+
+  # Images and fonts may be replaced without changing their URLs,
+  # so cache them for a shorter period.
+  <FilesMatch "\.(?:avif|webp|png|jpe?g|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(?:html?|xml|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Compress text-based responses when Apache modules are available.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/plain text/html text/css
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml image/svg+xml
+  </IfModule>
+</IfModule>
+
+# Browser cache lifetime for common file types.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 1 day"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+</IfModule>

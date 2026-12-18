@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Nunito_Sans } from "next/font/google";
+
+const nunitoSans = Nunito_Sans({ subsets: ["latin", "cyrillic"], display: "swap", variable: "--font-nunito-sans" });
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { CookieConsent } from "@/components/cookie-consent";
+import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
 import "./globals.scss";
@@ -11,7 +16,7 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   category: "health",
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },
 };
 
 export const viewport: Viewport = {
@@ -25,12 +30,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="ru">
-      <body>
-        <script type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <body className={nunitoSans.variable}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <HomeCallModalTrigger variant="floating" mode="callback" />
+        <CookieConsent />
       </body>
     </html>
   );
