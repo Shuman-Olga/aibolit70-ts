@@ -803,6 +803,39 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
 
       {pageKey !== "Prices" && pageKey !== "ProgramTwo" && pageKey !== "MedicalCertificates" && page.sections?.filter((section) => pageKey !== "ChekUp" || section.heading === "Как записаться на чек-ап").map((section, index) => {
         const profileIllustration = page.profile ? getProfileIllustrationKind(section.heading, index) : null;
+
+        if (pageKey === "DoctorNaDom" && section.heading === "Как вызвать педиатра на дом") {
+          return (
+            <section className="doctor-home-call" aria-labelledby="doctor-home-call-title" key={section.heading}>
+              <div className="doctor-home-call__art">
+                <Image
+                  src="/images/services/pediatrician-home-illustration.webp"
+                  alt="Педиатр осматривает ребёнка дома в присутствии мамы"
+                  title="Домашний осмотр педиатра — детская медицинская служба «Айболит»"
+                  width={420}
+                  height={289}
+                  sizes="(max-width: 760px) 100vw, 42vw"
+                />
+                <p>Внимательно выслушаем и поможем разобраться</p>
+              </div>
+              <div className="doctor-home-call__content">
+                <div className="content-section__heading">
+                  <span aria-hidden="true" />
+                  <h2 id="doctor-home-call-title">{section.heading}</h2>
+                </div>
+                {section.paragraphs?.map((paragraph) => (
+                  <p className="doctor-home-call__intro" key={paragraph}>{paragraph}</p>
+                ))}
+                {section.bullets && (
+                  <ol className="doctor-home-call__steps">
+                    {section.bullets.map((item) => <li key={item}>{item}</li>)}
+                  </ol>
+                )}
+              </div>
+            </section>
+          );
+        }
+
         return (
           <section className={`content-section${page.profile ? ` content-section--profile-block content-section--profile-block-${index % 4}` : ""}`} key={section.heading ?? index}>
             <div className={page.profile ? "profile-block__content" : undefined}>
@@ -819,7 +852,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               )}
               {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.bullets && (
-                <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
+                <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}
+                </ul>
               )}
               {section.links && (
                 <ul className="content-link-list">
@@ -836,7 +870,6 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
               )}
               {section.note && <p className="content-note">{section.note}</p>}
             </div>
-
           </section>
         );
       })}
