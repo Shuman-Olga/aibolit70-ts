@@ -2392,10 +2392,21 @@ header:has(.header-main) {
 .migrated-content--doctor-home .content-card__photo { width: 100%; height: 190px; object-fit: contain; object-position: center; background: #edf5ef; border-radius: 14px; }
 .migrated-content--doctor-home .content-card h2 { font-size: 17px; }
 .migrated-content--doctor-home .content-card p { font-size: 13px; }
+.migrated-content--doctor-home .patient-reviews {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0 38px;
+}
+.migrated-content--doctor-home .patient-review { padding: 18px; }
+.migrated-content--doctor-home .patient-review__copy p { font-size: 13px; line-height: 1.6; }
 .migrated-content--doctor-home .content-section { margin-top: 28px; }
 .migrated-content--doctor-home .content-section h2 { color: #29483a; }
 @media (max-width: 980px) {
   .migrated-content--doctor-home .content-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .migrated-content--doctor-home .patient-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .migrated-content--doctor-home .patient-reviews { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .doctor-home-hero-actions { align-items: stretch; flex-direction: column; }
