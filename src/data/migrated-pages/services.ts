@@ -22,10 +22,10 @@ Uslugi: {
 DoctorNaDom: {
     intro: "Вызов педиатра на дом в Томске — осмотр ребёнка в привычной обстановке без поездки в клинику. Детская медицинская служба «Айболит» организует выезд врача по предварительному согласованию. Позвоните нам или оставьте заявку: администратор уточнит адрес, возраст ребёнка, жалобы, доступность врача и стоимость.",
     cards: [
-      { title: "Садовникова Елена Геннадьевна", description: "Педиатр · аллерголог. Профиль и подробная информация о враче.", href: "/doctors/sadovnikova-elena-gennadevna/", meta: "Педиатр · аллерголог", image: "/images/doctors/Sadovnikova_Elena_Gennadevna.webp" },
-      { title: "Петухова Ольга Викторовна", description: "Главный врач · педиатр. Профиль и подробная информация о враче.", href: "/doctors/petuhova-olga-viktorovna/", meta: "Главный врач · педиатр", image: "/images/doctors/Petuhova_Olga_Viktorovna.webp" },
-      { title: "Шевченко Анастасия Николаевна", description: "Педиатр · неонатолог. Профиль и подробная информация о враче.", href: "/doctors/shevchenko-anastasiya-nikolaevna/", meta: "Педиатр · неонатолог", image: "/images/doctors/Shevchenko_Anastasiya_Nikolaevna.webp" },
-      { title: "Остроухова Наталья Петровна", description: "Педиатр · остеопат. Профиль и подробная информация о враче.", href: "/doctors/ostrouhova-natalya-petrovna/", meta: "Педиатр · остеопат", image: "/images/doctors/Ostrouhova_Natalya_Petrovna.webp" }
+      { title: "Садовникова Елена Геннадьевна", description: "Врач-педиатр и аллерголог. Выезд на дом к детям.", href: "/doctors/sadovnikova-elena-gennadevna/", meta: "Педиатр · аллерголог", image: "/images/doctors/Sadovnikova_Elena_Gennadevna.webp" },
+      { title: "Петухова Ольга Викторовна", description: "Главный врач, врач-педиатр. Выезд на дом к детям.", href: "/doctors/petuhova-olga-viktorovna/", meta: "Главный врач · педиатр", image: "/images/doctors/Petuhova_Olga_Viktorovna.webp" },
+      { title: "Шевченко Анастасия Николаевна", description: "Врач-педиатр и неонатолог. Выезд на дом к детям.", href: "/doctors/shevchenko-anastasiya-nikolaevna/", meta: "Педиатр · неонатолог", image: "/images/doctors/Shevchenko_Anastasiya_Nikolaevna.webp" },
+      { title: "Остроухова Наталья Петровна", description: "Врач-педиатр и остеопат. Выезд на дом к детям.", href: "/doctors/ostrouhova-natalya-petrovna/", meta: "Педиатр · остеопат", image: "/images/doctors/Ostrouhova_Natalya_Petrovna.webp" }
     ],
     reviews: PATIENT_REVIEWS.filter((review) => ["Садовникова Елена Геннадьевна", "Петухова Ольга Викторовна", "Шевченко Анастасия Николаевна", "Остроухова Наталья Петровна"].includes(review.doctor)).slice(0, 6),
     sections: [
