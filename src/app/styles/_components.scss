@@ -2375,6 +2375,35 @@ header:has(.header-main) {
 }
 
 
+.doctor-home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.doctor-home-hero-actions .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
+.doctor-home-doctors-heading { margin: 42px 0 18px; }
+.doctor-home-doctors-heading h2 { margin: 0 0 8px; color: #29483a; font-size: clamp(24px, 2.8vw, 32px); }
+.doctor-home-doctors-heading p { margin: 0; color: #66776f; line-height: 1.65; }
+.migrated-content--doctor-home .content-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 38px; }
+.migrated-content--doctor-home .content-card { min-width: 0; padding: 16px; }
+.migrated-content--doctor-home .content-card__photo { width: 100%; height: 190px; object-fit: cover; border-radius: 14px; }
+.migrated-content--doctor-home .content-card h2 { font-size: 17px; }
+.migrated-content--doctor-home .content-card p { font-size: 13px; }
+.migrated-content--doctor-home .content-section { margin-top: 28px; }
+.migrated-content--doctor-home .content-section h2 { color: #29483a; }
+@media (max-width: 980px) {
+  .migrated-content--doctor-home .content-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .doctor-home-hero-actions { align-items: stretch; flex-direction: column; }
+  .doctor-home-hero-actions > * { width: 100%; }
+  .migrated-content--doctor-home .content-cards { grid-template-columns: 1fr; }
+  .migrated-content--doctor-home .content-card { padding: 18px; }
+  .migrated-content--doctor-home .content-card__photo { height: 230px; }
+}
+
 /* Pediatrician consultation page */
 .migrated-content--pediatrician .content-hero {
   min-height: 180px;
