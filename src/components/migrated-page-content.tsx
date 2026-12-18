@@ -178,6 +178,8 @@ export function MigratedPageContent({ pageKey }: { pageKey: PageContentKey }) {
       <section className="content-hero">
         <div className="content-hero__copy">
           <p className="lead">{page.intro}</p>
+        </div>
+      </section>
           {pageKey === "DoctorNaDom" && (
         <>
           <section className="doctor-home-feature" aria-labelledby="doctor-home-feature-title">
