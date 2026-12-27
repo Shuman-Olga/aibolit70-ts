@@ -1,31 +1,129 @@
 .banner {
   position: relative;
   z-index: 20;
-  padding: 14px 20px;
-  color: #174b3b;
-  background: linear-gradient(110deg, #e8f6ee 0%, #f5fbf7 55%, #e6f4ec 100%);
-  border-bottom: 1px solid #c9e5d5;
+  overflow: hidden;
+  padding: 20px 24px 18px;
+  color: #173f32;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 91% 78%, rgba(255,255,255,.75) 0 2px, transparent 3px),
+    linear-gradient(115deg, #e1f3e8 0%, #f8fcf8 48%, #e5f2e9 100%);
+  border-top: 3px solid #c49a45;
+  border-bottom: 3px solid #c49a45;
+  box-shadow: 0 5px 16px rgba(28, 79, 57, .12);
 }
+.banner::before,
+.banner::after {
+  position: absolute;
+  color: rgba(190, 53, 53, .13);
+  font-size: 88px;
+  line-height: 1;
+  pointer-events: none;
+}
+.banner::before { content: "✦"; top: -20px; left: 3%; transform: rotate(-15deg); }
+.banner::after { content: "✧"; right: 4%; bottom: -30px; transform: rotate(12deg); }
 .inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.topline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 26px;
-  max-width: 1240px;
-  margin: 0 auto;
+  gap: 8px 18px;
 }
-.heading, .note { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
-.heading { color: #17684f; }
-.schedule { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 18px; font-size: .92rem; }
-.schedule span { white-space: nowrap; }
-.schedule b, .note b { font-weight: 800; }
-.note { padding: 7px 12px; border-radius: 999px; background: #d8eee1; font-size: .9rem; }
+.greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  color: #fff;
+  background: #b83e3e;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  box-shadow: 0 2px 6px rgba(133, 34, 34, .18);
+}
+.heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #14583f;
+  font-size: 1.12rem;
+  text-align: center;
+}
+.heading strong { font-weight: 900; }
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.scheduleItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 65px;
+  padding: 9px 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid #c9dfd0;
+  border-radius: 12px;
+  box-shadow: 0 2px 7px rgba(27, 73, 52, .06);
+  font-size: .91rem;
+}
+.scheduleItem b { font-weight: 850; }
+.dayOff, .workDay {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 850;
+}
+.dayOff { color: #a63131; background: #fbe8e6; }
+.workDay { color: #176345; background: #e0f3e7; }
+.note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: #fff;
+  background: #216548;
+  border: 1px solid #174e37;
+  border-radius: 999px;
+  font-size: .92rem;
+  box-shadow: 0 3px 8px rgba(24, 82, 55, .16);
+}
+.note b { font-weight: 900; }
+.snowflakeLeft, .snowflakeRight {
+  position: absolute;
+  color: rgba(255, 255, 255, .88);
+  filter: drop-shadow(0 1px 2px rgba(36, 104, 73, .2));
+  pointer-events: none;
+}
+.snowflakeLeft { top: 18px; left: 2%; }
+.snowflakeRight { right: 2%; bottom: 14px; }
 @media (max-width: 760px) {
-  .banner { padding: 13px 15px; }
-  .inner { justify-content: flex-start; gap: 10px 14px; }
-  .heading { width: 100%; white-space: normal; }
-  .schedule { justify-content: flex-start; gap: 7px 14px; font-size: .88rem; }
-  .schedule span { white-space: normal; }
-  .note { margin-top: 2px; }
+  .banner { padding: 16px 14px; }
+  .inner { gap: 11px; }
+  .topline { flex-direction: column; gap: 8px; }
+  .heading { font-size: 1rem; }
+  .schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .scheduleItem { min-height: 62px; padding: 8px 6px; font-size: .84rem; }
+  .note { max-width: 100%; padding: 8px 12px; font-size: .85rem; text-align: center; }
+  .snowflakeLeft { left: 1%; top: 8px; width: 22px; }
+  .snowflakeRight { right: 1%; bottom: 8px; width: 26px; }
+}
+@media (max-width: 360px) {
+  .schedule { grid-template-columns: 1fr; }
 }
