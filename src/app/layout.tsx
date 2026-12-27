@@ -3,6 +3,7 @@ import { Nunito_Sans } from "next/font/google";
 
 const nunitoSans = Nunito_Sans({ subsets: ["latin", "cyrillic"], display: "swap", variable: "--font-nunito-sans" });
 import { SiteHeader } from "@/components/site-header";
+import { HolidayScheduleBanner } from "@/components/holiday-schedule-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieConsent } from "@/components/cookie-consent";
 import { HomeCallModalTrigger } from "@/components/home/home-call-modal";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
 
         <SiteHeader />
+        <HolidayScheduleBanner />
         <main>{children}</main>
         <SiteFooter />
         <HomeCallModalTrigger variant="floating" mode="callback" />
