@@ -63,7 +63,7 @@
 .heading strong { font-weight: 900; }
 .schedule {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
 }
@@ -74,13 +74,13 @@
   justify-content: center;
   gap: 5px;
   min-height: 65px;
-  padding: 9px 12px;
+  padding: 9px 10px;
   text-align: center;
-  background: rgba(255, 255, 255, .88);
+  background: rgba(255, 255, 255, .9);
   border: 1px solid #c9dfd0;
   border-radius: 12px;
   box-shadow: 0 2px 7px rgba(27, 73, 52, .06);
-  font-size: .91rem;
+  font-size: .88rem;
 }
 .scheduleItem b { font-weight: 850; }
 .dayOff, .workDay {
@@ -113,6 +113,9 @@
 }
 .snowflakeLeft { top: 18px; left: 2%; }
 .snowflakeRight { right: 2%; bottom: 14px; }
+@media (max-width: 980px) {
+  .schedule { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .banner { padding: 16px 14px; }
   .inner { gap: 11px; }
