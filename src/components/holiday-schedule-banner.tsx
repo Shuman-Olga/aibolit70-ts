@@ -45,6 +45,10 @@ export function HolidayScheduleBanner() {
             <b>8 и 9 января</b>
             <span className={styles.workDay}>Работаем</span>
           </div>
+          <div className={styles.scheduleItem}>
+            <b>10 января, воскресенье</b>
+            <span className={styles.dayOff}>Выходной</span>
+          </div>
         </div>
         <div className={styles.note}>
           <Clock3 size={18} aria-hidden="true" />
