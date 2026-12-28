@@ -37,7 +37,7 @@
       </clipPath>
     </defs>
     <image href="/images/home/chick-doctor-scene.png"
-      x="470" y="235" width="438" height="292"
+      x="394" y="235" width="438" height="292"
       preserveAspectRatio="none" clip-path="url(#chickCrop)"/>
   </g>
   <g fill="#fff" opacity=".9"><circle cx="352" cy="80" r="7"/><circle cx="540" cy="82" r="6"/><circle cx="790" cy="360" r="8"/><circle cx="510" cy="510" r="6"/></g>
