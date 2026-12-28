@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import styles from "./snowfall.module.scss";
 
 const flakes = Array.from({ length: 28 }, (_, index) => ({
@@ -42,8 +42,8 @@ export function Snowfall() {
             animationDuration: `${flake.duration}s`,
             width: `${flake.size}px`,
             height: `${flake.size}px`,
-            ["--drift" as string]: `${flake.drift}px`,
-          }}
+            "--drift": `${flake.drift}px`,
+          } as CSSProperties}
         />
       ))}
     </div>
