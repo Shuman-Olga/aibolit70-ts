@@ -34,6 +34,38 @@ export function PatientReviewsList({
 
   return (
     <>
+      <section className="review-ratings" aria-label="Рейтинги на внешних площадках">
+        <div className="review-ratings__heading">
+          <h2>Оценки пациентов</h2>
+          <p>Рейтинги приведены отдельно по каждой площадке и не объединяются в одну среднюю оценку.</p>
+        </div>
+        <div className="review-ratings__grid">
+          <a className="review-rating" href="https://prodoctorov.ru/tomsk/lpu/45092-doktor-aybolit/" target="_blank" rel="noopener noreferrer">
+            <span className="review-rating__label">Клиника · ПроДокторов</span>
+            <strong className="review-rating__value">3,6 <span>/ 5</span></strong>
+            <span className="review-rating__stars" aria-label="3,6 из 5">★★★<span>★★</span></span>
+            <span className="review-rating__count">29 отзывов · Открыть источник ↗</span>
+          </a>
+          <a className="review-rating" href="https://doctu.ru/tomsk/clinic/klinika-ajbolit/reviews" target="_blank" rel="noopener noreferrer">
+            <span className="review-rating__label">Клиника · Doctu</span>
+            <strong className="review-rating__value">4,6 <span>/ 5</span></strong>
+            <span className="review-rating__stars" aria-label="4,6 из 5">★★★★★</span>
+            <span className="review-rating__count">41 отзыв · Открыть источник ↗</span>
+          </a>
+          <a className="review-rating" href="https://prodoctorov.ru/tomsk/lpu/45092-doktor-aybolit/" target="_blank" rel="noopener noreferrer">
+            <span className="review-rating__label">Шевченко А. Н. · ПроДокторов</span>
+            <strong className="review-rating__value">4,8 <span>/ 5</span></strong>
+            <span className="review-rating__stars" aria-label="4,8 из 5">★★★★★</span>
+            <span className="review-rating__count">14 отзывов · Открыть источник ↗</span>
+          </a>
+          <a className="review-rating" href="https://prodoctorov.ru/tomsk/lpu/45092-doktor-aybolit/" target="_blank" rel="noopener noreferrer">
+            <span className="review-rating__label">Садовникова Е. Г. · ПроДокторов</span>
+            <strong className="review-rating__value">3,4 <span>/ 5</span></strong>
+            <span className="review-rating__stars" aria-label="3,4 из 5">★★★<span>★★</span></span>
+            <span className="review-rating__count">6 отзывов · Открыть источник ↗</span>
+          </a>
+        </div>
+      </section>
       <section className="patient-reviews" aria-label="Отзывы пациентов" aria-live="polite">
         {visibleReviews.map((review, index) => (
           <article className="patient-review" key={`${review.date}-${review.author}-${review.doctor}-${startIndex + index}`}>
