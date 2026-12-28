@@ -9,27 +9,30 @@
 
 .flake {
   position: absolute;
-  top: -18px;
+  top: -28px;
   display: block;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .92);
-  box-shadow: 0 0 5px rgba(110, 157, 181, .28);
-  opacity: .78;
+  color: rgba(255, 255, 255, .96);
+  font-family: Arial, "Segoe UI Symbol", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(110, 157, 181, .45);
+  opacity: .88;
   animation-name: snowfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
+  user-select: none;
 }
 
 @keyframes snowfall {
   0% {
-    transform: translate3d(0, -20px, 0);
+    transform: translate3d(0, -20px, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(var(--drift), 50vh, 0);
+    transform: translate3d(var(--drift), 50vh, 0) rotate(180deg);
   }
   100% {
-    transform: translate3d(calc(var(--drift) * -0.35), 105vh, 0);
+    transform: translate3d(calc(var(--drift) * -0.35), 105vh, 0) rotate(360deg);
   }
 }
 
