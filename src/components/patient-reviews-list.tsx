@@ -85,10 +85,6 @@ export function PatientReviewsList({
             </div>
             <div className="patient-review__body">
               <div className="patient-review__copy">
-                <div className="patient-review__source-row">
-                  <span className="patient-review__stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
-                  <span className="patient-review__source">Отзыв на ПроДокторов</span>
-                </div>
                 <p>{review.text}</p>
               </div>
 
