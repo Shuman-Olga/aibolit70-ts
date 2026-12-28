@@ -32,7 +32,7 @@ export function HolidayScheduleBanner() {
           </h2>
           <div className={styles.schedule}>
             <div className={styles.scheduleItem}>
-              <b>31 декабря — 4 января</b>
+              <b>30 декабря — 4 января</b>
               <span className={styles.dayOff}>Выходные</span>
             </div>
             <div className={styles.scheduleItem}>
