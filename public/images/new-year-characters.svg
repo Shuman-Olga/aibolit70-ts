@@ -30,16 +30,15 @@
     <path d="M334 300c28 17 57 25 86 25s59-8 87-25" stroke="#E9A49B" stroke-width="17" stroke-linecap="round"/>
   </g>
   <g>
-    <ellipse cx="665" cy="536" rx="105" ry="20" fill="#D6EAF2"/>
-    <path d="M586 390c0-90 37-145 91-145s91 55 91 145v100c0 25-18 42-43 42H629c-25 0-43-17-43-42V390Z" fill="url(#penguin)"/>
-    <ellipse cx="677" cy="405" rx="60" ry="105" fill="#F7FCFD"/>
-    <circle cx="646" cy="333" r="9" fill="#344E60"/><circle cx="706" cy="333" r="9" fill="#344E60"/>
-    <path d="m671 350 22 9-22 13-22-13 22-9Z" fill="#E8B66F"/>
-    <path d="M602 267c35-38 103-45 147 1l-9 37c-41-22-91-22-129 1l-9-39Z" fill="#E99A91"/>
-    <path d="M602 292c43 19 98 18 143-1" stroke="#D67F7A" stroke-width="12" stroke-linecap="round"/>
-    <path d="M610 470c-25 13-39 34-41 56m168-56c25 13 39 34 41 56" stroke="#526E80" stroke-width="23" stroke-linecap="round"/>
-    <path d="M630 527c-10 15-30 19-46 12m128-12c10 15 30 19 46 12" stroke="#E8B66F" stroke-width="15" stroke-linecap="round"/>
-    <path d="M631 384c28 15 61 15 91 0" stroke="#E99A91" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="675" cy="536" rx="120" ry="20" fill="#D6EAF2"/>
+    <defs>
+      <clipPath id="chickCrop">
+        <rect x="565" y="235" width="220" height="292" rx="18"/>
+      </clipPath>
+    </defs>
+    <image href="/images/home/chick-doctor-scene.png"
+      x="470" y="235" width="438" height="292"
+      preserveAspectRatio="none" clip-path="url(#chickCrop)"/>
   </g>
   <g fill="#fff" opacity=".9"><circle cx="352" cy="80" r="7"/><circle cx="540" cy="82" r="6"/><circle cx="790" cy="360" r="8"/><circle cx="510" cy="510" r="6"/></g>
 </svg>
