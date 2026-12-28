@@ -59,8 +59,8 @@ export function HolidayScheduleBanner() {
         </div>
         <div className={styles.illustration}>
           <Image
-            src="/images/home/chick-doctor-scene.png"
-            alt="Цыплёнок-доктор с плюшевым мишкой"
+            src="/images/new-year-characters.png"
+            alt="Новогодние персонажи: снеговик и пингвинёнок у ёлки"
             width={420}
             height={300}
             priority
