@@ -8,7 +8,7 @@ const flakes = Array.from({ length: 28 }, (_, index) => ({
   left: (index * 37 + 11) % 100,
   delay: -((index * 7) % 24),
   duration: 16 + ((index * 5) % 13),
-  size: 7 + ((index * 3) % 8),
+  size: 12 + ((index * 3) % 10),
   drift: ((index * 17) % 81) - 40,
 }));
 
@@ -40,11 +40,12 @@ export function Snowfall() {
             left: `${flake.left}%`,
             animationDelay: `${flake.delay}s`,
             animationDuration: `${flake.duration}s`,
-            width: `${flake.size}px`,
-            height: `${flake.size}px`,
+            fontSize: `${flake.size}px`,
             "--drift": `${flake.drift}px`,
           } as CSSProperties}
-        />
+        >
+          ❄
+        </span>
       ))}
     </div>
   );
